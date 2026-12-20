@@ -6,6 +6,7 @@
     <!-- Security Meta Tags -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' https: data: blob; frame-src https://www.google.com https://www.youtube.com https://drive.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://production.cas.so https://provinces.open-api.vn;">
     <title>Tổng Kho Bếp Từ Ánh Nhung - Hotline: 0376.857.099</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <style>
@@ -207,346 +208,60 @@
         .oh-comment-input { flex: 1; min-width: 180px; padding: 7px 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; }
         .hp-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; height: 0; width: 0; overflow: hidden; }
         .security-badge { font-size: 11px; color: #198754; display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; }
-        /* === BỘ CHỌN ĐỊA CHỈ 2 CẤP TRỰC TIẾP TRONG FORM (KHÔNG CẦN POPUP) === */
-        .addr-inline-card {
-            background: #fff;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 8px;
-            overflow: hidden;
-            transition: border-color 0.15s, box-shadow 0.15s;
-        }
-        .addr-inline-card:focus-within {
-            border-color: #004aad;
-            box-shadow: 0 0 0 3px rgba(0, 74, 173, 0.10);
-        }
-        .addr-inline-card.has-value {
-            border-color: #004aad;
-        }
-        .addr-inline-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 8px 11px;
-            background: #f8fbff;
-            border-bottom: 1px solid #e2e8f0;
-        }
-        .addr-inline-title {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12.5px;
-            font-weight: 700;
-            color: #004aad;
-            min-width: 0;
-        }
-        .addr-inline-count {
-            font-size: 11px;
-            font-weight: 600;
-            color: #475569;
-            background: #e8f1ff;
-            padding: 2px 7px;
-            border-radius: 999px;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        .addr-inline-right {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-        .addr-collapse-arrow-btn {
-            width: 28px;
-            height: 28px;
-            border-radius: 999px;
-            border: 1px solid #cbd5e1;
-            background: #fff;
-            color: #004aad;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 12px;
-            transition: background 0.15s, border-color 0.15s;
-            flex-shrink: 0;
-        }
-        .addr-collapse-arrow-btn:hover {
-            background: #e8f1ff;
-            border-color: #004aad;
-        }
-        .addr-collapse-arrow-btn i {
-            transition: transform 0.2s ease;
-        }
-        .addr-inline-card.collapsed .addr-collapse-arrow-btn i {
-            transform: rotate(180deg);
-        }
+        .addr-inline-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 8px; overflow: hidden; transition: border-color 0.15s, box-shadow 0.15s; }
+        .addr-inline-card:focus-within { border-color: #004aad; box-shadow: 0 0 0 3px rgba(0, 74, 173, 0.10); }
+        .addr-inline-card.has-value { border-color: #004aad; }
+        .addr-inline-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 11px; background: #f8fbff; border-bottom: 1px solid #e2e8f0; }
+        .addr-inline-title { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: #004aad; min-width: 0; }
+        .addr-inline-count { font-size: 11px; font-weight: 600; color: #475569; background: #e8f1ff; padding: 2px 7px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+        .addr-inline-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .addr-collapse-arrow-btn { width: 28px; height: 28px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #004aad; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 12px; transition: background 0.15s, border-color 0.15s; flex-shrink: 0; }
+        .addr-collapse-arrow-btn:hover { background: #e8f1ff; border-color: #004aad; }
+        .addr-collapse-arrow-btn i { transition: transform 0.2s ease; }
+        .addr-inline-card.collapsed .addr-collapse-arrow-btn i { transform: rotate(180deg); }
         .addr-inline-card.collapsed .addr-step-tabs,
         .addr-inline-card.collapsed .addr-back-bar,
         .addr-inline-card.collapsed .addr-search-wrap,
-        .addr-inline-card.collapsed .addr-list-wrap {
-            display: none;
-        }
-        .addr-selected-bar {
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 8px 11px;
-            background: #eefaf2;
-            border-bottom: 1px solid #bbf7d0;
-        }
-        .addr-selected-bar.show {
-            display: flex;
-        }
-        .addr-selected-text {
-            font-size: 13px;
-            font-weight: 700;
-            color: #166534;
-            line-height: 1.35;
-            word-break: break-word;
-            flex: 1;
-            min-width: 0;
-        }
-        .addr-selected-actions {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-        .addr-mini-btn {
-            border: 1px solid #004aad;
-            background: #fff;
-            color: #004aad;
-            padding: 3px 8px;
-            border-radius: 999px;
-            font-size: 11.5px;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-        .addr-mini-btn:hover {
-            background: #e8f1ff;
-        }
-        .addr-mini-btn.subtle {
-            border-color: #94a3b8;
-            color: #475569;
-        }
-        .addr-mini-btn.subtle:hover {
-            background: #f1f5f9;
-        }
-        .addr-step-tabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            border-bottom: 1px solid #e5e7eb;
-            background: #f8fafc;
-        }
-        .addr-step-tab {
-            padding: 8px 9px;
-            border: none;
-            background: transparent;
-            font-size: 12.5px;
-            font-weight: 600;
-            color: #64748b;
-            cursor: pointer;
-            border-bottom: 2px solid transparent;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            transition: 0.15s;
-        }
-        .addr-step-tab.active {
-            color: #004aad;
-            border-bottom-color: #004aad;
-            background: #fff;
-        }
-        .addr-step-tab:disabled {
-            color: #cbd5e1;
-            cursor: not-allowed;
-        }
-        .addr-back-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 6px 10px;
-            background: #eff6ff;
-            border-bottom: 1px solid #dbeafe;
-        }
-        .addr-back-btn {
-            border: 1px solid #004aad;
-            background: #fff;
-            color: #004aad;
-            padding: 3px 9px;
-            border-radius: 999px;
-            font-size: 11.5px;
-            font-weight: 600;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-        .addr-search-wrap {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            margin: 8px 10px 6px;
-            padding: 7px 10px;
-            border: 1px solid #93c5fd;
-            border-radius: 7px;
-            background: #fff;
-        }
-        .addr-search-wrap:focus-within {
-            border-color: #004aad;
-            box-shadow: 0 0 0 2px rgba(0, 74, 173, 0.12);
-        }
-        .addr-search-wrap input.addr-search-input {
-            flex: 1;
-            width: auto;
-            min-width: 0;
-            border: none;
-            padding: 0;
-            background: transparent;
-            outline: none;
-            font-size: 14px;
-            color: #1e293b;
-        }
-        .addr-search-clear {
-            border: none;
-            background: #e2e8f0;
-            color: #475569;
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 14px;
-            line-height: 1;
-            flex-shrink: 0;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .addr-list-wrap {
-            border-top: 1px solid #f1f5f9;
-        }
-        .addr-list-wrap.collapsed {
-            display: none;
-        }
-        .addr-list {
-            overflow-y: auto;
-            padding: 3px 8px 8px;
-            max-height: 215px;
-            min-height: 92px;
-            -webkit-overflow-scrolling: touch;
-            background: #fff;
-        }
-        .addr-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 9px 9px;
-            min-height: 40px;
-            border-bottom: 1px solid #f1f5f9;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 13.5px;
-            color: #1e293b;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .addr-item:last-child {
-            border-bottom: none;
-        }
-        .addr-item:hover,
-        .addr-item:active {
-            background: #f0f6ff;
-        }
-        .addr-item.selected {
-            background: #e8f1ff;
-            color: #004aad;
-            font-weight: 700;
-        }
-        .addr-item-meta {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-        .addr-item-level {
-            font-size: 10.5px;
-            color: #64748b;
-            background: #f1f5f9;
-            padding: 2px 6px;
-            border-radius: 999px;
-        }
-        .addr-list-hint {
-            padding: 5px 10px 7px;
-            font-size: 11px;
-            color: #64748b;
-            background: #f8fafc;
-            border-top: 1px solid #f1f5f9;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .addr-status-box {
-            text-align: center;
-            padding: 18px 12px;
-            color: #64748b;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-        .addr-retry-btn {
-            margin-top: 8px;
-            padding: 6px 13px;
-            border: none;
-            border-radius: 6px;
-            background: #004aad;
-            color: #fff;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 12.5px;
-        }
-        .addr-manual-btn {
-            margin-top: 8px;
-            margin-left: 6px;
-            padding: 6px 12px;
-            border: 1px solid #94a3b8;
-            border-radius: 6px;
-            background: #fff;
-            color: #334155;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 12.5px;
-        }
-        .form-group .addr-detail-input {
-            margin-top: 8px;
-            width: 100%;
-            padding: 9px 10px;
-            border: 1px solid #d1d5db;
-            border-radius: 5px;
-            font-size: 14px;
-        }
-        .addr-manual-banner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 5px;
-            font-size: 11.5px;
-            color: #b45309;
-            font-weight: 600;
-        }
+        .addr-inline-card.collapsed .addr-list-wrap { display: none; }
+        .addr-selected-bar { display: none; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 11px; background: #eefaf2; border-bottom: 1px solid #bbf7d0; }
+        .addr-selected-bar.show { display: flex; }
+        .addr-selected-text { font-size: 13px; font-weight: 700; color: #166534; line-height: 1.35; word-break: break-word; flex: 1; min-width: 0; }
+        .addr-selected-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .addr-mini-btn { border: 1px solid #004aad; background: #fff; color: #004aad; padding: 3px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+        .addr-mini-btn:hover { background: #e8f1ff; }
+        .addr-mini-btn.subtle { border-color: #94a3b8; color: #475569; }
+        .addr-mini-btn.subtle:hover { background: #f1f5f9; }
+        .addr-step-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #e5e7eb; background: #f8fafc; }
+        .addr-step-tab { padding: 8px 9px; border: none; background: transparent; font-size: 12.5px; font-weight: 600; color: #64748b; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: 0.15s; }
+        .addr-step-tab.active { color: #004aad; border-bottom-color: #004aad; background: #fff; }
+        .addr-step-tab:disabled { color: #cbd5e1; cursor: not-allowed; }
+        .addr-back-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; background: #eff6ff; border-bottom: 1px solid #dbeafe; }
+        .addr-back-btn { border: 1px solid #004aad; background: #fff; color: #004aad; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
+        .addr-search-wrap { display: flex; align-items: center; gap: 7px; margin: 8px 10px 6px; padding: 7px 10px; border: 1px solid #93c5fd; border-radius: 7px; background: #fff; }
+        .addr-search-wrap:focus-within { border-color: #004aad; box-shadow: 0 0 0 2px rgba(0, 74, 173, 0.12); }
+        .addr-search-wrap input.addr-search-input { flex: 1; width: auto; min-width: 0; border: none; padding: 0; background: transparent; outline: none; font-size: 14px; color: #1e293b; }
+        .addr-search-clear { border: none; background: #e2e8f0; color: #475569; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; font-size: 14px; line-height: 1; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+        .addr-list-wrap { border-top: 1px solid #f1f5f9; }
+        .addr-list-wrap.collapsed { display: none; }
+        .addr-list { overflow-y: auto; padding: 3px 8px 8px; max-height: 215px; min-height: 92px; -webkit-overflow-scrolling: touch; background: #fff; }
+        .addr-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 9px; min-height: 40px; border-bottom: 1px solid #f1f5f9; border-radius: 6px; cursor: pointer; font-size: 13.5px; color: #1e293b; user-select: none; -webkit-tap-highlight-color: transparent; }
+        .addr-item:last-child { border-bottom: none; }
+        .addr-item:hover, .addr-item:active { background: #f0f6ff; }
+        .addr-item.selected { background: #e8f1ff; color: #004aad; font-weight: 700; }
+        .addr-item-meta { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .addr-item-level { font-size: 10.5px; color: #64748b; background: #f1f5f9; padding: 2px 6px; border-radius: 999px; }
+        .addr-list-hint { padding: 5px 10px 7px; font-size: 11px; color: #64748b; background: #f8fafc; border-top: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .addr-status-box { text-align: center; padding: 18px 12px; color: #64748b; font-size: 13px; line-height: 1.5; }
+        .addr-retry-btn { margin-top: 8px; padding: 6px 13px; border: none; border-radius: 6px; background: #004aad; color: #fff; font-weight: 600; cursor: pointer; font-size: 12.5px; }
+        .addr-manual-btn { margin-top: 8px; margin-left: 6px; padding: 6px 12px; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: #334155; font-weight: 600; cursor: pointer; font-size: 12.5px; }
+        .form-group .addr-detail-input { margin-top: 8px; width: 100%; padding: 9px 10px; border: 1px solid #d1d5db; border-radius: 5px; font-size: 14px; }
+        .addr-manual-banner { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; font-size: 11.5px; color: #b45309; font-weight: 600; }
         @media (max-width: 768px) {
             .addr-list { max-height: 195px; }
             .addr-search-wrap input.addr-search-input,
             .form-group .addr-detail-input { font-size: 16px; }
         }
-        /* Khóa không cho iPhone tự zoom khi bấm vào ô nhập liệu */
-        input, textarea, select {
-            font-size: 16px !important;
-        }
-
+        input, textarea, select { font-size: 16px !important; }
         @media (max-width: 768px) {
             .modal { padding: 10px; }
             .modal-box, .detail-box { padding: 16px 14px; border-radius: 10px; max-width: calc(100vw - 20px); max-height: 92dvh; }
@@ -554,15 +269,8 @@
             .oh-tabs { max-width: 100%; min-width: 0; }
             .oh-phone-bar button { padding: 8px 11px; }
         }
-
-        /* Chống zoom khi bấm đúp liên tiếp vào nút bấm trên điện thoại */
-        html, body {
-            overflow-x: hidden;
-            touch-action: manipulation;
-        }
-        button, a, .product-card, .order-status-item, .pay-selector-card, .pay-method-row, .addr-item, .modal, .detail-box, .modal-box {
-            touch-action: manipulation;
-        }
+        html, body { overflow-x: hidden; touch-action: manipulation; }
+        button, a, .product-card, .order-status-item, .pay-selector-card, .pay-method-row, .addr-item, .modal, .detail-box, .modal-box { touch-action: manipulation; }
     </style>
 </head>
 <body>
@@ -695,7 +403,7 @@
                     <div class="slider-container">
                         <div class="main-slider-img-wrap" onclick="openLightbox()" title="Bấm để phóng to ảnh">
                             <button type="button" class="slider-btn slider-prev" onclick="event.stopPropagation(); moveSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
-                            <img id="mainSliderImg" src="" alt="Hình sản phẩm" onerror="this.src='data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180' viewBox='0 0 300 180'%3E%3Crect width='300' height='180' fill='%23f1f5f9'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-family='Arial,sans-serif' font-size='14'%3ESan Pham%3C/text%3E%3C/svg%3E'">
+                            <img id="mainSliderImg" src="" alt="Hình sản phẩm" onerror="this.src='https://via.placeholder.com/300x180?text=San+Pham'">
                             <button type="button" class="slider-btn slider-next" onclick="event.stopPropagation(); moveSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
                             <div class="slider-counter" id="sliderCounter">1/1</div>
                         </div>
@@ -757,7 +465,7 @@
             <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
             <div class="lightbox-img-wrap">
                 <button type="button" class="slider-btn slider-prev" onclick="moveLightboxSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
-                <img id="lightboxImg" src="" alt="Phóng to ảnh" onerror="this.src='data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180' viewBox='0 0 300 180'%3E%3Crect width='300' height='180' fill='%23f1f5f9'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-family='Arial,sans-serif' font-size='14'%3ESan Pham%3C/text%3E%3C/svg%3E'">
+                <img id="lightboxImg" src="" alt="Phóng to ảnh" onerror="this.src='https://via.placeholder.com/600x400?text=San+Pham'">
                 <button type="button" class="slider-btn slider-next" onclick="moveLightboxSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
                 <div class="lightbox-counter" id="lightboxCounter">1/1</div>
             </div>
@@ -773,7 +481,6 @@
             <div class="cart-total-bar" id="cartTotalBar">Tổng tiền: 0 đ</div>
             <form id="orderForm" onsubmit="submitToGoogleSheet(event)">
                 <h4 style="color: #004aad; margin: 15px 0 8px; font-size: 15px; border-bottom: 1px solid #eee; padding-bottom: 5px;">Thông tin nhận hàng</h4>
-                <!-- Honeypot chống spam bot -->
                 <div class="hp-field" aria-hidden="true">
                     <label for="websiteUrl">Website</label>
                     <input type="text" id="websiteUrl" name="websiteUrl" tabindex="-1" autocomplete="off">
@@ -970,7 +677,7 @@
         </div>
     </div>
     <script>
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbzaNTonVp6nD5J49X4zWVrWVIEA6shiMbh6i0Gr6-NcnwwmbcQc1JrB7S4p7zwEglALLQ/exec';
+        const scriptURL = 'https://script.google.com/macros/s/AKfycby3g1U6Bc2csZsMhE7uF-6LwtZqdvYZQzgZPDPQM-okLgtb3Q-MfiX2DC6SiKTAJO-H6A/exec';
         const PAYMENT_CONFIG = {
             bankId: 'BIDV',
             accountNumber: '56210004491648',
@@ -979,10 +686,6 @@
             momoHolder: 'NGUYEN THANH KHOI',
             otherBankInfo: 'BIDV-CN Quảng Nam - STK: 56210004491648 - Chủ TK: NGUYEN THANH KHOI'
         };
-
-        // =========================================================================
-        // CÁC HÀM BẢO MẬT PHÍA CLIENT (XSS, URL SANITIZATION, TOKEN, RATE LIMIT)
-        // =========================================================================
         function escapeHtml(str) {
             return String(str ?? '')
                 .replace(/&/g, '&amp;')
@@ -1026,12 +729,11 @@
             return result;
         }
         let lastOrderSubmitTime = 0;
-        const ORDER_COOLDOWN_MS = 10000; // Chống gửi đơn liên tục 10 giây
+        const ORDER_COOLDOWN_MS = 10000;
         function isValidVietnamesePhone(phone) {
             const norm = normalizePhoneDigits(phone);
             return /^0\d{9,10}$/.test(norm);
         }
-
         function stripStopAndGoText(rawText) {
             return String(rawText || '')
                 .replace(/['"“”‘’]?\s*stop\s*&\s*go\s*['"“”‘’]?/gi, ' ')
@@ -1406,7 +1108,7 @@
                 }
             } catch (e) {}
             imgEl.onerror = null;
-            imgEl.src = 'data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180' viewBox='0 0 300 180'%3E%3Crect width='300' height='180' fill='%23f1f5f9'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-family='Arial,sans-serif' font-size='14'%3ESan Pham%3C/text%3E%3C/svg%3E';
+            imgEl.src = 'https://via.placeholder.com/300x180?text=San+Pham';
         }
         function toggleZaloPopup() { document.getElementById('zaloPopup').classList.toggle('show'); }
         let alertAutoHideTimer = null;
@@ -1472,7 +1174,7 @@
                         <div style="padding: 0 8px 8px 8px;">
                             <div class="card-actions">
                                 <button type="button" class="btn-detail" onclick="openDetailModal(${safeIdJs})">Chi Tiết</button>
-                                ${finalPrice > 0 ? `<button type="button" class="btn-buy" onclick="buyNow(${safeIdJs})">Mua Ngay</button>` : `<a href="tel:0376857099" class="btn-buy" style="text-decoration:none;display:flex;align-items:center;justify-content:center;">Báo Giá</a>`}
+                                <button type="button" class="btn-buy" onclick="buyNow(${safeIdJs})">Mua Ngay</button>
                             </div>
                         </div>
                     </div>
@@ -1667,7 +1369,7 @@
             document.getElementById('sliderCounter').innerText = `${currentImageIndex + 1}/${imgs.length}`;
             const thumbStrip = document.getElementById('thumbnailStrip');
             thumbStrip.innerHTML = imgs.map((imgSrc, idx) => `
-                <img src="${escapeHtml(sanitizeUrl(imgSrc))}" class="${idx === currentImageIndex ? 'active' : ''}" onclick="setSlide(${idx})" onerror="this.src='data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180' viewBox='0 0 300 180'%3E%3Crect width='300' height='180' fill='%23f1f5f9'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-family='Arial,sans-serif' font-size='14'%3ESan Pham%3C/text%3E%3C/svg%3E'">
+                <img src="${escapeHtml(sanitizeUrl(imgSrc))}" class="${idx === currentImageIndex ? 'active' : ''}" onclick="setSlide(${idx})" onerror="this.src='https://via.placeholder.com/60?text=Img'">
             `).join('');
         }
         function openLightbox() {
@@ -1694,7 +1396,7 @@
             document.getElementById('lightboxCounter').innerText = `${currentImageIndex + 1}/${imgs.length}`;
             const lbThumb = document.getElementById('lightboxThumbnailStrip');
             lbThumb.innerHTML = imgs.map((imgSrc, idx) => `
-                <img src="${escapeHtml(sanitizeUrl(imgSrc))}" class="${idx === currentImageIndex ? 'active' : ''}" onclick="setLightboxSlide(${idx})" onerror="this.src='data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180' viewBox='0 0 300 180'%3E%3Crect width='300' height='180' fill='%23f1f5f9'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-family='Arial,sans-serif' font-size='14'%3ESan Pham%3C/text%3E%3C/svg%3E'">
+                <img src="${escapeHtml(sanitizeUrl(imgSrc))}" class="${idx === currentImageIndex ? 'active' : ''}" onclick="setLightboxSlide(${idx})" onerror="this.src='https://via.placeholder.com/60?text=Img'">
             `).join('');
         }
         function addToCartFromDetail() {
@@ -1817,20 +1519,15 @@
                 qrImg.src = buildVietQrImageUrl(total, memo);
                 qrImg.style.display = 'inline-block';
                 hintEl.innerText = code === 'PREPAY_MOMO'
-                    ? 'Mã QR tạo theo VietQR ngân hàng nhận (BIDV); nếu dùng ví MoMo, vui lòng chuyển tới SĐT MoMo đã nêu.'
+                    ? 'Mở ứng dụng MoMo quét mã QR trên hoặc chuyển tới SĐT MoMo đã nêu.'
                     : 'Mở ứng dụng ngân hàng quét mã VietQR để tự điền đúng số tiền & nội dung.';
             } else {
                 qrImg.style.display = 'none';
                 hintEl.innerText = 'Chuyển khoản liên ngân hàng 24/7 theo thông tin trên trước khi giao.';
             }
         }
-        // =========================================================================
-        // CHỌN ĐỊA CHỈ HÀNH CHÍNH 2 CẤP (34 TỈNH/TP -> XÃ/PHƯỜNG/ĐẶC KHU)
-        // Nguồn chính: Cas AddressKit | Dự phòng: Province Open API v2
-        // =========================================================================
         const ADDR_API_CAS = 'https://production.cas.so/address-kit/latest';
         const ADDR_API_OPENAPI = 'https://provinces.open-api.vn/api/v2';
-
         let addressProvinces = [];
         let addressProvincesSource = '';
         let addressProvincesPromise = null;
@@ -1846,7 +1543,6 @@
         let wardRequestSeq = 0;
         let isAddressListOpen = false;
         let isAddressInlineInitialized = false;
-
         function toAddrSearchKey(str) {
             return String(str || '')
                 .toLowerCase()
@@ -2017,11 +1713,8 @@
             }
         }
         function toggleAddressList() {
-            if (isAddressListOpen) {
-                setAddressListOpen(false);
-            } else {
-                openAddressListInline();
-            }
+            if (isAddressListOpen) setAddressListOpen(false);
+            else openAddressListInline();
         }
         function openAddressListInline() {
             if (isManualAddressMode) return;
@@ -2029,11 +1722,8 @@
             if (currentAddressStep === 'province') {
                 loadProvincesIntoSheet(false);
             } else if (selectedAddressProvince) {
-                if (currentWardsList.length > 0) {
-                    renderAddressList();
-                } else {
-                    loadWardsForSelectedProvince(selectedAddressProvince, false);
-                }
+                if (currentWardsList.length > 0) renderAddressList();
+                else loadWardsForSelectedProvince(selectedAddressProvince, false);
             }
         }
         function updateAddressSearchPlaceholder() {
@@ -2046,10 +1736,7 @@
         function updateAddressCountBadge() {
             const badge = document.getElementById('addrInlineCount');
             if (!badge) return;
-            if (isManualAddressMode) {
-                badge.innerText = 'Nhập tay';
-                return;
-            }
+            if (isManualAddressMode) { badge.innerText = 'Nhập tay'; return; }
             if (currentAddressStep === 'province' && addressProvinces.length > 0) {
                 badge.innerText = `${addressProvinces.length} Tỉnh/TP`;
             } else if (currentAddressStep === 'ward' && currentWardsList.length > 0) {
@@ -2061,9 +1748,7 @@
         function openAddressSheet() {
             if (isManualAddressMode) {
                 const manualInp = document.getElementById('cusAddressManual');
-                if (manualInp) {
-                    manualInp.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
+                if (manualInp) manualInp.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
             }
             const targetStep = (selectedAddressProvince && !selectedAddressWard) ? 'ward' : 'province';
@@ -2072,9 +1757,7 @@
             if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
         function closeAddressSheet() {
-            if (selectedAddressProvince && selectedAddressWard) {
-                setAddressListOpen(false);
-            }
+            if (selectedAddressProvince && selectedAddressWard) setAddressListOpen(false);
         }
         function switchAddressStep(step, forceOpen = true) {
             if (step === 'ward' && !selectedAddressProvince) return;
@@ -2084,7 +1767,6 @@
             const tabWard = document.getElementById('addrTabWard');
             const backBar = document.getElementById('addrBackBar');
             const provLabel = document.getElementById('addrCurrentProvinceLabel');
-
             if (tabProv) {
                 tabProv.classList.toggle('active', step === 'province');
                 tabProv.innerText = selectedAddressProvince ? `1. ${selectedAddressProvince.name}` : '1. Tỉnh / Thành phố';
@@ -2096,35 +1778,23 @@
             }
             if (backBar) backBar.style.display = (step === 'ward' && selectedAddressProvince) ? 'flex' : 'none';
             if (provLabel && selectedAddressProvince) provLabel.innerText = selectedAddressProvince.name;
-
             updateAddressSearchPlaceholder();
             updateAddressCountBadge();
             if (forceOpen) setAddressListOpen(true);
-
-            if (step === 'province') {
-                loadProvincesIntoSheet(false);
-            } else {
-                loadWardsForSelectedProvince(selectedAddressProvince, false);
-            }
+            if (step === 'province') loadProvincesIntoSheet(false);
+            else loadWardsForSelectedProvince(selectedAddressProvince, false);
         }
         function loadProvincesIntoSheet(forceRetry) {
             if (!forceRetry && addressProvinces.length > 0) {
-                isAddressLoading = false;
-                addressLoadError = '';
-                updateAddressCountBadge();
-                renderAddressList();
-                return;
+                isAddressLoading = false; addressLoadError = '';
+                updateAddressCountBadge(); renderAddressList(); return;
             }
-            isAddressLoading = true;
-            addressLoadError = '';
-            renderAddressList();
+            isAddressLoading = true; addressLoadError = ''; renderAddressList();
             ensureProvincesLoaded(forceRetry)
                 .then(() => {
                     if (currentAddressStep === 'province') {
-                        isAddressLoading = false;
-                        addressLoadError = '';
-                        updateAddressCountBadge();
-                        renderAddressList();
+                        isAddressLoading = false; addressLoadError = '';
+                        updateAddressCountBadge(); renderAddressList();
                     }
                 })
                 .catch(() => {
@@ -2137,18 +1807,12 @@
         }
         function loadWardsForSelectedProvince(provinceObj, forceRetry) {
             const reqId = ++wardRequestSeq;
-            isAddressLoading = true;
-            addressLoadError = '';
-            currentWardsList = [];
-            renderAddressList();
+            isAddressLoading = true; addressLoadError = ''; currentWardsList = []; renderAddressList();
             fetchWardsForProvince(provinceObj, forceRetry)
                 .then(list => {
                     if (reqId !== wardRequestSeq) return;
-                    currentWardsList = list;
-                    isAddressLoading = false;
-                    addressLoadError = '';
-                    updateAddressCountBadge();
-                    renderAddressList();
+                    currentWardsList = list; isAddressLoading = false; addressLoadError = '';
+                    updateAddressCountBadge(); renderAddressList();
                 })
                 .catch(() => {
                     if (reqId !== wardRequestSeq) return;
@@ -2169,27 +1833,16 @@
             if (shouldRender) renderAddressList();
         }
         function handleAddressSearchInput() {
-            if (!isAddressListOpen) {
-                openAddressListInline();
-                return;
-            }
+            if (!isAddressListOpen) { openAddressListInline(); return; }
             renderAddressList();
         }
         function handleAddressSearchKeydown(ev) {
             if (ev.key === 'Enter') {
                 ev.preventDefault();
-                if (!isAddressListOpen) {
-                    openAddressListInline();
-                    return;
-                }
-                if (addrRenderItems.length > 0 && !isAddressLoading && !addressLoadError) {
-                    handleAddressItemClick(0);
-                }
+                if (!isAddressListOpen) { openAddressListInline(); return; }
+                if (addrRenderItems.length > 0 && !isAddressLoading && !addressLoadError) handleAddressItemClick(0);
             } else if (ev.key === 'Escape') {
-                if (selectedAddressProvince && selectedAddressWard) {
-                    ev.stopPropagation();
-                    setAddressListOpen(false);
-                }
+                if (selectedAddressProvince && selectedAddressWard) { ev.stopPropagation(); setAddressListOpen(false); }
             }
         }
         function filterAndRankAddressItems(baseItems, rawKeyword) {
@@ -2217,10 +1870,8 @@
             const clearBtn = document.getElementById('addrSearchClear');
             const hintEl = document.getElementById('addrListHintText');
             if (!listEl) return;
-
             const rawKeyword = (searchInp ? searchInp.value : '').trim();
             if (clearBtn) clearBtn.style.display = rawKeyword ? 'inline-flex' : 'none';
-
             if (isAddressLoading) {
                 addrRenderItems = [];
                 listEl.innerHTML = `<div class="addr-status-box"><i class="fa-solid fa-spinner fa-spin" style="font-size:20px; color:#004aad; margin-bottom:6px;"></i><br>Đang tải danh sách ${currentAddressStep === 'province' ? 'Tỉnh/Thành phố' : 'Xã/Phường'}...</div>`;
@@ -2237,10 +1888,8 @@
                     </div>`;
                 return;
             }
-
             const baseItems = currentAddressStep === 'province' ? addressProvinces : currentWardsList;
             const filtered = filterAndRankAddressItems(baseItems, rawKeyword);
-
             addrRenderItems = filtered;
             if (hintEl) {
                 hintEl.innerText = rawKeyword
@@ -2253,11 +1902,9 @@
                 listEl.innerHTML = '<div class="addr-status-box">Không tìm thấy địa danh phù hợp.</div>';
                 return;
             }
-
             const activeCode = currentAddressStep === 'province'
                 ? (selectedAddressProvince ? selectedAddressProvince.code : '')
                 : (selectedAddressWard ? selectedAddressWard.code : '');
-
             listEl.innerHTML = filtered.map((item, idx) => {
                 const isSelected = activeCode && String(item.code) === String(activeCode);
                 return `
@@ -2302,7 +1949,6 @@
             const selectedBar = document.getElementById('addrSelectedBar');
             const collapseBtn = document.getElementById('addrCollapseBtn');
             if (!hiddenEl || !displayEl || !cardEl || !selectedBar) return;
-
             if (isManualAddressMode) {
                 const manualVal = (document.getElementById('cusAddressManual')?.value || '').trim().slice(0, 300);
                 hiddenEl.value = manualVal;
@@ -2311,7 +1957,6 @@
                 updateAddressCountBadge();
                 return;
             }
-
             const detailVal = (document.getElementById('cusAddressDetail')?.value || '').trim().slice(0, 120);
             if (selectedAddressProvince && selectedAddressWard) {
                 const baseAddr = `${selectedAddressWard.name}, ${selectedAddressProvince.name}`;
@@ -2345,12 +1990,8 @@
             switchAddressStep(selectedAddressProvince && !selectedAddressWard ? 'ward' : 'province', true);
         }
         function resetAddressPicker() {
-            selectedAddressProvince = null;
-            selectedAddressWard = null;
-            currentWardsList = [];
-            currentAddressStep = 'province';
-            isManualAddressMode = false;
-            addressLoadError = '';
+            selectedAddressProvince = null; selectedAddressWard = null; currentWardsList = [];
+            currentAddressStep = 'province'; isManualAddressMode = false; addressLoadError = '';
             const detailEl = document.getElementById('cusAddressDetail');
             const manualEl = document.getElementById('cusAddressManual');
             const manualWrap = document.getElementById('addrManualWrap');
@@ -2360,20 +2001,10 @@
             if (detailEl) detailEl.value = '';
             if (manualEl) manualEl.value = '';
             if (manualWrap) manualWrap.style.display = 'none';
-            if (tabProv) {
-                tabProv.classList.add('active');
-                tabProv.innerText = '1. Tỉnh / Thành phố';
-            }
-            if (tabWard) {
-                tabWard.classList.remove('active');
-                tabWard.disabled = true;
-                tabWard.innerText = '2. Xã / Phường';
-            }
+            if (tabProv) { tabProv.classList.add('active'); tabProv.innerText = '1. Tỉnh / Thành phố'; }
+            if (tabWard) { tabWard.classList.remove('active'); tabWard.disabled = true; tabWard.innerText = '2. Xã / Phường'; }
             if (backBar) backBar.style.display = 'none';
-            clearAddressSearch(false);
-            updateAddressSearchPlaceholder();
-            setAddressListOpen(false);
-            updateCombinedAddressValue();
+            clearAddressSearch(false); updateAddressSearchPlaceholder(); setAddressListOpen(false); updateCombinedAddressValue();
             if (addressProvinces.length > 0) renderAddressList();
         }
         function initInlineAddressOnCartOpen() {
@@ -2385,7 +2016,6 @@
             const shouldExpand = !(selectedAddressProvince && selectedAddressWard) && isAddressListOpen;
             setAddressListOpen(shouldExpand);
         }
-
         (function initAddressPickerEvents() {
             const listEl = document.getElementById('addrListContainer');
             if (listEl) {
@@ -2434,15 +2064,12 @@
         function changeQty(index, delta) {
             cart[index].qty += delta;
             if (cart[index].qty <= 0) cart.splice(index, 1);
-            updateCartBadge();
-            openCartModal();
+            updateCartBadge(); openCartModal();
         }
         function removeItem(index) {
             cart.splice(index, 1);
-            updateCartBadge();
-            openCartModal();
+            updateCartBadge(); openCartModal();
         }
-
         const LOCAL_ORDERS_KEY = 'anhnhung_customer_orders_v1';
         const LOCAL_PHONE_KEY = 'anhnhung_customer_phone_v1';
         const LOCAL_DEL_CANCEL_KEY = 'anhnhung_deleted_cancelled_v1';
@@ -2455,12 +2082,7 @@
         let pendingCancelOrderId = '';
         let draftRatings = {};
         let isLookupBarHidden = false;
-        let sessionLookupPhone = ''; // Chỉ lưu tạm trong RAM, KHÔNG lưu localStorage để bảo mật SĐT
-
-        function getOrderAuthToken(orderId) {
-            const found = customerOrders.find(o => String(o.orderId) === String(orderId));
-            return (found && found.orderToken) ? String(found.orderToken) : '';
-        }
+        let sessionLookupPhone = '';
         function isUserTypingComment() {
             const active = document.activeElement;
             return Boolean(active && active.classList && active.classList.contains('oh-comment-input'));
@@ -2508,10 +2130,8 @@
                 el.innerText = count;
                 el.style.display = count > 0 ? 'inline-block' : 'none';
             };
-            setBadge('badgeWait', cWait);
-            setBadge('badgePickup', cPickup);
-            setBadge('badgeShipping', cShipping);
-            setBadge('badgeReview', cReview);
+            setBadge('badgeWait', cWait); setBadge('badgePickup', cPickup);
+            setBadge('badgeShipping', cShipping); setBadge('badgeReview', cReview);
         }
         function syncCustomerOrders(isManualLookup = false) {
             if (!isManualLookup && isUserTypingComment()) return;
@@ -2532,7 +2152,6 @@
                 .filter(o => o.orderId && o.orderToken)
                 .map(o => `${o.orderId}:${o.orderToken}`)
                 .join(',');
-
             if (!scriptURL || scriptURL.includes('DÁN_ĐƯỜNG_DẪN')) {
                 if (isManualLookup) setLookupBarVisibility(true);
                 if (!isUserTypingComment()) renderOrderHistoryList();
@@ -2543,16 +2162,9 @@
                 if (!isUserTypingComment()) renderOrderHistoryList();
                 return;
             }
-            if (isManualLookup && btnLookup) {
-                btnLookup.disabled = true;
-                btnLookup.innerText = 'Đang tìm...';
-            }
+            if (isManualLookup && btnLookup) { btnLookup.disabled = true; btnLookup.innerText = 'Đang tìm...'; }
             const qs = new URLSearchParams({
-                action: 'getOrders',
-                phone: activePhone,
-                orderIds: orderIds.join(','),
-                orderTokens: orderTokens,
-                t: String(Date.now())
+                action: 'getOrders', phone: activePhone, orderIds: orderIds.join(','), orderTokens: orderTokens, t: String(Date.now())
             });
             fetch(scriptURL + (scriptURL.indexOf('?') === -1 ? '?' : '&') + qs.toString(), { cache: 'no-store' })
                 .then(res => res.json())
@@ -2565,7 +2177,6 @@
                         const oid = String(srv.orderId || '');
                         if (!oid || deletedIdsSet.has(oid)) return;
                         const prev = mapOrders.get(oid) || {};
-                        // Giữ lại orderToken gốc lưu ở client để xác thực các thao tác về sau
                         mapOrders.set(oid, { ...prev, ...srv, orderId: oid, orderToken: prev.orderToken || srv.orderToken || '' });
                     });
                     customerOrders = Array.from(mapOrders.values()).filter(o => !deletedIdsSet.has(String(o.orderId)));
@@ -2585,15 +2196,12 @@
                 .finally(() => {
                     if (btnLookup) { btnLookup.disabled = false; btnLookup.innerText = 'Tra cứu'; }
                     if (isManualLookup && lookupEl) {
-                        lookupEl.value = '';
-                        lookupEl.blur();
-                        localStorage.removeItem(LOCAL_PHONE_KEY);
+                        lookupEl.value = ''; lookupEl.blur(); localStorage.removeItem(LOCAL_PHONE_KEY);
                     }
                 });
         }
         function openOrderHistoryModal(tabKey = 'all') {
-            clearAllDraftComments();
-            setLookupBarVisibility(false);
+            clearAllDraftComments(); setLookupBarVisibility(false);
             const phoneInput = document.getElementById('lookupOrderPhone');
             localStorage.removeItem(LOCAL_PHONE_KEY);
             if (phoneInput) phoneInput.value = '';
@@ -2603,16 +2211,13 @@
             syncCustomerOrders(false);
         }
         function closeOrderHistoryModal() {
-            clearAllDraftComments();
-            sessionLookupPhone = '';
-            localStorage.removeItem(LOCAL_PHONE_KEY);
+            clearAllDraftComments(); sessionLookupPhone = ''; localStorage.removeItem(LOCAL_PHONE_KEY);
             const phoneInput = document.getElementById('lookupOrderPhone');
             if (phoneInput) phoneInput.value = '';
             document.getElementById('orderHistoryModal').style.display = 'none';
         }
         function switchOrderTab(tabKey, el) {
-            clearAllDraftComments();
-            currentOrderTab = tabKey;
+            clearAllDraftComments(); currentOrderTab = tabKey;
             document.querySelectorAll('.oh-tab').forEach(t => t.classList.remove('active'));
             if (el) el.classList.add('active');
             renderOrderHistoryList();
@@ -2641,12 +2246,9 @@
             const foundOrder = customerOrders.find(o => String(o.orderId) === String(orderId));
             const orderToken = foundOrder ? (foundOrder.orderToken || '') : '';
             const orderPhone = foundOrder ? normalizePhoneDigits(foundOrder.phone || '') : normalizePhoneDigits(sessionLookupPhone || '');
-
             if (foundOrder) {
-                foundOrder.status = 'Đã đánh giá';
-                foundOrder.stars = starsIcon;
-                foundOrder.comment = comment;
-                foundOrder.review = reviewSummary;
+                foundOrder.status = 'Đã đánh giá'; foundOrder.stars = starsIcon;
+                foundOrder.comment = comment; foundOrder.review = reviewSummary;
                 saveCustomerOrdersLocal();
             }
             delete draftRatings[orderId];
@@ -2654,20 +2256,15 @@
             renderOrderHistoryList();
             showCustomAlert('Cảm ơn bạn đã đánh giá ' + starNum + ' sao!');
             const fd = new URLSearchParams();
-            fd.append('action', 'submitReview');
-            fd.append('orderId', orderId);
-            fd.append('orderToken', orderToken);
-            fd.append('phone', orderPhone);
-            fd.append('stars', String(starNum));
-            fd.append('starsIcon', starsIcon);
-            fd.append('comment', comment);
+            fd.append('action', 'submitReview'); fd.append('orderId', orderId); fd.append('orderToken', orderToken);
+            fd.append('phone', orderPhone); fd.append('stars', String(starNum));
+            fd.append('starsIcon', starsIcon); fd.append('comment', comment);
             fetch(scriptURL, { method: 'POST', mode: 'no-cors', body: fd });
         }
         function deleteOrderItem(orderId, isCancelledTab) {
             const foundOrder = customerOrders.find(o => String(o.orderId) === String(orderId));
             const orderToken = foundOrder ? (foundOrder.orderToken || '') : '';
             const orderPhone = foundOrder ? normalizePhoneDigits(foundOrder.phone || '') : normalizePhoneDigits(sessionLookupPhone || '');
-
             customerOrders = customerOrders.filter(o => String(o.orderId) !== String(orderId));
             saveCustomerOrdersLocal();
             const deletedIdsSet = new Set(JSON.parse(localStorage.getItem(LOCAL_DEL_CANCEL_KEY) || '[]'));
@@ -2677,9 +2274,7 @@
             showCustomAlert('Đã xoá đơn khỏi danh sách.');
             const fd = new URLSearchParams();
             fd.append('action', isCancelledTab ? 'deleteCancelledOrder' : 'deleteReviewedOrder');
-            fd.append('orderId', orderId);
-            fd.append('orderToken', orderToken);
-            fd.append('phone', orderPhone);
+            fd.append('orderId', orderId); fd.append('orderToken', orderToken); fd.append('phone', orderPhone);
             fetch(scriptURL, { method: 'POST', mode: 'no-cors', body: fd });
         }
         function renderOrderHistoryList() {
@@ -2690,9 +2285,7 @@
             const deletedIdsSet = new Set(JSON.parse(localStorage.getItem(LOCAL_DEL_CANCEL_KEY) || '[]'));
             const filtered = customerOrders.filter(o => {
                 if (deletedIdsSet.has(String(o.orderId))) return false;
-                if (filterPhone && filterPhone.length >= 8) {
-                    if (normalizePhoneDigits(o.phone) !== filterPhone) return false;
-                }
+                if (filterPhone && filterPhone.length >= 8 && normalizePhoneDigits(o.phone) !== filterPhone) return false;
                 const tab = mapSheetStatusToTab(o.status, o.confirm, Boolean(o.review || o.stars || o.comment));
                 if (currentOrderTab === 'all') return true;
                 if (currentOrderTab === 'review') return tab === 'review' || tab === 'done';
@@ -2709,8 +2302,7 @@
             listEl.innerHTML = filtered.map(o => {
                 const oid = String(o.orderId || '');
                 const tab = mapSheetStatusToTab(o.status, o.confirm, Boolean(o.review || o.stars || o.comment));
-                let badgeClass = 'st-wait';
-                let statusLabel = o.status || 'Chờ xác nhận';
+                let badgeClass = 'st-wait', statusLabel = o.status || 'Chờ xác nhận';
                 if (tab === 'pickup') { badgeClass = 'st-pickup'; statusLabel = 'Đã xác nhận - Chờ lấy hàng'; }
                 else if (tab === 'shipping') { badgeClass = 'st-shipping'; statusLabel = 'Đang giao hàng'; }
                 else if (tab === 'review') { badgeClass = 'st-done'; statusLabel = 'Đã nhận hàng - Chờ đánh giá'; }
@@ -2721,25 +2313,16 @@
                 const isCancelledOrder = (tab === 'cancelled') || (currentOrderTab === 'cancelled') || rawStatusLower.includes('huỷ') || rawStatusLower.includes('hủy');
                 const isReviewSection = (currentOrderTab === 'review') || (tab === 'review') || (tab === 'done');
                 let actionButtons = '';
-                if (!isCancelledOrder && (tab === 'wait' || tab === 'pickup')) {
-                    actionButtons += `<button type="button" class="btn-oh-cancel" onclick="openCancelOrderModal('${safeOrderIdJs}')">Huỷ đơn hàng</button>`;
-                }
-                if (!isCancelledOrder && (tab === 'pickup' || tab === 'shipping')) {
-                    actionButtons += `<button type="button" class="btn-oh-primary" onclick="markOrderReceived('${safeOrderIdJs}')">Đã nhận được hàng</button>`;
-                }
-                if (isCancelledOrder) {
-                    actionButtons += `<button type="button" class="btn-oh-cancel" style="background:#fff5f5; border-color:#d70018; color:#d70018; font-weight:700;" onclick="deleteOrderItem('${safeOrderIdJs}', true)"><i class="fa-solid fa-trash"></i> Xoá</button>`;
-                } else if (isReviewSection) {
-                    actionButtons += `<button type="button" class="btn-oh-cancel" style="background:#fff5f5; border-color:#d70018; color:#d70018; font-weight:700;" onclick="deleteOrderItem('${safeOrderIdJs}', false)"><i class="fa-solid fa-trash"></i> Xoá</button>`;
-                }
+                if (!isCancelledOrder && (tab === 'wait' || tab === 'pickup')) actionButtons += `<button type="button" class="btn-oh-cancel" onclick="openCancelOrderModal('${safeOrderIdJs}')">Huỷ đơn hàng</button>`;
+                if (!isCancelledOrder && (tab === 'pickup' || tab === 'shipping')) actionButtons += `<button type="button" class="btn-oh-primary" onclick="markOrderReceived('${safeOrderIdJs}')">Đã nhận được hàng</button>`;
+                if (isCancelledOrder) actionButtons += `<button type="button" class="btn-oh-cancel" style="background:#fff5f5; border-color:#d70018; color:#d70018; font-weight:700;" onclick="deleteOrderItem('${safeOrderIdJs}', true)"><i class="fa-solid fa-trash"></i> Xoá</button>`;
+                else if (isReviewSection) actionButtons += `<button type="button" class="btn-oh-cancel" style="background:#fff5f5; border-color:#d70018; color:#d70018; font-weight:700;" onclick="deleteOrderItem('${safeOrderIdJs}', false)"><i class="fa-solid fa-trash"></i> Xoá</button>`;
                 let ratingBoxHtml = '';
                 if (currentOrderTab === 'review' || tab === 'review') {
                     const currentStar = (draftRatings[oid] && draftRatings[oid].stars) ? draftRatings[oid].stars : 5;
                     const currentComment = (draftRatings[oid] && draftRatings[oid].comment) ? draftRatings[oid].comment : '';
                     let starsHtml = '';
-                    for (let s = 1; s <= 5; s++) {
-                        starsHtml += `<button type="button" class="oh-star-btn ${s <= currentStar ? 'active' : ''}" onclick="setCardStar('${safeOrderIdJs}', ${s})">★</button>`;
-                    }
+                    for (let s = 1; s <= 5; s++) starsHtml += `<button type="button" class="oh-star-btn ${s <= currentStar ? 'active' : ''}" onclick="setCardStar('${safeOrderIdJs}', ${s})">★</button>`;
                     const inputId = 'ohComment_' + encodeURIComponent(oid);
                     ratingBoxHtml = `
                         <div style="margin-top:8px; padding-top:8px; border-top:1px dashed #e5e7eb;">
@@ -2752,8 +2335,7 @@
                                 <input type="text" id="${inputId}" class="oh-comment-input" maxlength="500" value="${escapeHtml(currentComment)}" oninput="setCardComment('${safeOrderIdJs}', this.value)" placeholder="Nhập Comment đánh giá sản phẩm...">
                                 <button type="button" class="btn-oh-primary" onclick="submitCardReview('${safeOrderIdJs}')">Gửi đánh giá</button>
                             </div>
-                        </div>
-                    `;
+                        </div>`;
                 }
                 return `
                     <div class="oh-card" data-order-id="${escapeHtml(oid)}">
@@ -2769,8 +2351,7 @@
                         ${o.review ? `<div style="font-size:12.5px; color:#0f5132; background:#f1f8f5; padding:6px 8px; border-radius:6px; margin-top:6px;">Đánh giá đã gửi: <b>${escapeHtml(o.review)}</b></div>` : ''}
                         ${ratingBoxHtml}
                         ${actionButtons ? `<div class="oh-actions">${actionButtons}</div>` : ''}
-                    </div>
-                `;
+                    </div>`;
             }).join('');
         }
         function openCancelOrderModal(orderId) {
@@ -2792,58 +2373,34 @@
             const foundOrder = customerOrders.find(o => String(o.orderId) === String(pendingCancelOrderId));
             const orderToken = foundOrder ? (foundOrder.orderToken || '') : '';
             const orderPhone = foundOrder ? normalizePhoneDigits(foundOrder.phone || '') : normalizePhoneDigits(sessionLookupPhone || '');
-
-            if (foundOrder) {
-                foundOrder.status = 'Đã huỷ đơn';
-                foundOrder.cancelReason = finalReason;
-                saveCustomerOrdersLocal();
-                renderOrderHistoryList();
-            }
-            closeCancelOrderModal();
-            showCustomAlert('Đã huỷ đơn hàng (' + finalReason + ')');
+            if (foundOrder) { foundOrder.status = 'Đã huỷ đơn'; foundOrder.cancelReason = finalReason; saveCustomerOrdersLocal(); renderOrderHistoryList(); }
+            closeCancelOrderModal(); showCustomAlert('Đã huỷ đơn hàng (' + finalReason + ')');
             const fd = new URLSearchParams();
-            fd.append('action', 'cancelOrder');
-            fd.append('orderId', pendingCancelOrderId);
-            fd.append('orderToken', orderToken);
-            fd.append('phone', orderPhone);
-            fd.append('reason', finalReason);
+            fd.append('action', 'cancelOrder'); fd.append('orderId', pendingCancelOrderId);
+            fd.append('orderToken', orderToken); fd.append('phone', orderPhone); fd.append('reason', finalReason);
             fetch(scriptURL, { method: 'POST', mode: 'no-cors', body: fd });
         }
         function markOrderReceived(orderId) {
             const foundOrder = customerOrders.find(o => String(o.orderId) === String(orderId));
             const orderToken = foundOrder ? (foundOrder.orderToken || '') : '';
             const orderPhone = foundOrder ? normalizePhoneDigits(foundOrder.phone || '') : normalizePhoneDigits(sessionLookupPhone || '');
-
-            if (foundOrder) {
-                foundOrder.status = 'Đã nhận hàng';
-                saveCustomerOrdersLocal();
-                renderOrderHistoryList();
-            }
+            if (foundOrder) { foundOrder.status = 'Đã nhận hàng'; saveCustomerOrdersLocal(); renderOrderHistoryList(); }
             showCustomAlert('Cảm ơn bạn đã xác nhận nhận hàng!');
             const fd = new URLSearchParams();
-            fd.append('action', 'confirmReceived');
-            fd.append('orderId', orderId);
-            fd.append('orderToken', orderToken);
-            fd.append('phone', orderPhone);
+            fd.append('action', 'confirmReceived'); fd.append('orderId', orderId);
+            fd.append('orderToken', orderToken); fd.append('phone', orderPhone);
             fetch(scriptURL, { method: 'POST', mode: 'no-cors', body: fd });
         }
         function submitToGoogleSheet(e) {
             e.preventDefault();
             if (cart.length === 0) { showCustomAlert('Giỏ hàng trống!'); return; }
-
-            // 1. Kiểm tra Honeypot chống bot spam
             const hpVal = (document.getElementById('websiteUrl')?.value || '').trim();
-            if (hpVal !== '') {
-                showCustomAlert('Yêu cầu không hợp lệ.');
-                return;
-            }
-            // 2. Chống gửi đơn liên tục (Rate limit phía client)
+            if (hpVal !== '') { showCustomAlert('Yêu cầu không hợp lệ.'); return; }
             const nowMs = Date.now();
             if (nowMs - lastOrderSubmitTime < ORDER_COOLDOWN_MS) {
                 showCustomAlert('Bạn vừa đặt đơn. Vui lòng đợi vài giây trước khi đặt đơn tiếp theo.');
                 return;
             }
-
             const payCode = document.getElementById('selectedPaymentCode')?.value || 'COD';
             const payLabel = document.getElementById('selectedPaymentLabel')?.innerText || 'COD - Thanh toán khi giao';
             const prepayChecked = document.getElementById('prepayConfirmedCheck')?.checked;
@@ -2855,7 +2412,6 @@
             const phone = document.getElementById('cusPhone').value.trim();
             updateCombinedAddressValue();
             const address = document.getElementById('cusAddress').value.trim().slice(0, 300);
-
             if (name.length < 2) { showCustomAlert('Vui lòng nhập họ tên hợp lệ.'); return; }
             if (!isValidVietnamesePhone(phone)) { showCustomAlert('Vui lòng nhập số điện thoại hợp lệ (10-11 số, bắt đầu bằng 0).'); return; }
             if (!isManualAddressMode && (!selectedAddressProvince || !selectedAddressWard)) {
@@ -2866,11 +2422,8 @@
                 return;
             }
             if (address.length < 5) { showCustomAlert('Vui lòng chọn hoặc nhập địa chỉ giao hàng đầy đủ hơn.'); return; }
-
             const soLuong = cart.reduce((sum, i) => sum + (Number(i.qty) || 1), 0);
-            const itemsPayload = cart.map(i => ({
-                id: i.id, brand: i.brand || '', name: i.name, qty: i.qty, price: i.price
-            }));
+            const itemsPayload = cart.map(i => ({ id: i.id, brand: i.brand || '', name: i.name, qty: i.qty, price: i.price }));
             const cartDetails = cart.map(i => `[${i.brand || ''}] ${i.name} (x${i.qty})`).join('; ');
             const totalAmount = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
             const orderId = 'DH' + nowMs;
@@ -2878,86 +2431,43 @@
             const now = new Date();
             const initStatus = payCode === 'COD' ? 'Chờ xác nhận' : 'Chờ xác nhận thanh toán';
             lastOrderSubmitTime = nowMs;
-
             sessionLookupPhone = normalizePhoneDigits(phone);
             localStorage.removeItem(LOCAL_PHONE_KEY);
             customerOrders.unshift({
-                orderId: orderId,
-                orderToken: orderToken,
-                date: now.toLocaleDateString('vi-VN'),
-                time: now.toLocaleTimeString('vi-VN'),
-                name: name,
-                phone: normalizePhoneDigits(phone),
-                address: address,
-                products: cartDetails,
-                quantity: soLuong,
-                total: totalAmount,
-                status: initStatus,
-                confirm: '',
-                cancelReason: '',
-                stars: '',
-                comment: '',
-                review: '',
-                payMethod: payLabel
+                orderId, orderToken, date: now.toLocaleDateString('vi-VN'), time: now.toLocaleTimeString('vi-VN'),
+                name, phone: normalizePhoneDigits(phone), address, products: cartDetails, quantity: soLuong,
+                total: totalAmount, status: initStatus, confirm: '', cancelReason: '', stars: '', comment: '', review: '', payMethod: payLabel
             });
             saveCustomerOrdersLocal();
             const submitBtn = document.getElementById('submitBtn');
-            submitBtn.innerText = 'Đang gửi đơn...';
-            submitBtn.disabled = true;
+            submitBtn.innerText = 'Đang gửi đơn...'; submitBtn.disabled = true;
             const resetAfterOrder = (msg) => {
-                submitBtn.innerText = 'Xác Nhận Đặt Hàng';
-                submitBtn.disabled = false;
-                cart = [];
-                updateCartBadge();
-                closeCartModal();
-                document.getElementById('orderForm').reset();
-                resetAddressPicker();
+                submitBtn.innerText = 'Xác Nhận Đặt Hàng'; submitBtn.disabled = false;
+                cart = []; updateCartBadge(); closeCartModal();
+                document.getElementById('orderForm').reset(); resetAddressPicker();
                 document.getElementById('selectedPaymentCode').value = 'COD';
                 document.getElementById('selectedPaymentLabel').innerText = 'COD - Thanh toán khi giao';
-                refreshActivePrepayPreview();
-                showCustomAlert(msg);
+                refreshActivePrepayPreview(); showCustomAlert(msg);
             };
-            if (!scriptURL || scriptURL.includes('DÁN_ĐƯỜNG_DẪN')) {
-                setTimeout(() => resetAfterOrder('Đặt hàng thành công! (Chưa cấu hình link Google Sheets)'), 800);
-                return;
-            }
             const formData = new URLSearchParams();
-            formData.append('action', 'createOrder');
-            formData.append('orderId', orderId);
-            formData.append('orderToken', orderToken);
-            formData.append('websiteUrl', ''); // Honeypot
-            formData.append('name', name);
-            formData.append('phone', normalizePhoneDigits(phone));
-            formData.append('address', address);
-            formData.append('itemsJson', JSON.stringify(itemsPayload));
-            formData.append('cartDetails', cartDetails);
-            formData.append('quantity', soLuong);
-            formData.append('total', totalAmount);
-            formData.append('payMethod', payLabel);
+            formData.append('action', 'createOrder'); formData.append('orderId', orderId); formData.append('orderToken', orderToken);
+            formData.append('websiteUrl', ''); formData.append('name', name); formData.append('phone', normalizePhoneDigits(phone));
+            formData.append('address', address); formData.append('itemsJson', JSON.stringify(itemsPayload));
+            formData.append('cartDetails', cartDetails); formData.append('quantity', soLuong);
+            formData.append('total', totalAmount); formData.append('payMethod', payLabel);
             fetch(scriptURL, { method: 'POST', mode: 'no-cors', body: formData })
-            .then(() => {
-                resetAfterOrder('Đặt hàng thành công!');
-                setTimeout(() => syncCustomerOrders(false), 1500);
-            })
-            .catch(() => {
-                resetAfterOrder('Đặt hàng thành công!');
-            });
+                .then(() => { resetAfterOrder('Đặt hàng thành công!'); setTimeout(() => syncCustomerOrders(false), 1500); })
+                .catch(() => { resetAfterOrder('Đặt hàng thành công!'); });
         }
         loadProductsFromSheet(false);
         ensureProvincesLoaded(false).catch(() => {});
         updateOrderStatusBadges();
         syncCustomerOrders(false);
         setInterval(() => {
-            if (!document.hidden && !isUserTypingComment()) {
-                loadProductsFromSheet(true);
-                syncCustomerOrders(false);
-            }
-        }, 20000);
+            if (!document.hidden && !isUserTypingComment()) { loadProductsFromSheet(true); syncCustomerOrders(false); }
+        }, 4000);
         document.addEventListener('visibilitychange', () => {
-            if (!document.hidden && !isUserTypingComment()) {
-                loadProductsFromSheet(true);
-                syncCustomerOrders(false);
-            }
+            if (!document.hidden && !isUserTypingComment()) { loadProductsFromSheet(true); syncCustomerOrders(false); }
         });
     </script>
 </body>
