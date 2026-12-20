@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
-        body { background-color: #f0f2f5; color: #333; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        body { background-color: #f0f2f5; color: #333; height: 100vh; display: flex; flex-direction: column; overflow: hidden; max-width: 100vw; }
         .top-banner { background: #002b5e; color: #ffcc00; text-align: center; padding: 6px 15px; font-size: 12px; font-weight: bold; flex-shrink: 0; }
         header { background: #004aad; padding: 10px 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 100; }
         .search-container-pill { width: 100%; max-width: 650px; display: flex; align-items: center; background: white; border-radius: 30px; overflow: hidden; padding: 4px 6px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.1); }
@@ -109,7 +109,7 @@
         .zalo-btn-secondary { display: block; width: 100%; background: #f0f2f5; color: #333; text-decoration: none; padding: 11px; border-radius: 8px; font-weight: 600; font-size: 14px; transition: 0.2s; text-align: center; }
         .zalo-btn-secondary:hover { background: #e4e6e9; }
         .modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); justify-content: center; align-items: center; z-index: 999; padding: 15px; overflow-y: auto; }
-        .modal-box, .detail-box { background: white; padding: 25px; border-radius: 12px; width: 100%; max-width: 760px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3); max-height: 90vh; overflow-y: auto; position: relative; scroll-behavior: smooth; }
+        .modal-box, .detail-box { background: white; padding: 25px; border-radius: 12px; width: 100%; max-width: min(760px, calc(100vw - 24px)); min-width: 0; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3); max-height: 90dvh; overflow-y: auto; overflow-x: hidden; position: relative; scroll-behavior: smooth; }
         .detail-nav-bar { display: flex; gap: 20px; border-bottom: 2px solid #eee; padding-bottom: 8px; margin-bottom: 15px; background: white; position: sticky; top: 0; z-index: 20; }
         .detail-nav-item { font-size: 15px; font-weight: 600; color: #666; cursor: pointer; padding-bottom: 4px; transition: 0.2s; border-bottom: 2px solid transparent; margin-bottom: -10px; }
         .detail-nav-item:hover, .detail-nav-item.active { color: #004aad; border-bottom-color: #004aad; }
@@ -185,9 +185,9 @@
         .oh-tabs { display: flex; overflow-x: auto; border-bottom: 1px solid #eee; background: #f8f9fa; margin: 10px 0 12px; border-radius: 6px; }
         .oh-tab { flex: 1; min-width: 96px; padding: 9px 6px; border: none; background: none; font-size: 12.5px; font-weight: 600; color: #555; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
         .oh-tab.active { color: #004aad; border-bottom-color: #004aad; background: #fff; }
-        .oh-phone-bar { display: flex; gap: 8px; margin-bottom: 12px; }
-        .oh-phone-bar input { flex: 1; padding: 8px 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; }
-        .oh-phone-bar button { padding: 8px 14px; background: #004aad; color: #fff; border: none; border-radius: 5px; font-weight: 600; cursor: pointer; font-size: 13px; }
+        .oh-phone-bar { display: flex; gap: 8px; margin-bottom: 12px; width: 100%; min-width: 0; }
+        .oh-phone-bar input { flex: 1 1 auto; min-width: 0; padding: 8px 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; }
+        .oh-phone-bar button { flex-shrink: 0; white-space: nowrap; padding: 8px 14px; background: #004aad; color: #fff; border: none; border-radius: 5px; font-weight: 600; cursor: pointer; font-size: 13px; }
         .oh-card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; margin-bottom: 10px; background: #fff; }
         .oh-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: #666; margin-bottom: 6px; flex-wrap: wrap; }
         .oh-status-pill { padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 11.5px; }
@@ -509,6 +509,15 @@
         input, textarea, select {
             font-size: 16px !important;
         }
+
+        @media (max-width: 768px) {
+            .modal { padding: 10px; }
+            .modal-box, .detail-box { padding: 16px 14px; border-radius: 10px; max-width: calc(100vw - 20px); max-height: 92dvh; }
+            .modal-box .close-x, .detail-box .close-x { top: 10px; right: 12px; }
+            .oh-tabs { max-width: 100%; min-width: 0; }
+            .oh-phone-bar button { padding: 8px 11px; }
+        }
+
         /* Chống zoom khi bấm đúp liên tiếp vào nút bấm trên điện thoại */
         html, body {
             overflow-x: hidden;
