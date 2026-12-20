@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <!-- Security Meta Tags -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -504,6 +504,15 @@
             .addr-list { max-height: 195px; }
             .addr-search-wrap input.addr-search-input,
             .form-group .addr-detail-input { font-size: 16px; }
+        }
+        /* Khóa không cho iPhone tự zoom khi bấm vào ô nhập liệu */
+        input, textarea, select {
+            font-size: 16px !important;
+        }
+        /* Chống zoom khi bấm đúp liên tiếp vào nút bấm trên điện thoại */
+        html, body {
+            overflow-x: hidden;
+            touch-action: manipulation;
         }
     </style>
 </head>
