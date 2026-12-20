@@ -695,7 +695,7 @@
                     <div class="slider-container">
                         <div class="main-slider-img-wrap" onclick="openLightbox()" title="Bấm để phóng to ảnh">
                             <button type="button" class="slider-btn slider-prev" onclick="event.stopPropagation(); moveSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
-                            <img id="mainSliderImg" src="" alt="Hình sản phẩm" onerror="this.src='https://via.placeholder.com/300x180?text=San+Pham'">
+                            <img id="mainSliderImg" src="" alt="Hình sản phẩm" onerror="this.src='data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180' viewBox='0 0 300 180'%3E%3Crect width='300' height='180' fill='%23f1f5f9'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-family='Arial,sans-serif' font-size='14'%3ESan Pham%3C/text%3E%3C/svg%3E'">
                             <button type="button" class="slider-btn slider-next" onclick="event.stopPropagation(); moveSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
                             <div class="slider-counter" id="sliderCounter">1/1</div>
                         </div>
@@ -757,7 +757,7 @@
             <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
             <div class="lightbox-img-wrap">
                 <button type="button" class="slider-btn slider-prev" onclick="moveLightboxSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
-                <img id="lightboxImg" src="" alt="Phóng to ảnh" onerror="this.src='https://via.placeholder.com/600x400?text=San+Pham'">
+                <img id="lightboxImg" src="" alt="Phóng to ảnh" onerror="this.src='data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180' viewBox='0 0 300 180'%3E%3Crect width='300' height='180' fill='%23f1f5f9'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-family='Arial,sans-serif' font-size='14'%3ESan Pham%3C/text%3E%3C/svg%3E'">
                 <button type="button" class="slider-btn slider-next" onclick="moveLightboxSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
                 <div class="lightbox-counter" id="lightboxCounter">1/1</div>
             </div>
@@ -970,7 +970,7 @@
         </div>
     </div>
     <script>
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbzS14REeuUlzlJ5La-mXmu1QK7EQrzhBKWlmtQ3bwgn-iTSjq0A2ni05L34McneAusm1Q/exec';
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzURwAhwq1mHcr4RvXh4MFKONaD3Xu9883mEmfNiZCTpI1HcB1Fb0PIEIS3hqVHjUykcw/exec';
         const PAYMENT_CONFIG = {
             bankId: 'BIDV',
             accountNumber: '56210004491648',
@@ -1406,7 +1406,7 @@
                 }
             } catch (e) {}
             imgEl.onerror = null;
-            imgEl.src = 'https://via.placeholder.com/300x180?text=San+Pham';
+            imgEl.src = 'data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180' viewBox='0 0 300 180'%3E%3Crect width='300' height='180' fill='%23f1f5f9'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-family='Arial,sans-serif' font-size='14'%3ESan Pham%3C/text%3E%3C/svg%3E';
         }
         function toggleZaloPopup() { document.getElementById('zaloPopup').classList.toggle('show'); }
         let alertAutoHideTimer = null;
@@ -1472,7 +1472,7 @@
                         <div style="padding: 0 8px 8px 8px;">
                             <div class="card-actions">
                                 <button type="button" class="btn-detail" onclick="openDetailModal(${safeIdJs})">Chi Tiết</button>
-                                <button type="button" class="btn-buy" onclick="buyNow(${safeIdJs})">Mua Ngay</button>
+                                ${finalPrice > 0 ? `<button type="button" class="btn-buy" onclick="buyNow(${safeIdJs})">Mua Ngay</button>` : `<a href="tel:0376857099" class="btn-buy" style="text-decoration:none;display:flex;align-items:center;justify-content:center;">Báo Giá</a>`}
                             </div>
                         </div>
                     </div>
@@ -1667,7 +1667,7 @@
             document.getElementById('sliderCounter').innerText = `${currentImageIndex + 1}/${imgs.length}`;
             const thumbStrip = document.getElementById('thumbnailStrip');
             thumbStrip.innerHTML = imgs.map((imgSrc, idx) => `
-                <img src="${escapeHtml(sanitizeUrl(imgSrc))}" class="${idx === currentImageIndex ? 'active' : ''}" onclick="setSlide(${idx})" onerror="this.src='https://via.placeholder.com/60?text=Img'">
+                <img src="${escapeHtml(sanitizeUrl(imgSrc))}" class="${idx === currentImageIndex ? 'active' : ''}" onclick="setSlide(${idx})" onerror="this.src='data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180' viewBox='0 0 300 180'%3E%3Crect width='300' height='180' fill='%23f1f5f9'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-family='Arial,sans-serif' font-size='14'%3ESan Pham%3C/text%3E%3C/svg%3E'">
             `).join('');
         }
         function openLightbox() {
@@ -1694,7 +1694,7 @@
             document.getElementById('lightboxCounter').innerText = `${currentImageIndex + 1}/${imgs.length}`;
             const lbThumb = document.getElementById('lightboxThumbnailStrip');
             lbThumb.innerHTML = imgs.map((imgSrc, idx) => `
-                <img src="${escapeHtml(sanitizeUrl(imgSrc))}" class="${idx === currentImageIndex ? 'active' : ''}" onclick="setLightboxSlide(${idx})" onerror="this.src='https://via.placeholder.com/60?text=Img'">
+                <img src="${escapeHtml(sanitizeUrl(imgSrc))}" class="${idx === currentImageIndex ? 'active' : ''}" onclick="setLightboxSlide(${idx})" onerror="this.src='data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180' viewBox='0 0 300 180'%3E%3Crect width='300' height='180' fill='%23f1f5f9'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-family='Arial,sans-serif' font-size='14'%3ESan Pham%3C/text%3E%3C/svg%3E'">
             `).join('');
         }
         function addToCartFromDetail() {
@@ -1817,7 +1817,7 @@
                 qrImg.src = buildVietQrImageUrl(total, memo);
                 qrImg.style.display = 'inline-block';
                 hintEl.innerText = code === 'PREPAY_MOMO'
-                    ? 'Mở ứng dụng MoMo quét mã QR trên hoặc chuyển tới SĐT MoMo đã nêu.'
+                    ? 'Mã QR tạo theo VietQR ngân hàng nhận (BIDV); nếu dùng ví MoMo, vui lòng chuyển tới SĐT MoMo đã nêu.'
                     : 'Mở ứng dụng ngân hàng quét mã VietQR để tự điền đúng số tiền & nội dung.';
             } else {
                 qrImg.style.display = 'none';
@@ -2640,7 +2640,7 @@
             const reviewSummary = `${starsIcon}${comment ? ' - ' + comment : ''}`;
             const foundOrder = customerOrders.find(o => String(o.orderId) === String(orderId));
             const orderToken = foundOrder ? (foundOrder.orderToken || '') : '';
-            const orderPhone = foundOrder ? normalizePhoneDigits(foundOrder.phone || '') : normalizePhoneDigits(localStorage.getItem(LOCAL_PHONE_KEY) || '');
+            const orderPhone = foundOrder ? normalizePhoneDigits(foundOrder.phone || '') : normalizePhoneDigits(sessionLookupPhone || '');
 
             if (foundOrder) {
                 foundOrder.status = 'Đã đánh giá';
@@ -2666,7 +2666,7 @@
         function deleteOrderItem(orderId, isCancelledTab) {
             const foundOrder = customerOrders.find(o => String(o.orderId) === String(orderId));
             const orderToken = foundOrder ? (foundOrder.orderToken || '') : '';
-            const orderPhone = foundOrder ? normalizePhoneDigits(foundOrder.phone || '') : normalizePhoneDigits(localStorage.getItem(LOCAL_PHONE_KEY) || '');
+            const orderPhone = foundOrder ? normalizePhoneDigits(foundOrder.phone || '') : normalizePhoneDigits(sessionLookupPhone || '');
 
             customerOrders = customerOrders.filter(o => String(o.orderId) !== String(orderId));
             saveCustomerOrdersLocal();
@@ -2791,7 +2791,7 @@
             const finalReason = (selected === 'Lý do khác' && otherText) ? ('Lý do khác: ' + otherText) : selected;
             const foundOrder = customerOrders.find(o => String(o.orderId) === String(pendingCancelOrderId));
             const orderToken = foundOrder ? (foundOrder.orderToken || '') : '';
-            const orderPhone = foundOrder ? normalizePhoneDigits(foundOrder.phone || '') : normalizePhoneDigits(localStorage.getItem(LOCAL_PHONE_KEY) || '');
+            const orderPhone = foundOrder ? normalizePhoneDigits(foundOrder.phone || '') : normalizePhoneDigits(sessionLookupPhone || '');
 
             if (foundOrder) {
                 foundOrder.status = 'Đã huỷ đơn';
@@ -2812,7 +2812,7 @@
         function markOrderReceived(orderId) {
             const foundOrder = customerOrders.find(o => String(o.orderId) === String(orderId));
             const orderToken = foundOrder ? (foundOrder.orderToken || '') : '';
-            const orderPhone = foundOrder ? normalizePhoneDigits(foundOrder.phone || '') : normalizePhoneDigits(localStorage.getItem(LOCAL_PHONE_KEY) || '');
+            const orderPhone = foundOrder ? normalizePhoneDigits(foundOrder.phone || '') : normalizePhoneDigits(sessionLookupPhone || '');
 
             if (foundOrder) {
                 foundOrder.status = 'Đã nhận hàng';
@@ -2952,7 +2952,7 @@
                 loadProductsFromSheet(true);
                 syncCustomerOrders(false);
             }
-        }, 4000);
+        }, 20000);
         document.addEventListener('visibilitychange', () => {
             if (!document.hidden && !isUserTypingComment()) {
                 loadProductsFromSheet(true);
