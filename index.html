@@ -2860,7 +2860,7 @@
             formData.append('payMethod', payLabel);
             fetch(scriptURL, { method: 'POST', mode: 'no-cors', body: formData })
             .then(() => {
-                resetAfterOrder('Đặt hàng thành công! Đơn hàng đã được lưu an toàn lên Google Sheets.');
+                resetAfterOrder('Đặt hàng thành công!');
                 setTimeout(() => syncCustomerOrders(false), 1500);
             })
             .catch(() => {
