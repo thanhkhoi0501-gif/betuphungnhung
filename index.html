@@ -708,10 +708,13 @@
         }
         @keyframes waveRing { from { transform: scale(1); opacity: .8; } to { transform: scale(1.7); opacity: 0; } }
         @keyframes phoneShake { 0%, 50%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-22deg); } 20%, 40% { transform: rotate(22deg); } }
-        @media (prefers-reduced-motion: reduce) {
-            .floating-zalo-btn, .floating-zalo-btn::before, .floating-zalo-btn::after, .floating-hotline, .floating-hotline i { animation: none; }
-            .floating-zalo-btn::before, .floating-zalo-btn::after { display: none; }
-        }
+            /* === CHIA TRANG SẢN PHẨM === */
+        .pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; padding: 18px 0 22px; }
+        .pager:empty { display: none; }
+        .pager button { min-width: 38px; height: 38px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #004aad; font-weight: 700; font-size: 14px; cursor: pointer; touch-action: manipulation; }
+        .pager button.active { background: #004aad; border-color: #004aad; color: #fff; }
+        .pager button:disabled { opacity: .4; cursor: default; }
+        .pager span { color: #64748b; padding: 0 2px; }
     </style>
 </head>
 <body>
@@ -792,6 +795,7 @@
         </div>
         <div class="scrollable-product-area">
             <div class="product-grid" id="productGrid"></div>
+                <nav class="pager" id="pager" aria-label="Chuyển trang"></nav>
             <div class="map-container" style="max-width: 500px; margin: 25px auto 10px auto; padding: 0 10px;">
               <h3 style="text-align: center; color: #004aad; margin-bottom: 10px; font-size: 16px;">VỊ TRÍ CỬA HÀNG TRÊN BẢN ĐỒ</h3>
               <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
@@ -1679,6 +1683,31 @@
             const list = document.getElementById('categoryList');
             if (list && list.classList.contains('show')) list.classList.remove('show');
         });
+        const ROWS_PER_PAGE = 4;          // số dòng sản phẩm mỗi trang (sửa 3 hoặc 4 tuỳ ý)
+        let currentPage = 1, lastListKey = '', lastColumns = 0;
+        const gridColumns = () => getComputedStyle(document.getElementById('productGrid')).gridTemplateColumns.split(' ').length || 2;
+        function renderPager(total) {
+            const pager = document.getElementById('pager');
+            if (total <= 1) { pager.innerHTML = ''; return; }
+            const btn = (page, label, extra) => `<button type="button" ${extra || ''} onclick="goToPage(${page})">${label}</button>`;
+            let html = btn(currentPage - 1, '‹', currentPage === 1 ? 'disabled aria-label="Trang trước"' : 'aria-label="Trang trước"');
+            let prev = 0;
+            for (let p = 1; p <= total; p++) {
+                if (p !== 1 && p !== total && Math.abs(p - currentPage) > 1) continue;
+                if (p - prev > 1) html += '<span>…</span>';
+                html += btn(p, p, p === currentPage ? 'class="active" aria-current="page"' : '');
+                prev = p;
+            }
+            html += btn(currentPage + 1, '›', currentPage === total ? 'disabled aria-label="Trang sau"' : 'aria-label="Trang sau"');
+            pager.innerHTML = html;
+        }
+        function goToPage(page) {
+            currentPage = page;
+            renderProducts();
+            document.querySelector('.scrollable-product-area').scrollTop = 0;
+        }
+        // Xoay điện thoại hoặc đổi cỡ cửa sổ làm số cột thay đổi thì chia lại trang
+        window.addEventListener('resize', () => { if (lastColumns && gridColumns() !== lastColumns) renderProducts(); });
         function renderProducts() {
             const grid = document.getElementById('productGrid');
             const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
@@ -1693,11 +1722,19 @@
             const getFinalPrice = (item) => (item.discountPrice && item.discountPrice > 0) ? item.discountPrice : item.price;
             if (currentSort === 'asc') filtered.sort((a, b) => getFinalPrice(a) - getFinalPrice(b));
             else if (currentSort === 'desc') filtered.sort((a, b) => getFinalPrice(b) - getFinalPrice(a));
+            // Đổi danh mục, từ khoá hoặc cách sắp xếp thì về trang 1
+            const listKey = [currentCategory, currentSort, keyword].join('|');
+            if (listKey !== lastListKey) { currentPage = 1; lastListKey = listKey; }
+            lastColumns = gridColumns();
+            const perPage = lastColumns * ROWS_PER_PAGE;
+            const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+            currentPage = Math.min(Math.max(1, currentPage), totalPages);
+            renderPager(totalPages);
             if (filtered.length === 0) {
                 grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #777;">Không tìm thấy sản phẩm phù hợp.</div>';
                 return;
             }
-            grid.innerHTML = filtered.map(p => {
+            grid.innerHTML = filtered.slice((currentPage - 1) * perPage, currentPage * perPage).map(p => {
                 const finalPrice = getFinalPrice(p);
                 const hasDiscount = p.discountPrice && p.discountPrice > 0;
                 const cleanImgs = splitMediaList(p.images).images;
