@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
     <!-- Security Meta Tags -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' data: https://cdnjs.cloudflare.com; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://provinces.open-api.vn https://production.cas.so; frame-src https://www.google.com https://www.youtube.com https://drive.google.com https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Tổng Kho Bếp Từ Ánh Nhung - Hotline: 0376.857.099</title>
@@ -110,8 +111,14 @@
         .zalo-btn-secondary:hover { background: #e4e6e9; }
         .modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); justify-content: center; align-items: center; z-index: 999; padding: 15px; overflow-y: auto; }
         .modal-box, .detail-box { background: white; padding: 25px; border-radius: 12px; width: 100%; max-width: min(760px, calc(100vw - 24px)); min-width: 0; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3); max-height: 90dvh; overflow-y: auto; overflow-x: hidden; position: relative; scroll-behavior: smooth; }
-        .detail-nav-bar { display: flex; gap: 20px; border-bottom: 2px solid #eee; padding-bottom: 8px; margin-bottom: 15px; background: white; position: sticky; top: 0; z-index: 20; }
-        .detail-nav-item { font-size: 15px; font-weight: 600; color: #666; cursor: pointer; padding-bottom: 4px; transition: 0.2s; border-bottom: 2px solid transparent; margin-bottom: -10px; }
+        .detail-nav-bar { display: flex; gap: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; border-bottom: 2px solid #eee; padding-bottom: 8px; margin-bottom: 15px; background: white; position: sticky; top: 0; z-index: 20; scrollbar-width: none; }
+        .detail-nav-bar::-webkit-scrollbar { display: none; }
+        /* Nút đóng nằm trong thanh menu nên luôn nổi ở góc phải, không bị che khi cuộn */
+        .detail-close-btn { position: sticky; right: 0; margin-left: auto; align-self: center; flex-shrink: 0; width: 38px; height: 38px; margin-top: -8px; margin-bottom: -10px; border: none; border-radius: 50%; background: #f0f2f5; color: #333; font-size: 26px; line-height: 1; cursor: pointer; box-shadow: -8px 0 10px white; }
+        .detail-close-btn:hover { background: #d70018; color: white; }
+        /* Thanh menu dính sát mép trên khung, nội dung không lộ ra phía trên khi cuộn */
+        .detail-box .detail-nav-bar { top: -25px; margin-top: -25px; padding-top: 18px; }
+        .detail-nav-item { font-size: 14.5px; font-weight: 600; color: #666; cursor: pointer; padding-bottom: 4px; transition: 0.2s; border-bottom: 2px solid transparent; margin-bottom: -10px; white-space: nowrap; flex-shrink: 0; }
         .detail-nav-item:hover, .detail-nav-item.active { color: #004aad; border-bottom-color: #004aad; }
         .detail-section { padding: 15px 0; border-bottom: 1px solid #f0f0f0; }
         .detail-section-title { font-size: 16px; font-weight: 700; color: #004aad; margin-bottom: 10px; text-transform: uppercase; }
@@ -202,6 +209,32 @@
         .oh-star-btn:hover { transform: scale(1.12); }
         .oh-comment-row { display: flex; gap: 8px; margin-top: 8px; align-items: center; flex-wrap: wrap; }
         .oh-comment-input { flex: 1; min-width: 180px; padding: 7px 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; }
+        /* === ẢNH / VIDEO ĐÁNH GIÁ COMMENT === */
+        .oh-media-toolbar { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+        .btn-oh-media { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border: 1px dashed #004aad; background: #f0f6ff; color: #004aad; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+        .btn-oh-media:hover { background: #e0edff; }
+        .btn-oh-media.disabled { opacity: 0.55; pointer-events: none; }
+        .oh-media-hint { font-size: 11px; color: #666; }
+        .oh-upload-progress { font-size: 12px; color: #004aad; font-weight: 600; margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+        .oh-draft-media-grid, .oh-review-media-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .oh-draft-media-item { position: relative; width: 78px; height: 78px; border-radius: 6px; overflow: hidden; border: 1px solid #cbd5e1; background: #f1f5f9; }
+        .oh-draft-media-item img, .oh-draft-media-item video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .oh-draft-media-badge { position: absolute; left: 4px; bottom: 4px; background: rgba(0,0,0,0.68); color: #fff; font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 4px; }
+        .oh-draft-media-remove { position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border: none; border-radius: 50%; background: rgba(215,0,24,0.92); color: #fff; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; cursor: pointer; padding: 0; }
+        .oh-review-saved { font-size: 12.5px; color: #0f5132; background: #f1f8f5; padding: 8px 10px; border-radius: 6px; margin-top: 8px; border: 1px solid #d1e7dd; }
+        .oh-review-media-thumb { width: 78px; height: 78px; object-fit: cover; border-radius: 6px; border: 1px solid #cce3d8; cursor: pointer; background: #fff; display: block; transition: transform 0.12s; }
+        .oh-review-media-thumb:hover { transform: scale(1.04); }
+        .oh-review-video-wrap { display: flex; flex-direction: column; gap: 3px; width: 152px; }
+        .oh-review-video-el, .oh-review-video-frame { width: 152px; height: 96px; border-radius: 6px; border: 1px solid #cce3d8; background: #000; display: block; }
+        .oh-review-video-link { font-size: 11px; color: #004aad; text-decoration: none; font-weight: 600; }
+        .oh-review-video-link:hover { text-decoration: underline; }
+        .oh-media-lightbox { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88); z-index: 2500; justify-content: center; align-items: center; padding: 16px; }
+        .oh-media-lightbox-inner { position: relative; max-width: min(92vw, 880px); max-height: 90vh; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .oh-media-lightbox-close { position: fixed; top: 14px; right: 16px; width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(255,255,255,0.92); color: #111; font-size: 24px; line-height: 36px; cursor: pointer; font-weight: bold; z-index: 2510; }
+        .oh-media-lightbox-img { max-width: 100%; max-height: 84vh; object-fit: contain; border-radius: 8px; background: #000; }
+        .oh-media-lightbox-video { width: min(90vw, 800px); max-height: 82vh; border-radius: 8px; background: #000; border: none; }
+        .oh-media-lightbox-frame { width: min(90vw, 800px); height: min(65vh, 520px); border-radius: 8px; border: none; background: #000; }
+        .oh-media-lightbox-link { margin-top: 10px; color: #fff; background: rgba(255,255,255,0.18); padding: 6px 14px; border-radius: 999px; font-size: 13px; text-decoration: none; font-weight: 600; }
         .hp-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; height: 0; width: 0; overflow: hidden; }
         .security-badge { font-size: 11px; color: #198754; display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; }
         /* === BỘ CHỌN ĐỊA CHỈ 2 CẤP TRỰC TIẾP TRONG FORM (KHÔNG CẦN POPUP) === */
@@ -546,6 +579,7 @@
         @media (max-width: 768px) {
             .modal { padding: 10px; }
             .modal-box, .detail-box { padding: 16px 14px; border-radius: 10px; max-width: calc(100vw - 20px); max-height: 92dvh; }
+            .detail-box .detail-nav-bar { top: -16px; margin-top: -16px; padding-top: 14px; }
             .modal-box .close-x, .detail-box .close-x { top: 10px; right: 12px; }
             .oh-tabs { max-width: 100%; min-width: 0; }
         }
@@ -556,6 +590,106 @@
         }
         button, a, .product-card, .order-status-item, .pay-selector-card, .pay-method-row, .addr-item, .modal, .detail-box, .modal-box {
             touch-action: manipulation;
+        }
+        /* === ĐÁNH GIÁ & BÌNH LUẬN DƯỚI TỪNG SẢN PHẨM === */
+        .prod-card-rating { font-size: 11px; color: #555; margin-top: 3px; display: flex; align-items: center; gap: 4px; }
+        .prod-card-rating .star { color: #ffb400; font-size: 12px; }
+        .prod-reviews-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: #f8fafd; border: 1px solid #dce6f5; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+        .prod-reviews-score { font-size: 14px; font-weight: 700; color: #004aad; display: flex; align-items: center; gap: 6px; }
+        .prod-review-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+        .prod-filter-btn { padding: 4px 10px; border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .prod-filter-btn.active { background: #004aad; color: #fff; border-color: #004aad; }
+        .prod-reviews-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; max-height: 360px; overflow-y: auto; padding-right: 4px; }
+        .prod-review-item { background: #f8fafd; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; font-size: 13.5px; }
+        .prod-review-item.verified { background: #f1f8f5; border-color: #c6e6d5; }
+        .prod-review-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+        .prod-review-author { font-weight: 700; color: #004aad; }
+        .badge-verified-buy { background: #198754; color: #fff; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: 6px; display: inline-flex; align-items: center; gap: 3px; }
+        .prod-review-stars { color: #ffb400; font-size: 14px; letter-spacing: 1px; margin-bottom: 4px; }
+        .prod-review-text { color: #222; line-height: 1.5; white-space: pre-line; }
+        .prod-comment-form { display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid #dce6f5; border-radius: 8px; padding: 12px; margin-top: 14px; }
+        .prod-comment-form input, .prod-comment-form textarea { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
+        .prod-comment-form textarea { resize: vertical; min-height: 60px; }
+        .prod-buyer-note { font-size: 12px; color: #198754; font-weight: 600; background: #eefaf3; border: 1px solid #c6e6d5; border-radius: 6px; padding: 6px 9px; }
+        .prod-star-picker { display: inline-flex; gap: 4px; font-size: 20px; cursor: pointer; user-select: none; margin-left: 6px; vertical-align: middle; }
+        .prod-star-picker span { color: #cbd5e1; }
+        .prod-star-picker span.on { color: #ffb400; }
+    
+        /* === NÚT (+) TẢI ẢNH/VIDEO & NÚT XEM THÊM TRONG BÌNH LUẬN SẢN PHẨM === */
+        .prod-cmt-input-bar {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .prod-cmt-input-bar textarea { resize: none !important;
+            flex: 1;
+            min-width: 0;
+            width: auto;
+        }
+        .btn-prod-cmt-plus {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            border: 1.5px dashed #004aad;
+            background: #f0f6ff;
+            color: #004aad;
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 0.15s, border-color 0.15s;
+            user-select: none;
+        }
+        .btn-prod-cmt-plus:hover {
+            background: #e0edff;
+            border-color: #00337a;
+        }
+        .btn-prod-cmt-plus.disabled {
+            opacity: 0.55;
+            pointer-events: none;
+        }
+        .prod-cmt-media-note {
+            font-size: 11px;
+            color: #64748b;
+        }
+        .prod-review-text.clamped {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .btn-review-toggle-more {
+            background: none;
+            border: none;
+            color: #004aad;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 3px 0 0;
+            display: inline-block;
+        }
+        .btn-review-toggle-more:hover {
+            text-decoration: underline;
+        }
+        .btn-reviews-load-more {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #004aad;
+            background: #f0f6ff;
+            color: #004aad;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+        .btn-reviews-load-more:hover {
+            background: #e0edff;
         }
     </style>
 </head>
@@ -677,12 +811,13 @@
     <!-- Modal Chi Tiết Sản Phẩm -->
     <div class="modal" id="detailModal">
         <div class="detail-box" id="detailBoxModal" onscroll="handleModalScroll()">
-            <span class="close-x" onclick="closeDetailModal()">&times;</span>
             <div class="detail-nav-bar">
                 <div class="detail-nav-item active" onclick="scrollToSection('sec-image', this)">Hình ảnh</div>
                 <div class="detail-nav-item" onclick="scrollToSection('sec-price', this)">Giá/Khuyến mãi</div>
                 <div class="detail-nav-item" onclick="scrollToSection('sec-policy', this)">Chính sách</div>
                 <div class="detail-nav-item" onclick="scrollToSection('sec-specs', this)">Thông số</div>
+                <div class="detail-nav-item" id="navCommentsTab" onclick="scrollToSection('sec-comments', this)">Bình luận</div>
+                <button type="button" class="detail-close-btn" onclick="closeDetailModal()" aria-label="Đóng">&times;</button>
             </div>
             <div id="sec-image" class="detail-section">
                 <div class="detail-header" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
@@ -733,11 +868,54 @@
                     <li>Miễn phí tư vấn, hỗ trợ kỹ thuật và hướng dẫn sử dụng chi tiết.</li>
                 </ul>
             </div>
-            <div id="sec-specs" class="detail-section" style="border-bottom: none;">
+            <div id="sec-specs" class="detail-section">
                 <div class="detail-section-title">Thông số kỹ thuật chi tiết</div>
                 <table class="specs-table" id="dtSpecsTable">
                     <tr><th>Thông tin</th><td>Đang cập nhật chi tiết kỹ thuật sản phẩm...</td></tr>
                 </table>
+            </div>
+            <div id="sec-comments" class="detail-section" style="border-bottom: none;">
+                <div class="detail-section-title">Đánh giá &amp; Bình luận sản phẩm</div>
+                <div class="prod-reviews-summary">
+                    <div class="prod-reviews-score" id="prodReviewsSummary">Chưa có đánh giá</div>
+                    <div class="prod-review-filters">
+                        <button type="button" class="prod-filter-btn active" data-filter="all" onclick="setProductReviewFilter('all', this)">Tất cả</button>
+                        <button type="button" class="prod-filter-btn" data-filter="verified" onclick="setProductReviewFilter('verified', this)">Đã mua hàng</button>
+                        <button type="button" class="prod-filter-btn" data-filter="media" onclick="setProductReviewFilter('media', this)">Có ảnh/video</button>
+                    </div>
+                </div>
+                <div id="prodReviewsContainer" class="prod-reviews-list">
+                    <div style="color:#666; font-size:13px;">Đang tải bình luận...</div>
+                </div>
+                <form class="prod-comment-form" onsubmit="submitProductComment(event)">
+                    <div style="font-size:13.5px; font-weight:700; color:#004aad;">Viết bình luận / câu hỏi về sản phẩm này</div>
+                    <div id="prodCmtBuyerBox" style="display:none;" class="prod-buyer-note">
+                        <i class="fa-solid fa-circle-check"></i> Thiết bị này có đơn mua sản phẩm — bình luận của bạn sẽ gắn nhãn <b>Đã mua hàng</b>.
+                        <div style="margin-top:4px; color:#333;">Chọn số sao (tùy chọn):
+                            <span class="prod-star-picker" id="prodCmtStars">
+                                <span data-star="1" onclick="selectProdCmtStar(1)">★</span>
+                                <span data-star="2" onclick="selectProdCmtStar(2)">★</span>
+                                <span data-star="3" onclick="selectProdCmtStar(3)">★</span>
+                                <span data-star="4" onclick="selectProdCmtStar(4)">★</span>
+                                <span data-star="5" onclick="selectProdCmtStar(5)">★</span>
+                            </span>
+                        </div>
+                    </div>
+                    <input type="text" id="prodCmtWebsiteUrl" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px; opacity:0;" aria-hidden="true">
+                    <input type="text" id="prodCmtAuthor" class="prod-cmt-input" maxlength="80" autocomplete="off" placeholder="Tên của bạn (không bắt buộc)">
+                    <div class="prod-cmt-input-bar">
+                        <textarea id="prodCmtText" class="prod-cmt-input" maxlength="500" placeholder="Nhập bình luận, câu hỏi hoặc bấm + để gửi ảnh/video..."></textarea>
+                        <label for="prodCmtMediaInput" id="btnProdCmtMedia" class="btn-prod-cmt-plus" title="Thêm ảnh hoặc video">+</label>
+                        <input type="file" id="prodCmtMediaInput" accept="image/*,video/*" multiple style="display:none;" onchange="handleProdCommentMediaSelect(this)">
+                    </div>
+                    <div class="prod-cmt-media-note">Bấm dấu <b>+</b> để thêm tối đa 5 ảnh/video (ảnh ≤ 10 MB, video ≤ 15 MB).</div>
+                    <div id="prodCmtDraftMedia" class="oh-draft-media-grid" style="display:none;"></div>
+                    <div id="prodCmtUploadProgress" class="oh-upload-progress" style="display:none;"></div>
+                    <div id="commentCaptcha" style="margin:8px 0;"></div>
+                    <div style="text-align:right;">
+                        <button type="submit" id="btnSendProdCmt" class="btn-oh-primary" style="padding:8px 16px; font-size:13px;">Gửi bình luận</button>
+                    </div>
+                </form>
             </div>
             <div class="detail-footer">
                 <span style="font-size: 13px; color: #004aad; font-weight: bold;">📍 Tổng Kho Bếp Từ Ánh Nhung (Xã Tam Anh - TP. Đà Nẵng) | 📞 0376.857.099</span>
@@ -756,6 +934,12 @@
                 <div class="lightbox-counter" id="lightboxCounter">1/1</div>
             </div>
             <div class="thumbnail-strip" id="lightboxThumbnailStrip"></div>
+        </div>
+    </div>
+    <div class="oh-media-lightbox" id="reviewMediaLightbox" onclick="closeReviewMediaLightbox()">
+        <button type="button" class="oh-media-lightbox-close" onclick="closeReviewMediaLightbox()" aria-label="Đóng">&times;</button>
+        <div class="oh-media-lightbox-inner" onclick="event.stopPropagation()">
+            <div id="reviewMediaLightboxBody"></div>
         </div>
     </div>
     <!-- Modal Giỏ Hàng -->
@@ -848,6 +1032,7 @@
                     </label>
                 </div>
                 <div class="security-badge"><i class="fa-solid fa-shield-halved"></i> Đơn hàng được bảo vệ bằng mã xác thực đơn &amp; kiểm tra giá phía máy chủ</div>
+                <div id="orderCaptcha" style="margin-top: 10px;"></div>
                 <div class="modal-actions" style="margin-top: 15px;">
                     <button type="button" class="btn-close" onclick="closeCartModal()">Đóng / Mua tiếp</button>
                     <button type="submit" class="btn-confirm" id="submitBtn">Xác Nhận Đặt Hàng</button>
@@ -960,7 +1145,48 @@
         </div>
     </div>
     <script>
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbzS14REeuUlzlJ5La-mXmu1QK7EQrzhBKWlmtQ3bwgn-iTSjq0A2ni05L34McneAusm1Q/exec';
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwUrTWWDuPxnk6LukxbKsXgiuv0GA1kmmV_CCx1EKacfWSN9pcnttJHIHxYMHQrXMk-9Q/exec';
+        // === CHỐNG SPAM: dán Site Key của Cloudflare Turnstile vào giữa 2 dấu nháy (để trống = tắt) ===
+        const TURNSTILE_SITE_KEY = '';
+        const captchaWidgets = {};
+        function initCaptcha() {
+            if (!TURNSTILE_SITE_KEY) return;
+            // Chỉ vẽ ô xác minh khi form thực sự hiện ra trên màn hình
+            const observer = new IntersectionObserver(entries => entries.forEach(en => {
+                const id = en.target.id;
+                if (en.isIntersecting && window.turnstile && captchaWidgets[id] === undefined) {
+                    captchaWidgets[id] = turnstile.render(en.target, { sitekey: TURNSTILE_SITE_KEY });
+                }
+            }));
+            ['orderCaptcha', 'commentCaptcha'].forEach(id => {
+                const el = document.getElementById(id);
+                el.style.minHeight = '65px';
+                observer.observe(el);
+            });
+        }
+        // Trả về mã xác minh; '' nếu đang tắt; null nếu khách chưa xác minh xong
+        function getCaptchaToken(id) {
+            if (!TURNSTILE_SITE_KEY) return '';
+            const token = window.turnstile && captchaWidgets[id] !== undefined ? turnstile.getResponse(captchaWidgets[id]) : '';
+            return token || null;
+        }
+        // Mỗi mã chỉ dùng được một lần
+        function resetCaptcha(id) {
+            if (window.turnstile && captchaWidgets[id] !== undefined) turnstile.reset(captchaWidgets[id]);
+        }
+        // === CẤU HÌNH TẢI ẢNH / VIDEO ĐÁNH GIÁ COMMENT ===
+        // mode: 'drive' (mặc định) -> Lưu thẳng vào Google Drive qua Apps Script, tự tạo thư mục "AnhNhung_Review_Media"
+        // mode: 'cloudinary'       -> Nếu muốn tải video nặng (đến 100 MB, phát ngay), đổi sang 'cloudinary' và điền 2 dòng dưới
+        const REVIEW_MEDIA_CONFIG = {
+            mode: 'drive',
+            maxFiles: 5,
+            maxImageMB: 10,
+            maxVideoMB: 15,
+            compressMaxDim: 1600,
+            compressQuality: 0.82,
+            cloudinaryCloudName: '',
+            cloudinaryUploadPreset: ''
+        };
         const PAYMENT_CONFIG = {
             bankId: 'BIDV',
             accountNumber: '56210004491648',
@@ -987,6 +1213,7 @@
                 .replace(/"/g, '\\"')
                 .replace(/\r/g, '\\r')
                 .replace(/\n/g, '\\n')
+                .replace(/&/g, '\\x26')
                 .replace(/</g, '\\x3C')
                 .replace(/>/g, '\\x3E');
         }
@@ -1086,12 +1313,12 @@
             return parseTextToSixRegions(product.desc || '');
         }
         let defaultProducts = [
-            { "id": 1, "name": "LÕI LỌC LÕI 1", "brand": "AQUA", "category": "loc-nuoc", "marketPrice": 10000, "price": 33334, "discountPrice": 0, "images": ["images/sp_1.jpg"], "desc": "LÕI LỌC LÕI 1 - Thương hiệu AQUA (Giá nhập: 10,000 đ)." },
-            { "id": 2, "name": "LÕI LỌC LÕI 2", "brand": "AQUA", "category": "loc-nuoc", "marketPrice": 13000, "price": 33333, "discountPrice": 0, "images": ["images/sp_2.jpg"], "desc": "LÕI LỌC LÕI 2 - Thương hiệu AQUA (Giá nhập: 13,000 đ)." },
-            { "id": 3, "name": "LÕI LỌC LÕI 3", "brand": "AQUA", "category": "loc-nuoc", "marketPrice": 10000, "price": 33333, "discountPrice": 0, "images": ["images/sp_3.jpg"], "desc": "LÕI LỌC LÕI 3 - Thương hiệu AQUA (Giá nhập: 10,000 đ)." },
-            { "id": 4, "name": "MÁY LỌC NÓNG NGUỘI", "brand": "AQUA", "category": "loc-nuoc", "marketPrice": 2950000, "price": 5500000, "discountPrice": 0, "images": ["images/sp_4.jpg"], "desc": "MÁY LỌC NÓNG NGUỘI - Thương hiệu AQUA (Giá nhập: 2,950,000 đ)." },
+            { "id": 1, "name": "LÕI LỌC LÕI 1", "brand": "AQUA", "category": "loc-nuoc", "price": 33334, "discountPrice": 0, "images": ["images/sp_1.jpg"], "desc": "LÕI LỌC LÕI 1 - Thương hiệu AQUA (Giá nhập: 10,000 đ)." },
+            { "id": 2, "name": "LÕI LỌC LÕI 2", "brand": "AQUA", "category": "loc-nuoc", "price": 33333, "discountPrice": 0, "images": ["images/sp_2.jpg"], "desc": "LÕI LỌC LÕI 2 - Thương hiệu AQUA (Giá nhập: 13,000 đ)." },
+            { "id": 3, "name": "LÕI LỌC LÕI 3", "brand": "AQUA", "category": "loc-nuoc", "price": 33333, "discountPrice": 0, "images": ["images/sp_3.jpg"], "desc": "LÕI LỌC LÕI 3 - Thương hiệu AQUA (Giá nhập: 10,000 đ)." },
+            { "id": 4, "name": "MÁY LỌC NÓNG NGUỘI", "brand": "AQUA", "category": "loc-nuoc", "price": 5500000, "discountPrice": 0, "images": ["images/sp_4.jpg"], "desc": "MÁY LỌC NÓNG NGUỘI - Thương hiệu AQUA (Giá nhập: 2,950,000 đ)." },
             {
-                "id": 5, "name": "BẾP TỪ BE388SA", "brand": "BAUER", "category": "bep-tu", "marketPrice": 4800000, "price": 9000000, "discountPrice": 0,
+                "id": 5, "name": "BẾP TỪ BE388SA", "brand": "BAUER", "category": "bep-tu", "price": 9000000, "discountPrice": 0,
                 "images": ["https://hsn.vn/images/stories/virtuemart/product/kich-thuoc-bep-tu-bauer-be-388sa.jpg", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvRDJvBi7PIiMRKRHzgOdiVCEqZdPI56MIcruvJcoZn4wWD8kV6jOQ-Ho&s=10"],
                 "desc": "Bếp từ 2 vùng nấu cảm ứng từ, mặt kính Euro Diamond vát 4 cạnh, bo viền hợp kim nhôm Aluminium cao cấp.",
                 "specs": {
@@ -1104,32 +1331,32 @@
                 }
             },
             {
-                "id": 6, "name": "BẾP TỪ BE638GTA", "brand": "BAUER", "category": "bep-tu", "marketPrice": 4450000, "price": 8400000, "discountPrice": 0,
+                "id": 6, "name": "BẾP TỪ BE638GTA", "brand": "BAUER", "category": "bep-tu", "price": 8400000, "discountPrice": 0,
                 "images": ["https://hsn.vn/images/stories/virtuemart/product/bep-tu-2-vung-nau-bauer-be638gta.jpg", "https://hsn.vn/images/stories/virtuemart/product/kich-thuoc-bep-tu-2-vung-nau-bauer-be638gta.jpg"],
                 "desc": "Bếp từ 2 vùng nấu Inverter Bauer BE638GTA.",
                 "specs": { "dacDinh": "", "congNghe": "", "tinhNang": "", "anToan": "", "thongSo": "", "xuatXu": "" }
             },
-            { "id": 7, "name": "BẾP TỪ BE626JPG", "brand": "BAUER", "category": "bep-tu", "marketPrice": 5000000, "price": 9000000, "discountPrice": 0, "images": ["images/sp_7.jpg"], "desc": "BẾP TỪ BE626JPG - Thương hiệu BAUER (Giá nhập: 5,000,000 đ)." },
-            { "id": 8, "name": "BẾP TỪ BE32SS", "brand": "BAUER", "category": "bep-tu", "marketPrice": 3900000, "price": 7000000, "discountPrice": 0, "images": ["images/sp_8.jpg"], "desc": "BẾP TỪ BE32SS - Thương hiệu BAUER (Giá nhập: 3,900,000 đ)." },
-            { "id": 9, "name": "BẾP TỪ BE3008SI", "brand": "BAUER", "category": "bep-tu", "marketPrice": 3300000, "price": 7000000, "discountPrice": 0, "images": ["images/sp_9.jpg"], "desc": "BẾP TỪ BE3008SI - Thương hiệu BAUER (Giá nhập: 3,300,000 đ)." },
-            { "id": 10, "name": "BẾP TỪ BE668GTA PLUS", "brand": "BAUER", "category": "bep-tu", "marketPrice": 6500000, "price": 10500000, "discountPrice": 0, "images": ["images/sp_10.jpg"], "desc": "BẾP TỪ BE668GTA PLUS - Thương hiệu BAUER (Giá nhập: 6,500,000 đ)." },
-            { "id": 11, "name": "HÚT MÙI BC7035DC GRAND", "brand": "BAUER", "category": "hut-mui", "marketPrice": 3400000, "price": 5100000, "discountPrice": 0, "images": ["images/sp_11.jpg"], "desc": "HÚT MÙI BC7035DC GRAND - Thương hiệu BAUER (Giá nhập: 3,400,000 đ)." },
-            { "id": 12, "name": "HÚT MÙI BC6002B/7002B", "brand": "BAUER", "category": "hut-mui", "marketPrice": 1900000, "price": 2900000, "discountPrice": 0, "images": ["images/sp_12.jpg"], "desc": "HÚT MÙI BC6002B/7002B - Thương hiệu BAUER (Giá nhập: 1,900,000 đ)." },
-            { "id": 13, "name": "HÚT MÙI BC70/90MTV", "brand": "BAUER", "category": "hut-mui", "marketPrice": 3050000, "price": 5000000, "discountPrice": 0, "images": ["images/sp_13.jpg"], "desc": "HÚT MÙI BC70/90MTV - Thương hiệu BAUER (Giá nhập: 3,050,000 đ)." },
-            { "id": 14, "name": "HÚT MÙI BCG70MSC", "brand": "BAUER", "category": "hut-mui", "marketPrice": 2650000, "price": 4300000, "discountPrice": 0, "images": ["images/sp_14.jpg"], "desc": "HÚT MÙI BCG70MSC - Thương hiệu BAUER (Giá nhập: 2,650,000 đ)." },
-            { "id": 15, "name": "BỘ NỒI WAVE 1 BỘ / 4 CÁI", "brand": "BAUER", "category": "phu-kien", "marketPrice": 980000, "price": 1500000, "discountPrice": 0, "images": ["images/sp_15.jpg"], "desc": "BỘ NỒI WAVE 1 BỘ / 4 CÁI - Thương hiệu BAUER (Giá nhập: 980,000 đ)." },
-            { "id": 16, "name": "BỘ NỒI PLUS 1 BỘ / 5 CÁI", "brand": "BAUER", "category": "phu-kien", "marketPrice": 1350000, "price": 1850000, "discountPrice": 0, "images": ["images/sp_16.jpg"], "desc": "BỘ NỒI PLUS 1 BỘ / 5 CÁI - Thương hiệu BAUER (Giá nhập: 1,350,000 đ)." },
-            { "id": 17, "name": "NỒI LUỘC GÀ 1 CÁI", "brand": "BAUER", "category": "phu-kien", "marketPrice": 600000, "price": 800000, "discountPrice": 0, "images": ["images/sp_17.jpg"], "desc": "NỒI LUỘC GÀ 1 CÁI - Thương hiệu BAUER (Giá nhập: 600,000 đ)." },
-            { "id": 18, "name": "CHẬU VÒI NƯỚC GT04-8050", "brand": "GENTO", "category": "chau-voi", "marketPrice": 2450000, "price": 3300000, "discountPrice": 0, "images": ["images/sp_18.jpg"], "desc": "CHẬU VÒI NƯỚC GT04-8050 - Thương hiệu GENTO (Giá nhập: 2,450,000 đ)." },
-            { "id": 19, "name": "CHẬU VÒI NƯỚC GT04 - 7843 NEW ( Inox Chống Xước)", "brand": "GENTO", "category": "chau-voi", "marketPrice": 2600000, "price": 3600000, "discountPrice": 0, "images": ["images/sp_19.jpg"], "desc": "CHẬU VÒI NƯỚC GT04 - 7843 NEW ( Inox Chống Xước) - Thương hiệu GENTO (Giá nhập: 2,600,000 đ)." },
-            { "id": 20, "name": "CHẬU VÒI NƯỚC GT04 - 8048", "brand": "GENTO", "category": "chau-voi", "marketPrice": 2350000, "price": 3350000, "discountPrice": 0, "images": ["images/sp_20.jpg"], "desc": "CHẬU VÒI NƯỚC GT04 - 8048 - Thương hiệu GENTO (Giá nhập: 2,350,000 đ)." },
-            { "id": 21, "name": "VÒI NƯỚC RL - 804", "brand": "GENTO", "category": "chau-voi", "marketPrice": 450000, "price": 750000, "discountPrice": 0, "images": ["images/sp_21.jpg"], "desc": "VÒI NƯỚC RL - 804 - Thương hiệu GENTO (Giá nhập: 450,000 đ)." },
-            { "id": 22, "name": "VÒI NƯỚC RL - 908", "brand": "GENTO", "category": "chau-voi", "marketPrice": 600000, "price": 800000, "discountPrice": 0, "images": ["images/sp_22.jpg"], "desc": "VÒI NƯỚC RL - 908 - Thương hiệu GENTO (Giá nhập: 600,000 đ)." },
-            { "id": 23, "name": "VÒI NƯỚC GT - 206 NEW", "brand": "GENTO", "category": "chau-voi", "marketPrice": 1450000, "price": 1700000, "discountPrice": 0, "images": ["images/sp_23.jpg"], "desc": "VÒI NƯỚC GT - 206 NEW - Thương hiệu GENTO (Giá nhập: 1,450,000 đ)." },
-            { "id": 24, "name": "BẾP TỪ PT-1126PLUS", "brand": "PRATO", "category": "bep-tu", "marketPrice": 1100000, "price": 1850000, "discountPrice": 0, "images": ["images/sp_24.jpg"], "desc": "BẾP TỪ PT-1126PLUS - Thương hiệu PRATO (Giá nhập: 1,100,000 đ)." },
-            { "id": 25, "name": "BẾP TỪ PT-1126T-1", "brand": "PRATO", "category": "bep-tu", "marketPrice": 850000, "price": 1400000, "discountPrice": 0, "images": ["images/sp_25.jpg"], "desc": "BẾP TỪ PT-1126T-1 - Thương hiệu PRATO (Giá nhập: 850,000 đ)." },
+            { "id": 7, "name": "BẾP TỪ BE626JPG", "brand": "BAUER", "category": "bep-tu", "price": 9000000, "discountPrice": 0, "images": ["images/sp_7.jpg"], "desc": "BẾP TỪ BE626JPG - Thương hiệu BAUER (Giá nhập: 5,000,000 đ)." },
+            { "id": 8, "name": "BẾP TỪ BE32SS", "brand": "BAUER", "category": "bep-tu", "price": 7000000, "discountPrice": 0, "images": ["images/sp_8.jpg"], "desc": "BẾP TỪ BE32SS - Thương hiệu BAUER (Giá nhập: 3,900,000 đ)." },
+            { "id": 9, "name": "BẾP TỪ BE3008SI", "brand": "BAUER", "category": "bep-tu", "price": 7000000, "discountPrice": 0, "images": ["images/sp_9.jpg"], "desc": "BẾP TỪ BE3008SI - Thương hiệu BAUER (Giá nhập: 3,300,000 đ)." },
+            { "id": 10, "name": "BẾP TỪ BE668GTA PLUS", "brand": "BAUER", "category": "bep-tu", "price": 10500000, "discountPrice": 0, "images": ["images/sp_10.jpg"], "desc": "BẾP TỪ BE668GTA PLUS - Thương hiệu BAUER (Giá nhập: 6,500,000 đ)." },
+            { "id": 11, "name": "HÚT MÙI BC7035DC GRAND", "brand": "BAUER", "category": "hut-mui", "price": 5100000, "discountPrice": 0, "images": ["images/sp_11.jpg"], "desc": "HÚT MÙI BC7035DC GRAND - Thương hiệu BAUER (Giá nhập: 3,400,000 đ)." },
+            { "id": 12, "name": "HÚT MÙI BC6002B/7002B", "brand": "BAUER", "category": "hut-mui", "price": 2900000, "discountPrice": 0, "images": ["images/sp_12.jpg"], "desc": "HÚT MÙI BC6002B/7002B - Thương hiệu BAUER (Giá nhập: 1,900,000 đ)." },
+            { "id": 13, "name": "HÚT MÙI BC70/90MTV", "brand": "BAUER", "category": "hut-mui", "price": 5000000, "discountPrice": 0, "images": ["images/sp_13.jpg"], "desc": "HÚT MÙI BC70/90MTV - Thương hiệu BAUER (Giá nhập: 3,050,000 đ)." },
+            { "id": 14, "name": "HÚT MÙI BCG70MSC", "brand": "BAUER", "category": "hut-mui", "price": 4300000, "discountPrice": 0, "images": ["images/sp_14.jpg"], "desc": "HÚT MÙI BCG70MSC - Thương hiệu BAUER (Giá nhập: 2,650,000 đ)." },
+            { "id": 15, "name": "BỘ NỒI WAVE 1 BỘ / 4 CÁI", "brand": "BAUER", "category": "phu-kien", "price": 1500000, "discountPrice": 0, "images": ["images/sp_15.jpg"], "desc": "BỘ NỒI WAVE 1 BỘ / 4 CÁI - Thương hiệu BAUER (Giá nhập: 980,000 đ)." },
+            { "id": 16, "name": "BỘ NỒI PLUS 1 BỘ / 5 CÁI", "brand": "BAUER", "category": "phu-kien", "price": 1850000, "discountPrice": 0, "images": ["images/sp_16.jpg"], "desc": "BỘ NỒI PLUS 1 BỘ / 5 CÁI - Thương hiệu BAUER (Giá nhập: 1,350,000 đ)." },
+            { "id": 17, "name": "NỒI LUỘC GÀ 1 CÁI", "brand": "BAUER", "category": "phu-kien", "price": 800000, "discountPrice": 0, "images": ["images/sp_17.jpg"], "desc": "NỒI LUỘC GÀ 1 CÁI - Thương hiệu BAUER (Giá nhập: 600,000 đ)." },
+            { "id": 18, "name": "CHẬU VÒI NƯỚC GT04-8050", "brand": "GENTO", "category": "chau-voi", "price": 3300000, "discountPrice": 0, "images": ["images/sp_18.jpg"], "desc": "CHẬU VÒI NƯỚC GT04-8050 - Thương hiệu GENTO (Giá nhập: 2,450,000 đ)." },
+            { "id": 19, "name": "CHẬU VÒI NƯỚC GT04 - 7843 NEW ( Inox Chống Xước)", "brand": "GENTO", "category": "chau-voi", "price": 3600000, "discountPrice": 0, "images": ["images/sp_19.jpg"], "desc": "CHẬU VÒI NƯỚC GT04 - 7843 NEW ( Inox Chống Xước) - Thương hiệu GENTO (Giá nhập: 2,600,000 đ)." },
+            { "id": 20, "name": "CHẬU VÒI NƯỚC GT04 - 8048", "brand": "GENTO", "category": "chau-voi", "price": 3350000, "discountPrice": 0, "images": ["images/sp_20.jpg"], "desc": "CHẬU VÒI NƯỚC GT04 - 8048 - Thương hiệu GENTO (Giá nhập: 2,350,000 đ)." },
+            { "id": 21, "name": "VÒI NƯỚC RL - 804", "brand": "GENTO", "category": "chau-voi", "price": 750000, "discountPrice": 0, "images": ["images/sp_21.jpg"], "desc": "VÒI NƯỚC RL - 804 - Thương hiệu GENTO (Giá nhập: 450,000 đ)." },
+            { "id": 22, "name": "VÒI NƯỚC RL - 908", "brand": "GENTO", "category": "chau-voi", "price": 800000, "discountPrice": 0, "images": ["images/sp_22.jpg"], "desc": "VÒI NƯỚC RL - 908 - Thương hiệu GENTO (Giá nhập: 600,000 đ)." },
+            { "id": 23, "name": "VÒI NƯỚC GT - 206 NEW", "brand": "GENTO", "category": "chau-voi", "price": 1700000, "discountPrice": 0, "images": ["images/sp_23.jpg"], "desc": "VÒI NƯỚC GT - 206 NEW - Thương hiệu GENTO (Giá nhập: 1,450,000 đ)." },
+            { "id": 24, "name": "BẾP TỪ PT-1126PLUS", "brand": "PRATO", "category": "bep-tu", "price": 1850000, "discountPrice": 0, "images": ["images/sp_24.jpg"], "desc": "BẾP TỪ PT-1126PLUS - Thương hiệu PRATO (Giá nhập: 1,100,000 đ)." },
+            { "id": 25, "name": "BẾP TỪ PT-1126T-1", "brand": "PRATO", "category": "bep-tu", "price": 1400000, "discountPrice": 0, "images": ["images/sp_25.jpg"], "desc": "BẾP TỪ PT-1126T-1 - Thương hiệu PRATO (Giá nhập: 850,000 đ)." },
             {
-                "id": 26, "name": "BẾP TỪ PT-028", "brand": "PRATO", "category": "bep-tu", "marketPrice": 3050000, "price": 8300000, "discountPrice": 0,
+                "id": 26, "name": "BẾP TỪ PT-028", "brand": "PRATO", "category": "bep-tu", "price": 8300000, "discountPrice": 0,
                 "images": ["https://cdn1584.cdn4s4.io.vn/media/pt-028%20k%C3%ADnh%20m%E1%BB%9Bi.mp4", "https://cdn1584.cdn4s4.io.vn/media/avt-bep-tu_1/prato%20-%20%E1%BA%A3nh%20C4%91%E1%BA%A1i%E1%BB%87n%20b%E1%BA%BFp%20t%E1%BB%AB%20pt-028-23.jpg", "https://cdn1584.cdn4s4.io.vn/media/bvkt-bep-tu/z7904120054438_aa6672e078818f4ae455c9f3ef5b39a3.jpg"],
                 "desc": "Kính EURO Platinum vát cạnh và bo viền sang trọng, chống trầy xước, chịu nhiệt lên đến 1000°C. Công nghệ Inverter Dualcore giảm 30% điện năng sử dụng. Công nghệ ECO Green tiết kiệm 20% điện năng. Xuất xứ: Trung Quốc - Malaysia. Chức năng an toàn: Hệ thống bảo vệ quá tải, quá nhiệt, ngắn mạch; tự động nhận diện đáy nồi, ngắt tự động khi có sự cố; hệ thống chống trào; khoá an toàn trẻ em; tính năng sôi liu riu. Thông số kỹ thuật: Tổng công suất 2x2200W, điện áp 220 - 240V/50Hz, kích thước sản phẩm 725x425x67mm, kích thước khoét đá 700x400mm.",
                 "specs": {
@@ -1141,23 +1368,23 @@
                     "xuatXu": "Xuất xứ: Trung Quốc - Malaysia."
                 }
             },
-            { "id": 27, "name": "BẾP TỪ PT-662", "brand": "PRATO", "category": "bep-tu", "marketPrice": 3600000, "price": 9150000, "discountPrice": 0, "images": ["images/sp_27.jpg"], "desc": "BẾP TỪ PT-662 - Thương hiệu PRATO (Giá nhập: 3,600,000 đ)." },
-            { "id": 28, "name": "LỌC NƯỚC PT-9CL.3V", "brand": "PRATO", "category": "loc-nuoc", "marketPrice": 2600000, "price": 4600000, "discountPrice": 0, "images": ["images/sp_28.jpg"], "desc": "LỌC NƯỚC PT-9CL.3V - Thương hiệu PRATO (Giá nhập: 2,600,000 đ)." },
-            { "id": 29, "name": "LỌC NƯỚC PT-9NG", "brand": "PRATO", "category": "loc-nuoc", "marketPrice": 1900000, "price": 3300000, "discountPrice": 0, "images": ["images/sp_29.jpg"], "desc": "LỌC NƯỚC PT-9NG - Thương hiệu PRATO (Giá nhập: 1,900,000 đ)." },
-            { "id": 30, "name": "LỌC NƯỚC PT-9NK.2V", "brand": "PRATO", "category": "loc-nuoc", "marketPrice": 2300000, "price": 4500000, "discountPrice": 0, "images": ["images/sp_30.jpg"], "desc": "LỌC NƯỚC PT-9NK.2V - Thương hiệu PRATO (Giá nhập: 2,300,000 đ)." },
-            { "id": 31, "name": "CHẬU VÒI NƯỚC 82.46 1 HỐ 304, VÒI", "brand": "ZEVILLA", "category": "chau-voi", "marketPrice": 1650000, "price": 3050000, "discountPrice": 0, "images": ["images/sp_31.jpg"], "desc": "CHẬU VÒI NƯỚC 82.46 1 HỐ 304, VÒI - Thương hiệu ZEVILLA (Giá nhập: 1,650,000 đ)." },
-            { "id": 32, "name": "CHẬU VÒI NƯỚC 82.46 1 HỐ 304", "brand": "ZEVILLA", "category": "chau-voi", "marketPrice": 1660000, "price": 0, "discountPrice": 0, "images": ["images/sp_32.jpg"], "desc": "CHẬU VÒI NƯỚC 82.46 1 HỐ 304 - Thương hiệu ZEVILLA (Giá nhập: 1,660,000 đ)." },
-            { "id": 33, "name": "CHẬU VÒI NƯỚC 82.46 1 HỐ 304, VÒI", "brand": "ZEVILLA", "category": "chau-voi", "marketPrice": 1660000, "price": 0, "discountPrice": 0, "images": ["images/sp_33.jpg"], "desc": "CHẬU VÒI NƯỚC 82.46 1 HỐ 304, VÒI - Thương hiệu ZEVILLA (Giá nhập: 1,660,000 đ)." },
-            { "id": 34, "name": "BẾP TỪ BE32SS", "brand": "BAUER", "category": "bep-tu", "marketPrice": 3000000, "price": 0, "discountPrice": 0, "images": ["images/sp_34.jpg"], "desc": "BẾP TỪ BE32SS - Thương hiệu BAUER (Giá nhập: 3,000,000 đ)." },
-            { "id": 35, "name": "HÚT MÙI BIC35DS Ultra", "brand": "BAUER", "category": "hut-mui", "marketPrice": 2600000, "price": 0, "discountPrice": 0, "images": ["images/sp_35.jpg"], "desc": "HÚT MÙI BIC35DS Ultra - Thương hiệu BAUER (Giá nhập: 2,600,000 đ)." },
-            { "id": 36, "name": "BẾP TỪ BE668GTA PLUS", "brand": "BAUER", "category": "bep-tu", "marketPrice": 5200000, "price": 0, "discountPrice": 0, "images": ["images/sp_36.jpg"], "desc": "BẾP TỪ BE668GTA PLUS - Thương hiệu BAUER (Giá nhập: 5,200,000 đ)." },
-            { "id": 37, "name": "HÚT MÙI BC70ESI", "brand": "BAUER", "category": "hut-mui", "marketPrice": 2680000, "price": 0, "discountPrice": 0, "images": ["images/sp_37.jpg"], "desc": "HÚT MÙI BC70ESI - Thương hiệu BAUER (Giá nhập: 2,680,000 đ)." },
-            { "id": 38, "name": "BỘ NỒI WAVE 1 BỘ / 4 CÁI", "brand": "BAUER", "category": "phu-kien", "marketPrice": 980000, "price": 0, "discountPrice": 0, "images": ["images/sp_38.jpg"], "desc": "BỘ NỒI WAVE 1 BỘ / 4 CÁI - Thương hiệu BAUER (Giá nhập: 980,000 đ)." },
-            { "id": 39, "name": "MÁY RỬA CHÉN SBW6SEU15F", "brand": "BAUER", "category": "khac", "marketPrice": 12200000, "price": 0, "discountPrice": 0, "images": ["images/sp_39.jpg"], "desc": "MÁY RỬA CHÉN SBW6SEU15F - Thương hiệu BAUER (Giá nhập: 12,200,000 đ)." },
-            { "id": 40, "name": "BẾP GAS PT-802.G2", "brand": "PRATO", "category": "khac", "marketPrice": 1850000, "price": 0, "discountPrice": 0, "images": ["images/sp_40.jpg"], "desc": "BẾP GAS PT-802.G2 - Thương hiệu PRATO (Giá nhập: 1,850,000 đ)." },
-            { "id": 41, "name": "BẾP GAS PT-828.G3", "brand": "PRATO", "category": "khac", "marketPrice": 1850000, "price": 0, "discountPrice": 0, "images": ["images/sp_41.jpg"], "desc": "BẾP GAS PT-828.G3 - Thương hiệu PRATO (Giá nhập: 1,850,000 đ)." },
-            { "id": 42, "name": "LỌC NƯỚC PT-9NL.2V", "brand": "PRATO", "category": "loc-nuoc", "marketPrice": 4350000, "price": 7500000, "discountPrice": 0, "images": ["images/sp_42.jpg"], "desc": "LỌC NƯỚC PT-9NL.2V - Thương hiệu PRATO (Giá nhập: 4,350,000 đ)." },
-            { "id": 43, "name": "LỌC NƯỚC PT-9NN.2V PRO", "brand": "PRATO", "category": "loc-nuoc", "marketPrice": 3000000, "price": 5500000, "discountPrice": 0, "images": ["images/sp_43.jpg"], "desc": "LỌC NƯỚC PT-9NN.2V PRO - Thương hiệu PRATO (Giá nhập: 3,000,000 đ)." }
+            { "id": 27, "name": "BẾP TỪ PT-662", "brand": "PRATO", "category": "bep-tu", "price": 9150000, "discountPrice": 0, "images": ["images/sp_27.jpg"], "desc": "BẾP TỪ PT-662 - Thương hiệu PRATO (Giá nhập: 3,600,000 đ)." },
+            { "id": 28, "name": "LỌC NƯỚC PT-9CL.3V", "brand": "PRATO", "category": "loc-nuoc", "price": 4600000, "discountPrice": 0, "images": ["images/sp_28.jpg"], "desc": "LỌC NƯỚC PT-9CL.3V - Thương hiệu PRATO (Giá nhập: 2,600,000 đ)." },
+            { "id": 29, "name": "LỌC NƯỚC PT-9NG", "brand": "PRATO", "category": "loc-nuoc", "price": 3300000, "discountPrice": 0, "images": ["images/sp_29.jpg"], "desc": "LỌC NƯỚC PT-9NG - Thương hiệu PRATO (Giá nhập: 1,900,000 đ)." },
+            { "id": 30, "name": "LỌC NƯỚC PT-9NK.2V", "brand": "PRATO", "category": "loc-nuoc", "price": 4500000, "discountPrice": 0, "images": ["images/sp_30.jpg"], "desc": "LỌC NƯỚC PT-9NK.2V - Thương hiệu PRATO (Giá nhập: 2,300,000 đ)." },
+            { "id": 31, "name": "CHẬU VÒI NƯỚC 82.46 1 HỐ 304, VÒI", "brand": "ZEVILLA", "category": "chau-voi", "price": 3050000, "discountPrice": 0, "images": ["images/sp_31.jpg"], "desc": "CHẬU VÒI NƯỚC 82.46 1 HỐ 304, VÒI - Thương hiệu ZEVILLA (Giá nhập: 1,650,000 đ)." },
+            { "id": 32, "name": "CHẬU VÒI NƯỚC 82.46 1 HỐ 304", "brand": "ZEVILLA", "category": "chau-voi", "price": 0, "discountPrice": 0, "images": ["images/sp_32.jpg"], "desc": "CHẬU VÒI NƯỚC 82.46 1 HỐ 304 - Thương hiệu ZEVILLA (Giá nhập: 1,660,000 đ)." },
+            { "id": 33, "name": "CHẬU VÒI NƯỚC 82.46 1 HỐ 304, VÒI", "brand": "ZEVILLA", "category": "chau-voi", "price": 0, "discountPrice": 0, "images": ["images/sp_33.jpg"], "desc": "CHẬU VÒI NƯỚC 82.46 1 HỐ 304, VÒI - Thương hiệu ZEVILLA (Giá nhập: 1,660,000 đ)." },
+            { "id": 34, "name": "BẾP TỪ BE32SS", "brand": "BAUER", "category": "bep-tu", "price": 0, "discountPrice": 0, "images": ["images/sp_34.jpg"], "desc": "BẾP TỪ BE32SS - Thương hiệu BAUER (Giá nhập: 3,000,000 đ)." },
+            { "id": 35, "name": "HÚT MÙI BIC35DS Ultra", "brand": "BAUER", "category": "hut-mui", "price": 0, "discountPrice": 0, "images": ["images/sp_35.jpg"], "desc": "HÚT MÙI BIC35DS Ultra - Thương hiệu BAUER (Giá nhập: 2,600,000 đ)." },
+            { "id": 36, "name": "BẾP TỪ BE668GTA PLUS", "brand": "BAUER", "category": "bep-tu", "price": 0, "discountPrice": 0, "images": ["images/sp_36.jpg"], "desc": "BẾP TỪ BE668GTA PLUS - Thương hiệu BAUER (Giá nhập: 5,200,000 đ)." },
+            { "id": 37, "name": "HÚT MÙI BC70ESI", "brand": "BAUER", "category": "hut-mui", "price": 0, "discountPrice": 0, "images": ["images/sp_37.jpg"], "desc": "HÚT MÙI BC70ESI - Thương hiệu BAUER (Giá nhập: 2,680,000 đ)." },
+            { "id": 38, "name": "BỘ NỒI WAVE 1 BỘ / 4 CÁI", "brand": "BAUER", "category": "phu-kien", "price": 0, "discountPrice": 0, "images": ["images/sp_38.jpg"], "desc": "BỘ NỒI WAVE 1 BỘ / 4 CÁI - Thương hiệu BAUER (Giá nhập: 980,000 đ)." },
+            { "id": 39, "name": "MÁY RỬA CHÉN SBW6SEU15F", "brand": "BAUER", "category": "khac", "price": 0, "discountPrice": 0, "images": ["images/sp_39.jpg"], "desc": "MÁY RỬA CHÉN SBW6SEU15F - Thương hiệu BAUER (Giá nhập: 12,200,000 đ)." },
+            { "id": 40, "name": "BẾP GAS PT-802.G2", "brand": "PRATO", "category": "khac", "price": 0, "discountPrice": 0, "images": ["images/sp_40.jpg"], "desc": "BẾP GAS PT-802.G2 - Thương hiệu PRATO (Giá nhập: 1,850,000 đ)." },
+            { "id": 41, "name": "BẾP GAS PT-828.G3", "brand": "PRATO", "category": "khac", "price": 0, "discountPrice": 0, "images": ["images/sp_41.jpg"], "desc": "BẾP GAS PT-828.G3 - Thương hiệu PRATO (Giá nhập: 1,850,000 đ)." },
+            { "id": 42, "name": "LỌC NƯỚC PT-9NL.2V", "brand": "PRATO", "category": "loc-nuoc", "price": 7500000, "discountPrice": 0, "images": ["images/sp_42.jpg"], "desc": "LỌC NƯỚC PT-9NL.2V - Thương hiệu PRATO (Giá nhập: 4,350,000 đ)." },
+            { "id": 43, "name": "LỌC NƯỚC PT-9NN.2V PRO", "brand": "PRATO", "category": "loc-nuoc", "price": 5500000, "discountPrice": 0, "images": ["images/sp_43.jpg"], "desc": "LỌC NƯỚC PT-9NN.2V PRO - Thương hiệu PRATO (Giá nhập: 3,000,000 đ)." }
         ];
         let products = [...defaultProducts];
         let cart = [];
@@ -1166,6 +1393,11 @@
         let viewingProduct = null;
         let currentImageIndex = 0;
         let currentLastUpdated = '';
+        let productReviewSummaries = { byId: {}, byName: {} };
+        let currentReviewsUpdated = '';
+        let activeProductReviews = [];
+        let currentReviewFilter = 'all';
+        let prodCmtSelectedStars = 0;
         let lastProductsSignature = '';
         let isSyncingProducts = false;
         let activeDetailVideos = [];
@@ -1264,6 +1496,17 @@
                 .then(res => res.json())
                 .then(payload => {
                     const incomingUpdated = (payload && payload.lastUpdated !== undefined) ? String(payload.lastUpdated) : '';
+                    const incomingReviewsUpdated = (payload && payload.reviewsUpdated !== undefined) ? String(payload.reviewsUpdated) : '';
+                    if (payload && payload.reviewSummaries) {
+                        productReviewSummaries = payload.reviewSummaries;
+                        if (incomingReviewsUpdated !== currentReviewsUpdated) {
+                            currentReviewsUpdated = incomingReviewsUpdated;
+                            if (isSilent) renderProducts();
+                            if (viewingProduct && document.getElementById('detailModal').style.display === 'flex' && !isUserTypingComment()) {
+                                loadProductReviews(viewingProduct, true);
+                            }
+                        }
+                    }
                     if (isSilent && incomingUpdated && incomingUpdated === currentLastUpdated) return;
                     const sheetProducts = Array.isArray(payload) ? payload : (payload && Array.isArray(payload.products) ? payload.products : []);
                     const hiddenKeys = extractIdTokens(payload && payload.hiddenIds);
@@ -1299,7 +1542,6 @@
                         ]);
                         const mergedImages = sheetSplit.images.length > 0 ? Array.from(new Set([...sheetSplit.images, ...prevSplit.images])) : prevSplit.images;
                         const mergedVideos = sheetSplit.videos.length > 0 ? Array.from(new Set([...sheetSplit.videos, ...prevSplit.videos])) : prevSplit.videos;
-                        const sheetMarket = Number(item.marketPrice);
                         const sheetPrice = Number(item.price);
                         const sheetDiscount = Number(item.discountPrice);
                         const parsedSheetSpecs = (item.specs && typeof item.specs === 'object')
@@ -1311,7 +1553,7 @@
                             name: stripStopAndGoText(rawName || prev.name || ''),
                             brand: (item.brand !== undefined && String(item.brand).trim() !== '') ? String(item.brand).trim() : (prev.brand || ''),
                             category: (item.category !== undefined && String(item.category).trim() !== '') ? String(item.category).trim() : (prev.category || 'khac'),
-                            marketPrice: (item.marketPrice !== undefined && String(item.marketPrice).trim() !== '' && !isNaN(sheetMarket) && sheetMarket > 0) ? sheetMarket : (Number(prev.marketPrice) || 0),
+                            marketPrice: Number(item.marketPrice) > 0 ? Number(item.marketPrice) : 0,
                             price: (item.price !== undefined && String(item.price).trim() !== '' && !isNaN(sheetPrice) && sheetPrice > 0) ? sheetPrice : (Number(prev.price) || 0),
                             discountPrice: (item.discountPrice !== undefined && String(item.discountPrice).trim() !== '' && !isNaN(sheetDiscount)) ? sheetDiscount : (Number(prev.discountPrice) || 0),
                             images: mergedImages, videos: mergedVideos,
@@ -1452,8 +1694,9 @@
                                 <div>
                                     <div class="product-brand">${safeBrand}</div>
                                     <div class="product-name">${safeName}</div>
-                                    <div class="price-market">Kho: ${Number(p.marketPrice || 0).toLocaleString()} đ</div>
+                                    ${Number(p.marketPrice) > 0 ? `<div class="price-market">Giá thị trường: ${Number(p.marketPrice).toLocaleString('vi-VN')} đ</div>` : ''}
                                     <div class="product-price">${getDisplayPriceText(finalPrice)} ${hasDiscount ? '<span style="font-size:10px; background:#d70018; color:white; padding:1px 4px; border-radius:3px;">GIẢM GIÁ</span>' : ''}</div>
+                                    ${renderCardRatingBadgeHtml(p)}
                                 </div>
                             </div>
                         </div>
@@ -1562,6 +1805,7 @@
         function openDetailModal(id) {
             const p = products.find(item => normalizeIdKey(item.id) === normalizeIdKey(id));
             if (!p) return;
+            const isSwitchingProduct = !viewingProduct || normalizeIdKey(viewingProduct.id) !== normalizeIdKey(p.id);
             viewingProduct = p;
             currentImageIndex = 0;
             document.getElementById('dtBrand').innerText = p.brand || '';
@@ -1580,8 +1824,8 @@
                     toggleBtn.style.display = 'none';
                 }
             }
-            document.getElementById('dtMarketPrice').innerText = 'Giá kho: ' + getDisplayPriceText(p.marketPrice);
             const finalPrice = (p.discountPrice && p.discountPrice > 0) ? p.discountPrice : p.price;
+            document.getElementById('dtMarketPrice').innerText = Number(p.marketPrice) > 0 ? 'Giá thị trường: ' + getDisplayPriceText(p.marketPrice) : '';
             document.getElementById('dtStorePrice').innerText = 'Giá bán: ' + getDisplayPriceText(finalPrice);
             const discountBanner = document.getElementById('dtDiscountBanner');
             if (p.discountPrice && p.discountPrice > 0) {
@@ -1605,6 +1849,19 @@
             }
             setupVideoButtonForProduct(p);
             updateSliderView();
+            if (isSwitchingProduct) {
+                const cmtEl = document.getElementById('prodCmtText');
+                if (cmtEl) cmtEl.value = '';
+                if (!isUploadingProdCmt) clearProdCommentDraftMedia();
+                showAllProductReviews = false;
+            }
+            currentReviewFilter = 'all';
+            document.querySelectorAll('.prod-filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+            document.querySelectorAll('.detail-nav-item').forEach((item, idx) => item.classList.toggle('active', idx === 0));
+            const navTab = document.getElementById('navCommentsTab');
+            if (navTab) navTab.innerText = 'Bình luận';
+            updateProdCommentBuyerBanner(p);
+            loadProductReviews(p, false);
             document.getElementById('detailModal').style.display = 'flex';
             document.getElementById('detailBoxModal').scrollTop = 0;
         }
@@ -1621,13 +1878,16 @@
         }
         function handleModalScroll() {
             const modalBox = document.getElementById('detailBoxModal');
-            const sections = ['sec-image', 'sec-price', 'sec-policy', 'sec-specs'];
+            const sections = ['sec-image', 'sec-price', 'sec-policy', 'sec-specs', 'sec-comments'];
             const navItems = document.querySelectorAll('.detail-nav-item');
             let currentIdx = 0;
             sections.forEach((secId, idx) => {
                 const sec = document.getElementById(secId);
                 if (sec && modalBox.scrollTop >= (sec.offsetTop - 80)) currentIdx = idx;
             });
+            if (modalBox.scrollTop + modalBox.clientHeight >= modalBox.scrollHeight - 10) {
+                currentIdx = sections.length - 1;
+            }
             navItems.forEach((item, idx) => item.classList.toggle('active', idx === currentIdx));
         }
         function getCleanProductImages() {
@@ -2427,17 +2687,383 @@
         let currentOrderTab = 'all';
         let pendingCancelOrderId = '';
         let draftRatings = {};
+        let uploadingReviews = {};
+        let sessionReviewMediaPreviews = {};
+        function getDraftReviewObj(orderId) {
+            if (!draftRatings[orderId]) {
+                draftRatings[orderId] = { stars: 5, comment: '', media: [] };
+            }
+            if (!Array.isArray(draftRatings[orderId].media)) {
+                draftRatings[orderId].media = [];
+            }
+            return draftRatings[orderId];
+        }
+        function extractGoogleDriveFileId(url) {
+            const s = String(url || '').trim();
+            if (!s) return '';
+            const patterns = [
+                /drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]{10,})/i,
+                /drive\.google\.com\/open\?[^#]*\bid=([a-zA-Z0-9_-]{10,})/i,
+                /drive\.google\.com\/uc\?[^#]*\bid=([a-zA-Z0-9_-]{10,})/i,
+                /drive\.google\.com\/thumbnail\?[^#]*\bid=([a-zA-Z0-9_-]{10,})/i,
+                /lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]{10,})/i
+            ];
+            for (const re of patterns) {
+                const m = s.match(re);
+                if (m && m[1]) return m[1];
+            }
+            return '';
+        }
+        function splitReviewMediaField(rawVal) {
+            if (Array.isArray(rawVal)) {
+                return rawVal.map(x => String(x || '').trim()).filter(Boolean);
+            }
+            const s = String(rawVal || '').trim();
+            if (!s) return [];
+            return s.split(/[\n|]+/).map(x => x.trim()).filter(Boolean);
+        }
+        function inferMediaTypeFromUrl(url, rawType) {
+            const t = String(rawType || '').trim().toLowerCase();
+            if (t === 'video' || t.startsWith('video/')) return 'video';
+            if (t === 'image' || t.startsWith('image/')) return 'image';
+            const u = String(url || '').toLowerCase();
+            if (/\.(mp4|mov|webm|m4v|3gp|ogg|avi|mkv)(\?|#|$)/i.test(u) || u.includes('/video/upload/') || u.includes('/preview')) {
+                return 'video';
+            }
+            return 'image';
+        }
+        function getOrderMediaList(order) {
+            if (!order) return [];
+            const urls = order.mediaUrls && order.mediaUrls.length
+                ? splitReviewMediaField(order.mediaUrls)
+                : splitReviewMediaField(order.mediaUrl);
+            const types = order.mediaTypes && order.mediaTypes.length
+                ? splitReviewMediaField(order.mediaTypes)
+                : splitReviewMediaField(order.mediaType);
+            const seen = new Set();
+            const out = [];
+            urls.forEach((rawUrl, idx) => {
+                const safe = sanitizeUrl(rawUrl);
+                if (!safe || seen.has(safe)) return;
+                seen.add(safe);
+                out.push({ url: safe, type: inferMediaTypeFromUrl(safe, types[idx] || '') });
+            });
+            return out;
+        }
+        function detectReviewMediaType(file) {
+            const mime = String(file?.type || '').toLowerCase();
+            if (mime.startsWith('image/')) return 'image';
+            if (mime.startsWith('video/')) return 'video';
+            const name = String(file?.name || '').toLowerCase();
+            if (/\.(jpe?g|png|webp|gif|heic|heif)$/i.test(name)) return 'image';
+            if (/\.(mp4|mov|webm|m4v|3gp)$/i.test(name)) return 'video';
+            return '';
+        }
+        function handleReviewImgError(imgEl) {
+            if (!imgEl || imgEl.dataset.fallbackTried === '1') return;
+            const did = imgEl.dataset.driveId || '';
+            if (did) {
+                imgEl.dataset.fallbackTried = '1';
+                imgEl.src = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(did) + '&sz=w1000';
+            }
+        }
+        function openReviewMediaLightbox(rawUrl, rawType) {
+            const modal = document.getElementById('reviewMediaLightbox');
+            const body = document.getElementById('reviewMediaLightboxBody');
+            if (!modal || !body) return;
+            const safeUrl = sanitizeUrl(rawUrl);
+            const localPreview = sessionReviewMediaPreviews[safeUrl] || '';
+            const finalType = inferMediaTypeFromUrl(safeUrl, rawType);
+            if (!safeUrl && !localPreview) return;
+            const driveId = extractGoogleDriveFileId(safeUrl);
+            if (finalType === 'video') {
+                if (localPreview) {
+                    body.innerHTML = `<video class="oh-media-lightbox-video" src="${escapeHtml(localPreview)}" controls autoplay playsinline></video>`;
+                } else if (driveId) {
+                    const previewSrc = `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview`;
+                    const viewHref = `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/view`;
+                    body.innerHTML = `<iframe class="oh-media-lightbox-frame" src="${escapeHtml(previewSrc)}" allow="autoplay; fullscreen" allowfullscreen></iframe><a class="oh-media-lightbox-link" href="${escapeHtml(viewHref)}" target="_blank" rel="noopener noreferrer">Mở video gốc trên Google Drive</a>`;
+                } else {
+                    body.innerHTML = `<video class="oh-media-lightbox-video" src="${escapeHtml(safeUrl)}" controls autoplay playsinline></video>`;
+                }
+            } else {
+                const imgSrc = driveId ? `https://lh3.googleusercontent.com/d/${encodeURIComponent(driveId)}` : (localPreview || safeUrl);
+                body.innerHTML = `<img class="oh-media-lightbox-img" src="${escapeHtml(imgSrc)}" data-drive-id="${escapeHtml(driveId)}" alt="Ảnh đánh giá" onerror="handleReviewImgError(this)">`;
+            }
+            modal.style.display = 'flex';
+        }
+        function closeReviewMediaLightbox() {
+            const modal = document.getElementById('reviewMediaLightbox');
+            const body = document.getElementById('reviewMediaLightboxBody');
+            if (body) body.innerHTML = '';
+            if (modal) modal.style.display = 'none';
+        }
+        function renderReviewMediaItemHtml(item) {
+            const safeUrl = sanitizeUrl(item.url);
+            if (!safeUrl) return '';
+            const driveId = extractGoogleDriveFileId(safeUrl);
+            const localPreview = sessionReviewMediaPreviews[safeUrl] || '';
+            const safeUrlJs = escapeJsString(safeUrl);
+            if (item.type === 'video') {
+                if (localPreview) {
+                    return `
+                        <div class="oh-review-video-wrap">
+                            <video class="oh-review-video-el" src="${escapeHtml(localPreview)}" controls playsinline preload="metadata"></video>
+                            <a class="oh-review-video-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Mở liên kết video</a>
+                        </div>
+                    `;
+                }
+                if (driveId) {
+                    const previewSrc = `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview`;
+                    const viewHref = `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/view`;
+                    return `
+                        <div class="oh-review-video-wrap">
+                            <iframe class="oh-review-video-frame" src="${escapeHtml(previewSrc)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+                            <a class="oh-review-video-link" href="${escapeHtml(viewHref)}" target="_blank" rel="noopener noreferrer">Mở video gốc</a>
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="oh-review-video-wrap">
+                        <video class="oh-review-video-el" src="${escapeHtml(safeUrl)}" controls playsinline preload="metadata"></video>
+                        <a class="oh-review-video-link" href="javascript:void(0)" onclick="openReviewMediaLightbox('${safeUrlJs}', 'video')">Phóng to video</a>
+                    </div>
+                `;
+            }
+            const imgSrc = driveId ? `https://lh3.googleusercontent.com/d/${encodeURIComponent(driveId)}` : (localPreview || safeUrl);
+            return `<img class="oh-review-media-thumb" src="${escapeHtml(imgSrc)}" data-drive-id="${escapeHtml(driveId)}" alt="Ảnh đánh giá" loading="lazy" onclick="openReviewMediaLightbox('${safeUrlJs}', 'image')" onerror="handleReviewImgError(this)">`;
+        }
+        function renderDraftMediaItemsHtml(orderId) {
+            const draft = draftRatings[orderId];
+            if (!draft || !Array.isArray(draft.media) || draft.media.length === 0) return '';
+            const safeOrderIdJs = escapeJsString(orderId);
+            const isBusy = Boolean(uploadingReviews[orderId]);
+            return draft.media.map(m => {
+                const safeMidJs = escapeJsString(m.id);
+                const removeBtn = isBusy ? '' : `<button type="button" class="oh-draft-media-remove" title="Xoá file này" onclick="removeDraftReviewMedia('${safeOrderIdJs}', '${safeMidJs}')">&times;</button>`;
+                if (m.type === 'video') {
+                    return `
+                        <div class="oh-draft-media-item">
+                            <video src="${escapeHtml(m.previewUrl)}" muted playsinline preload="metadata"></video>
+                            <span class="oh-draft-media-badge">Video</span>
+                            ${removeBtn}
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="oh-draft-media-item">
+                        <img src="${escapeHtml(m.previewUrl)}" alt="Xem trước ảnh">
+                        ${removeBtn}
+                    </div>
+                `;
+            }).join('');
+        }
+        function refreshCardDraftMediaUI(orderId) {
+            const key = encodeURIComponent(orderId);
+            const gridEl = document.getElementById('ohDraftMedia_' + key);
+            if (gridEl) {
+                const htmlStr = renderDraftMediaItemsHtml(orderId);
+                gridEl.innerHTML = htmlStr;
+                gridEl.style.display = htmlStr ? 'flex' : 'none';
+            }
+            const progressEl = document.getElementById('ohUploadProgress_' + key);
+            if (progressEl) {
+                const msg = uploadingReviews[orderId] || '';
+                progressEl.innerText = msg;
+                progressEl.style.display = msg ? 'flex' : 'none';
+            }
+        }
+        function handleReviewMediaSelect(orderId, inputEl) {
+            const files = Array.from(inputEl?.files || []);
+            if (inputEl) inputEl.value = '';
+            if (!files.length) return;
+            if (uploadingReviews[orderId]) {
+                showCustomAlert('Đang tải ảnh/video lên, vui lòng đợi xong.');
+                return;
+            }
+            const foundOrder = customerOrders.find(o => String(o.orderId) === String(orderId));
+            const existingCount = getOrderMediaList(foundOrder).length;
+            const draft = getDraftReviewObj(orderId);
+            const remaining = Math.max(0, REVIEW_MEDIA_CONFIG.maxFiles - existingCount - draft.media.length);
+            if (remaining <= 0) {
+                showCustomAlert(`Mỗi đơn tối đa ${REVIEW_MEDIA_CONFIG.maxFiles} ảnh/video đánh giá.`);
+                return;
+            }
+            let added = 0;
+            let skippedMsg = '';
+            files.forEach(file => {
+                if (added >= remaining) {
+                    skippedMsg = `Chỉ nhận tối đa ${REVIEW_MEDIA_CONFIG.maxFiles} ảnh/video cho mỗi đơn.`;
+                    return;
+                }
+                const mType = detectReviewMediaType(file);
+                if (!mType) {
+                    skippedMsg = 'Chỉ hỗ trợ file ảnh (JPG, PNG, WEBP, GIF, HEIC) hoặc video (MP4, MOV, WEBM).';
+                    return;
+                }
+                const maxMB = (mType === 'video') ? REVIEW_MEDIA_CONFIG.maxVideoMB : REVIEW_MEDIA_CONFIG.maxImageMB;
+                if (file.size > maxMB * 1024 * 1024) {
+                    skippedMsg = `${mType === 'video' ? 'Video' : 'Ảnh'} "${file.name}" vượt quá giới hạn ${maxMB} MB.`;
+                    return;
+                }
+                const previewUrl = URL.createObjectURL(file);
+                draft.media.push({
+                    id: 'rm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+                    file: file,
+                    type: mType,
+                    name: file.name || (mType === 'video' ? 'video.mp4' : 'image.jpg'),
+                    mimeType: file.type || (mType === 'video' ? 'video/mp4' : 'image/jpeg'),
+                    previewUrl: previewUrl
+                });
+                added++;
+            });
+            refreshCardDraftMediaUI(orderId);
+            if (skippedMsg) showCustomAlert(skippedMsg);
+        }
+        function removeDraftReviewMedia(orderId, mediaId) {
+            const draft = draftRatings[orderId];
+            if (!draft || !Array.isArray(draft.media) || uploadingReviews[orderId]) return;
+            const target = draft.media.find(m => m.id === mediaId);
+            if (target && target.previewUrl) {
+                try { URL.revokeObjectURL(target.previewUrl); } catch (e) {}
+            }
+            draft.media = draft.media.filter(m => m.id !== mediaId);
+            refreshCardDraftMediaUI(orderId);
+        }
+        function compressImageIfNeeded(file) {
+            return new Promise(resolve => {
+                const mime = String(file?.type || '').toLowerCase();
+                if (!mime.startsWith('image/') || mime === 'image/gif' || mime === 'image/heic' || mime === 'image/heif') {
+                    resolve({ blob: file, fileName: file.name || 'image.jpg', mimeType: file.type || 'image/jpeg' });
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onerror = () => resolve({ blob: file, fileName: file.name || 'image.jpg', mimeType: file.type || 'image/jpeg' });
+                reader.onload = ev => {
+                    const img = new Image();
+                    img.onerror = () => resolve({ blob: file, fileName: file.name || 'image.jpg', mimeType: file.type || 'image/jpeg' });
+                    img.onload = () => {
+                        const maxDim = REVIEW_MEDIA_CONFIG.compressMaxDim || 1600;
+                        let w = img.naturalWidth || img.width;
+                        let h = img.naturalHeight || img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                        }
+                        try {
+                            const canvas = document.createElement('canvas');
+                            canvas.width = w;
+                            canvas.height = h;
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, w, h);
+                            canvas.toBlob(blob => {
+                                if (blob && blob.size > 0 && blob.size < file.size) {
+                                    const baseName = String(file.name || 'review').replace(/\.[^.]+$/, '');
+                                    resolve({ blob, fileName: baseName + '.jpg', mimeType: 'image/jpeg' });
+                                } else {
+                                    resolve({ blob: file, fileName: file.name || 'image.jpg', mimeType: file.type || 'image/jpeg' });
+                                }
+                            }, 'image/jpeg', REVIEW_MEDIA_CONFIG.compressQuality || 0.82);
+                        } catch (e) {
+                            resolve({ blob: file, fileName: file.name || 'image.jpg', mimeType: file.type || 'image/jpeg' });
+                        }
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        function blobToRawBase64(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Không đọc được file để tải lên.'));
+                reader.onload = () => {
+                    const dataUrl = String(reader.result || '');
+                    const commaIdx = dataUrl.indexOf(',');
+                    resolve(commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : dataUrl);
+                };
+                reader.readAsDataURL(blob);
+            });
+        }
+        async function uploadOneMediaToCloudinary(blob, fileName, type) {
+            if (!REVIEW_MEDIA_CONFIG.cloudinaryCloudName || !REVIEW_MEDIA_CONFIG.cloudinaryUploadPreset) {
+                throw new Error('Chưa điền cloudinaryCloudName hoặc cloudinaryUploadPreset trong REVIEW_MEDIA_CONFIG.');
+            }
+            const endpoint = `https://api.cloudinary.com/v1_1/${encodeURIComponent(REVIEW_MEDIA_CONFIG.cloudinaryCloudName)}/${type === 'video' ? 'video' : 'image'}/upload`;
+            const fd = new FormData();
+            fd.append('file', blob, fileName);
+            fd.append('upload_preset', REVIEW_MEDIA_CONFIG.cloudinaryUploadPreset);
+            fd.append('folder', 'anhnhung_reviews');
+            const res = await fetch(endpoint, { method: 'POST', body: fd });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.secure_url) {
+                throw new Error(data.error?.message || 'Tải file lên Cloudinary thất bại.');
+            }
+            return { url: data.secure_url, type };
+        }
+        async function uploadOneMediaToDrive(blob, fileName, mimeType, mType, orderId, orderToken, orderPhone) {
+            const base64Data = await blobToRawBase64(blob);
+            const payload = {
+                action: 'uploadReviewMedia',
+                orderId: String(orderId || ''),
+                orderToken: String(orderToken || ''),
+                phone: String(orderPhone || ''),
+                fileName: fileName,
+                mimeType: mimeType,
+                base64Data: base64Data
+            };
+            const res = await fetch(scriptURL, {
+                method: 'POST',
+                redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json().catch(() => null);
+            if (!res.ok || !data) {
+                throw new Error('Không đọc được phản hồi từ Google Apps Script. Kiểm tra đã triển khai New version và quyền "Bất kỳ ai" chưa.');
+            }
+            if (data.status === 'uploaded' && data.url) {
+                return { url: data.url, type: data.type || mType };
+            }
+            if (data.status === 'unauthorized') throw new Error('Không xác thực được đơn hàng để tải file.');
+            if (data.status === 'file_too_large') throw new Error('File vượt quá dung lượng cho phép trên Google Drive.');
+            if (data.status === 'invalid_file_type') throw new Error('Định dạng ảnh/video không được hỗ trợ.');
+            if (data.status === 'rate_limited') throw new Error('Bạn tải file quá nhanh, vui lòng đợi ít phút.');
+            throw new Error(data.message || 'Tải ảnh/video lên Google Drive thất bại.');
+        }
         function getOrderAuthToken(orderId) {
             const found = customerOrders.find(o => String(o.orderId) === String(orderId));
             return (found && found.orderToken) ? String(found.orderToken) : '';
         }
         function isUserTypingComment() {
             const active = document.activeElement;
-            return Boolean(active && active.classList && active.classList.contains('oh-comment-input'));
+            if (active && active.classList && (active.classList.contains('oh-comment-input') || active.classList.contains('prod-cmt-input'))) return true;
+            if (Object.keys(uploadingReviews).length > 0) return true;
+            const hasDraftMedia = Object.values(draftRatings).some(d => d && Array.isArray(d.media) && d.media.length > 0);
+            if (hasDraftMedia) return true;
+            const lb = document.getElementById('reviewMediaLightbox');
+            if (lb && lb.style.display === 'flex') return true;
+            if (isUploadingProdCmt || prodCmtDraftMedia.length > 0) return true;
+            return false;
         }
         function clearAllDraftComments() {
-            draftRatings = {};
-            document.querySelectorAll('.oh-comment-input').forEach(inp => { inp.value = ''; });
+            const kept = {};
+            Object.keys(draftRatings).forEach(oid => {
+                if (uploadingReviews[oid]) {
+                    kept[oid] = draftRatings[oid];
+                } else {
+                    const mediaArr = draftRatings[oid]?.media || [];
+                    mediaArr.forEach(m => {
+                        if (m && m.previewUrl && !Object.values(sessionReviewMediaPreviews).includes(m.previewUrl)) {
+                            try { URL.revokeObjectURL(m.previewUrl); } catch (e) {}
+                        }
+                    });
+                }
+            });
+            draftRatings = kept;
+            document.querySelectorAll('.oh-comment-input').forEach(inp => {
+                if (!inp.disabled) inp.value = '';
+            });
         }
         function saveCustomerOrdersLocal() {
             localStorage.setItem(LOCAL_ORDERS_KEY, JSON.stringify(customerOrders));
@@ -2461,7 +3087,7 @@
         function updateOrderStatusBadges() {
             let cWait = 0, cPickup = 0, cShipping = 0, cReview = 0;
             customerOrders.forEach(o => {
-                const tab = mapSheetStatusToTab(o.status, o.confirm, Boolean(o.review || o.stars || o.comment));
+                const tab = mapSheetStatusToTab(o.status, o.confirm, Boolean(o.review || o.stars || o.comment || getOrderMediaList(o).length > 0));
                 if (tab === 'wait') cWait++;
                 else if (tab === 'pickup') cPickup++;
                 else if (tab === 'shipping') cShipping++;
@@ -2479,7 +3105,6 @@
             setBadge('badgeReview', cReview);
         }
         function syncCustomerOrders() {
-            if (isUserTypingComment()) return;
             const orderIds = customerOrders.map(o => o.orderId).filter(Boolean);
             const orderTokens = customerOrders
                 .filter(o => o.orderId && o.orderToken)
@@ -2506,8 +3131,22 @@
                         const oid = String(srv.orderId || '');
                         if (!oid || deletedIdsSet.has(oid)) return;
                         const prev = mapOrders.get(oid) || {};
-                        // Giữ lại orderToken gốc lưu ở client để xác thực các thao tác về sau
-                        mapOrders.set(oid, { ...prev, ...srv, orderId: oid, orderToken: prev.orderToken || srv.orderToken || '' });
+                        // Giữ lại orderToken gốc và ảnh/video đã gửi nếu server chưa kịp trả về
+                        const srvMedia = getOrderMediaList(srv);
+                        const prevMedia = getOrderMediaList(prev);
+                        const finalMedia = srvMedia.length > 0 ? srvMedia : prevMedia;
+                        mapOrders.set(oid, {
+                            ...prev,
+                            ...srv,
+                            orderId: oid,
+                            orderToken: prev.orderToken || srv.orderToken || '',
+                            items: Array.isArray(prev.items) ? prev.items : undefined,
+                            productIds: (Array.isArray(srv.productIds) && srv.productIds.length > 0) ? srv.productIds : (Array.isArray(prev.productIds) ? prev.productIds : []),
+                            mediaUrls: finalMedia.map(m => m.url),
+                            mediaTypes: finalMedia.map(m => m.type),
+                            mediaUrl: finalMedia.map(m => m.url).join('\n'),
+                            mediaType: finalMedia.map(m => m.type).join('\n')
+                        });
                     });
                     customerOrders = Array.from(mapOrders.values()).filter(o => !deletedIdsSet.has(String(o.orderId)));
                     saveCustomerOrdersLocal();
@@ -2538,7 +3177,7 @@
             renderOrderHistoryList();
         }
         function setCardStar(orderId, starCount) {
-            if (!draftRatings[orderId]) draftRatings[orderId] = { stars: 5, comment: '' };
+            if (!draftRatings[orderId]) draftRatings[orderId] = { stars: 5, comment: '', media: [] };
             draftRatings[orderId].stars = starCount;
             const cardEl = document.querySelector(`.oh-card[data-order-id="${CSS.escape(String(orderId))}"]`);
             if (cardEl) {
@@ -2548,39 +3187,166 @@
             }
         }
         function setCardComment(orderId, commentVal) {
-            if (!draftRatings[orderId]) draftRatings[orderId] = { stars: 5, comment: '' };
+            if (!draftRatings[orderId]) draftRatings[orderId] = { stars: 5, comment: '', media: [] };
             draftRatings[orderId].comment = commentVal;
         }
-        function submitCardReview(orderId) {
-            const draft = draftRatings[orderId] || { stars: 5, comment: '' };
+        async function submitCardReview(orderId) {
+            if (uploadingReviews[orderId]) return;
+            const draft = getDraftReviewObj(orderId);
             const starNum = draft.stars || 5;
             const commentInputEl = document.getElementById('ohComment_' + encodeURIComponent(orderId));
             const comment = (commentInputEl ? commentInputEl.value : draft.comment || '').trim().slice(0, 500);
+            draft.comment = comment;
+            const pendingMedia = Array.isArray(draft.media) ? draft.media.slice() : [];
             const starsIcon = '★'.repeat(starNum) + '☆'.repeat(5 - starNum);
             const reviewSummary = `${starsIcon}${comment ? ' - ' + comment : ''}`;
             const foundOrder = customerOrders.find(o => String(o.orderId) === String(orderId));
             const orderToken = foundOrder ? (foundOrder.orderToken || '') : '';
             const orderPhone = foundOrder ? normalizePhoneDigits(foundOrder.phone || '') : normalizePhoneDigits(localStorage.getItem(LOCAL_PHONE_KEY) || '');
+            const existingMedia = getOrderMediaList(foundOrder);
+            const isSheetReady = Boolean(scriptURL && !scriptURL.includes('DÁN_ĐƯỜNG_DẪN'));
+
+            let uploadedNewMedia = [];
+            if (pendingMedia.length > 0) {
+                uploadingReviews[orderId] = `Đang chuẩn bị ${pendingMedia.length} file...`;
+                renderOrderHistoryList();
+                try {
+                    for (let i = 0; i < pendingMedia.length; i++) {
+                        const item = pendingMedia[i];
+                        uploadingReviews[orderId] = `Đang tải ${item.type === 'video' ? 'video' : 'ảnh'} (${i + 1}/${pendingMedia.length})...`;
+                        refreshCardDraftMediaUI(orderId);
+                        let blobToSend = item.file;
+                        let sendName = item.name;
+                        let sendMime = item.mimeType;
+                        if (item.type === 'image') {
+                            const comp = await compressImageIfNeeded(item.file);
+                            blobToSend = comp.blob;
+                            sendName = comp.fileName;
+                            sendMime = comp.mimeType;
+                        }
+                        let uploaded;
+                        if (REVIEW_MEDIA_CONFIG.mode === 'cloudinary') {
+                            uploaded = await uploadOneMediaToCloudinary(blobToSend, sendName, item.type);
+                        } else if (isSheetReady) {
+                            uploaded = await uploadOneMediaToDrive(blobToSend, sendName, sendMime, item.type, orderId, orderToken, orderPhone);
+                        } else {
+                            uploaded = { url: item.previewUrl, type: item.type, localOnly: true };
+                        }
+                        if (!uploaded.localOnly && item.previewUrl && item.type === 'video') {
+                            sessionReviewMediaPreviews[uploaded.url] = item.previewUrl;
+                        } else if (!uploaded.localOnly && item.previewUrl && item.type === 'image') {
+                            try { URL.revokeObjectURL(item.previewUrl); } catch (e) {}
+                        }
+                        uploadedNewMedia.push({ url: uploaded.url, type: uploaded.type || item.type, localOnly: Boolean(uploaded.localOnly) });
+                    }
+                } catch (err) {
+                    delete uploadingReviews[orderId];
+                    renderOrderHistoryList();
+                    showCustomAlert('Lỗi tải ảnh/video: ' + (err?.message || 'Vui lòng thử lại.'));
+                    return;
+                }
+            }
+
+            // Gộp ảnh/video cũ + mới (loại trùng URL, tối đa maxFiles)
+            const mergedMap = new Map();
+            existingMedia.forEach(m => mergedMap.set(m.url, m));
+            uploadedNewMedia.forEach(m => mergedMap.set(m.url, { url: m.url, type: m.type }));
+            const mergedMedia = Array.from(mergedMap.values()).slice(0, REVIEW_MEDIA_CONFIG.maxFiles);
+            const persistedMedia = mergedMedia.filter(m => !String(m.url).startsWith('blob:'));
+            const finalMediaUrls = persistedMedia.map(m => m.url);
+            const finalMediaTypes = persistedMedia.map(m => m.type);
+
             if (foundOrder) {
                 foundOrder.status = 'Đã đánh giá';
                 foundOrder.stars = starsIcon;
                 foundOrder.comment = comment;
                 foundOrder.review = reviewSummary;
+                if (finalMediaUrls.length > 0) {
+                    foundOrder.mediaUrls = finalMediaUrls;
+                    foundOrder.mediaTypes = finalMediaTypes;
+                    foundOrder.mediaUrl = finalMediaUrls.join('\n');
+                    foundOrder.mediaType = finalMediaTypes.join('\n');
+                }
                 saveCustomerOrdersLocal();
             }
+            delete uploadingReviews[orderId];
             delete draftRatings[orderId];
-            if (commentInputEl) commentInputEl.value = '';
             renderOrderHistoryList();
-            showCustomAlert('Cảm ơn bạn đã đánh giá ' + starNum + ' sao!');
-            const fd = new URLSearchParams();
-            fd.append('action', 'submitReview');
-            fd.append('orderId', orderId);
-            fd.append('orderToken', orderToken);
-            fd.append('phone', orderPhone);
-            fd.append('stars', String(starNum));
-            fd.append('starsIcon', starsIcon);
-            fd.append('comment', comment);
-            fetch(scriptURL, { method: 'POST', mode: 'no-cors', body: fd });
+
+            if (!isSheetReady) {
+                showCustomAlert('Cảm ơn bạn đã đánh giá ' + starNum + ' sao! (Chưa cấu hình link Google Sheets)');
+                return;
+            }
+
+            try {
+                const payload = {
+                    action: 'submitReview',
+                    orderId: orderId,
+                    orderToken: orderToken,
+                    phone: orderPhone,
+                    stars: String(starNum),
+                    starsIcon: starsIcon,
+                    comment: comment,
+                    mediaUrls: finalMediaUrls,
+                    mediaTypes: finalMediaTypes
+                };
+                const res = await fetch(scriptURL, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json().catch(() => null);
+                if (data && data.status === 'unauthorized') {
+                    showCustomAlert('Không xác thực được đơn hàng khi lưu đánh giá lên Google Sheets.');
+                    return;
+                }
+                if (data && data.status === 'error') {
+                    showCustomAlert('Lưu đánh giá lên Google Sheets thất bại: ' + (data.message || ''));
+                    return;
+                }
+                if (data && Array.isArray(data.mediaUrls) && data.mediaUrls.length > 0 && foundOrder) {
+                    foundOrder.mediaUrls = data.mediaUrls;
+                    foundOrder.mediaTypes = Array.isArray(data.mediaTypes) ? data.mediaTypes : finalMediaTypes;
+                    foundOrder.mediaUrl = foundOrder.mediaUrls.join('\n');
+                    foundOrder.mediaType = foundOrder.mediaTypes.join('\n');
+                    saveCustomerOrdersLocal();
+                    renderOrderHistoryList();
+                }
+                showCustomAlert(
+                    finalMediaUrls.length > 0 && uploadedNewMedia.length > 0
+                        ? `Cảm ơn bạn đã đánh giá ${starNum} sao kèm ${uploadedNewMedia.length} ảnh/video!`
+                        : `Cảm ơn bạn đã đánh giá ${starNum} sao!`
+                );
+                loadProductsFromSheet(true);
+                if (viewingProduct && document.getElementById('detailModal').style.display === 'flex') {
+                    setTimeout(() => loadProductReviews(viewingProduct, true), 600);
+                }
+            } catch (postErr) {
+                // Dự phòng khi trình duyệt chặn đọc phản hồi CORS từ Apps Script
+                const fd = new URLSearchParams();
+                fd.append('action', 'submitReview');
+                fd.append('orderId', orderId);
+                fd.append('orderToken', orderToken);
+                fd.append('phone', orderPhone);
+                fd.append('stars', String(starNum));
+                fd.append('starsIcon', starsIcon);
+                fd.append('comment', comment);
+                fd.append('mediaUrls', finalMediaUrls.join('\n'));
+                fd.append('mediaTypes', finalMediaTypes.join('\n'));
+                fetch(scriptURL, { method: 'POST', mode: 'no-cors', body: fd })
+                    .then(() => setTimeout(() => syncCustomerOrders(), 1800))
+                    .catch(() => {});
+                showCustomAlert(
+                    uploadedNewMedia.length > 0
+                        ? `Đã gửi đánh giá ${starNum} sao kèm ${uploadedNewMedia.length} ảnh/video!`
+                        : `Cảm ơn bạn đã đánh giá ${starNum} sao!`
+                );
+                setTimeout(() => loadProductsFromSheet(true), 1200);
+                if (viewingProduct && document.getElementById('detailModal').style.display === 'flex') {
+                    setTimeout(() => loadProductReviews(viewingProduct, true), 1500);
+                }
+            }
         }
         function deleteOrderItem(orderId, isCancelledTab) {
             const foundOrder = customerOrders.find(o => String(o.orderId) === String(orderId));
@@ -2606,7 +3372,7 @@
             const deletedIdsSet = new Set(JSON.parse(localStorage.getItem(LOCAL_DEL_CANCEL_KEY) || '[]'));
             const filtered = customerOrders.filter(o => {
                 if (deletedIdsSet.has(String(o.orderId))) return false;
-                const tab = mapSheetStatusToTab(o.status, o.confirm, Boolean(o.review || o.stars || o.comment));
+                const tab = mapSheetStatusToTab(o.status, o.confirm, Boolean(o.review || o.stars || o.comment || getOrderMediaList(o).length > 0));
                 if (currentOrderTab === 'all') return true;
                 if (currentOrderTab === 'review') return tab === 'review' || tab === 'done';
                 if (currentOrderTab === 'cancelled') {
@@ -2621,7 +3387,7 @@
             }
             listEl.innerHTML = filtered.map(o => {
                 const oid = String(o.orderId || '');
-                const tab = mapSheetStatusToTab(o.status, o.confirm, Boolean(o.review || o.stars || o.comment));
+                const tab = mapSheetStatusToTab(o.status, o.confirm, Boolean(o.review || o.stars || o.comment || getOrderMediaList(o).length > 0));
                 let badgeClass = 'st-wait';
                 let statusLabel = o.status || 'Chờ xác nhận';
                 if (tab === 'pickup') { badgeClass = 'st-pickup'; statusLabel = 'Đã xác nhận - Chờ lấy hàng'; }
@@ -2645,15 +3411,24 @@
                 } else if (isReviewSection) {
                     actionButtons += `<button type="button" class="btn-oh-cancel" style="background:#fff5f5; border-color:#d70018; color:#d70018; font-weight:700;" onclick="deleteOrderItem('${safeOrderIdJs}', false)"><i class="fa-solid fa-trash"></i> Xoá</button>`;
                 }
+                const orderMediaList = getOrderMediaList(o);
+                const hasSavedReview = Boolean(o.review || o.stars || o.comment || orderMediaList.length > 0);
                 let ratingBoxHtml = '';
                 if (currentOrderTab === 'review' || tab === 'review') {
                     const currentStar = (draftRatings[oid] && draftRatings[oid].stars) ? draftRatings[oid].stars : 5;
                     const currentComment = (draftRatings[oid] && draftRatings[oid].comment) ? draftRatings[oid].comment : '';
+                    const isUploading = Boolean(uploadingReviews[oid]);
+                    const uploadMsg = uploadingReviews[oid] || '';
                     let starsHtml = '';
                     for (let s = 1; s <= 5; s++) {
-                        starsHtml += `<button type="button" class="oh-star-btn ${s <= currentStar ? 'active' : ''}" onclick="setCardStar('${safeOrderIdJs}', ${s})">★</button>`;
+                        starsHtml += `<button type="button" class="oh-star-btn ${s <= currentStar ? 'active' : ''}" ${isUploading ? 'disabled' : ''} onclick="setCardStar('${safeOrderIdJs}', ${s})">★</button>`;
                     }
-                    const inputId = 'ohComment_' + encodeURIComponent(oid);
+                    const keyId = encodeURIComponent(oid);
+                    const inputId = 'ohComment_' + keyId;
+                    const fileInputId = 'ohMediaInput_' + keyId;
+                    const draftGridId = 'ohDraftMedia_' + keyId;
+                    const progressId = 'ohUploadProgress_' + keyId;
+                    const draftMediaHtml = renderDraftMediaItemsHtml(oid);
                     ratingBoxHtml = `
                         <div style="margin-top:8px; padding-top:8px; border-top:1px dashed #e5e7eb;">
                             <div class="oh-card-stars">
@@ -2661,9 +3436,18 @@
                                 ${starsHtml}
                                 <span class="oh-star-count-label" style="font-size:12px; color:#666;">(${currentStar}/5 sao)</span>
                             </div>
+                            <div id="${draftGridId}" class="oh-draft-media-grid" style="display:${draftMediaHtml ? 'flex' : 'none'};">${draftMediaHtml}</div>
+                            <div class="oh-media-toolbar">
+                                <label for="${fileInputId}" class="btn-oh-media ${isUploading ? 'disabled' : ''}">
+                                    <i class="fa-solid fa-camera"></i> Thêm ảnh/video
+                                </label>
+                                <input type="file" id="${fileInputId}" accept="image/*,video/*" multiple hidden ${isUploading ? 'disabled' : ''} onchange="handleReviewMediaSelect('${safeOrderIdJs}', this)">
+                                <span class="oh-media-hint">Tối đa ${REVIEW_MEDIA_CONFIG.maxFiles} file • Ảnh tự nén • Video &le; ${REVIEW_MEDIA_CONFIG.maxVideoMB} MB</span>
+                            </div>
+                            <div id="${progressId}" class="oh-upload-progress" style="display:${uploadMsg ? 'flex' : 'none'};">${escapeHtml(uploadMsg)}</div>
                             <div class="oh-comment-row">
-                                <input type="text" id="${inputId}" class="oh-comment-input" maxlength="500" value="${escapeHtml(currentComment)}" oninput="setCardComment('${safeOrderIdJs}', this.value)" placeholder="Nhập Comment đánh giá sản phẩm...">
-                                <button type="button" class="btn-oh-primary" onclick="submitCardReview('${safeOrderIdJs}')">Gửi đánh giá</button>
+                                <input type="text" id="${inputId}" class="oh-comment-input" maxlength="500" ${isUploading ? 'disabled' : ''} value="${escapeHtml(currentComment)}" oninput="setCardComment('${safeOrderIdJs}', this.value)" placeholder="Nhập Comment đánh giá sản phẩm...">
+                                <button type="button" class="btn-oh-primary" ${isUploading ? 'disabled' : ''} onclick="submitCardReview('${safeOrderIdJs}')">${isUploading ? 'Đang gửi...' : 'Gửi đánh giá'}</button>
                             </div>
                         </div>
                     `;
@@ -2677,9 +3461,9 @@
                         <div style="font-size:14px; font-weight:600; color:#222; margin-bottom:4px;">${escapeHtml(o.products)}</div>
                         <div style="font-size:12.5px; color:#555;">Người nhận: ${escapeHtml(o.name)} - ${escapeHtml(o.phone)} | Đ/c: ${escapeHtml(o.address)}</div>
                         ${o.payMethod ? `<div style="font-size:12px; color:#004aad; margin-top:3px;">Thanh toán: <b>${escapeHtml(o.payMethod)}</b></div>` : ''}
-                        <div style="font-size:13.5px; color:#d70018; font-weight:700; margin-top:4px;">Tổng thanh toán: ${Number(String(o.total).replace(/[^\d]/g, '') || 0).toLocaleString()} đ</div>
+                        <div style="font-size:13.5px; color:#d70018; font-weight:700; margin-top:4px;">Tổng thanh toán: ${(typeof o.total === 'number' ? Math.round(o.total) : (Number(String(o.total || '0').replace(/[^\d]/g, '')) || 0)).toLocaleString('vi-VN')} đ</div>
                         ${o.cancelReason ? `<div style="font-size:12px; color:#842029; margin-top:4px;">Lý do huỷ: <b>${escapeHtml(o.cancelReason)}</b></div>` : ''}
-                        ${o.review ? `<div style="font-size:12.5px; color:#0f5132; background:#f1f8f5; padding:6px 8px; border-radius:6px; margin-top:6px;">Đánh giá đã gửi: <b>${escapeHtml(o.review)}</b></div>` : ''}
+                        ${hasSavedReview ? `<div class="oh-review-saved"><div>Đánh giá đã gửi: <b>${escapeHtml(o.review || 'Đã gửi ảnh/video')}</b></div>${orderMediaList.length > 0 ? `<div class="oh-review-media-grid">${orderMediaList.map(renderReviewMediaItemHtml).join('')}</div>` : ''}</div>` : ''}
                         ${ratingBoxHtml}
                         ${actionButtons ? `<div class="oh-actions">${actionButtons}</div>` : ''}
                     </div>
@@ -2784,6 +3568,8 @@
             const orderToken = generateSecureToken(24);
             const now = new Date();
             const initStatus = payCode === 'COD' ? 'Chờ xác nhận' : 'Chờ xác nhận thanh toán';
+            const captchaToken = getCaptchaToken('orderCaptcha');
+            if (captchaToken === null) { showCustomAlert('Vui lòng tick ô xác minh phía trên nút đặt hàng.'); return; }
             lastOrderSubmitTime = nowMs;
             localStorage.removeItem(LOCAL_PHONE_KEY);
             customerOrders.unshift({
@@ -2795,6 +3581,8 @@
                 phone: normalizePhoneDigits(phone),
                 address: address,
                 products: cartDetails,
+                items: itemsPayload,
+                productIds: itemsPayload.map(it => normalizeIdKey(it.id)).filter(Boolean),
                 quantity: soLuong,
                 total: totalAmount,
                 status: initStatus,
@@ -2831,6 +3619,7 @@
             formData.append('orderId', orderId);
             formData.append('orderToken', orderToken);
             formData.append('websiteUrl', ''); // Honeypot
+            formData.append('captchaToken', captchaToken);
             formData.append('name', name);
             formData.append('phone', normalizePhoneDigits(phone));
             formData.append('address', address);
@@ -2839,31 +3628,715 @@
             formData.append('quantity', soLuong);
             formData.append('total', totalAmount);
             formData.append('payMethod', payLabel);
-            fetch(scriptURL, { method: 'POST', mode: 'no-cors', body: formData })
-            .then(() => {
-                resetAfterOrder('Đặt hàng thành công!');
-                setTimeout(() => syncCustomerOrders(), 1500);
+            // Đọc phản hồi của server để không báo "thành công" khi đơn chưa được ghi
+            const dropLocalOrder = () => {
+                customerOrders = customerOrders.filter(o => o.orderId !== orderId);
+                saveCustomerOrdersLocal();
+                submitBtn.innerText = 'Xác Nhận Đặt Hàng';
+                submitBtn.disabled = false;
+                lastOrderSubmitTime = 0;
+            };
+            fetch(scriptURL, { method: 'POST', body: formData })
+            .then(res => res.json())
+            .then(data => {
+                resetCaptcha('orderCaptcha');
+                if (data && data.status === 'success') {
+                    resetAfterOrder('Đặt hàng thành công!');
+                    setTimeout(() => syncCustomerOrders(), 1500);
+                    return;
+                }
+                dropLocalOrder();
+                showCustomAlert('Chưa đặt được hàng. Vui lòng thử lại sau ít phút hoặc gọi 0376.857.099.');
             })
             .catch(() => {
-                resetAfterOrder('Đặt hàng thành công!');
+                resetCaptcha('orderCaptcha');
+                // Mất mạng giữa chừng: không biết đơn đã tới hay chưa, giữ giỏ hàng lại
+                submitBtn.innerText = 'Xác Nhận Đặt Hàng';
+                submitBtn.disabled = false;
+                showCustomAlert('Chưa xác nhận được đơn đã gửi. Vui lòng gọi 0376.857.099 trước khi đặt lại.');
+                setTimeout(() => syncCustomerOrders(), 1500);
             });
         }
+        // =========================================================================
+        // TÍNH NĂNG BÌNH LUẬN & ĐÁNH GIÁ DƯỚI TỪNG SẢN PHẨM
+        // =========================================================================
+        function extractCleanProductNameLocal(rawStr) {
+            let s = stripStopAndGoText(String(rawStr || '').trim());
+            let brand = '';
+            const m = s.match(/^\[([^\]]+)\]\s*(.*)$/);
+            if (m) { brand = m[1].trim().toLowerCase(); s = m[2].trim(); }
+            return { brand: brand, name: s.replace(/\s*\(x\d+\)\s*$/i, '').replace(/\s+/g, ' ').trim().toLowerCase() };
+        }
+        function getProductReviewSummary(p) {
+            const byId = (productReviewSummaries && productReviewSummaries.byId) || {};
+            const byName = (productReviewSummaries && productReviewSummaries.byName) || {};
+            const pid = normalizeIdKey(p.id);
+            const parsed = extractCleanProductNameLocal(p.name);
+            const b = String(p.brand || '').trim().toLowerCase() || parsed.brand;
+            const s1 = byId[pid] || { count: 0, ratingCount: 0, starSum: 0 };
+            const s2 = byName[(b ? b + '|' : '') + parsed.name] || { count: 0, ratingCount: 0, starSum: 0 };
+            const count = (Number(s1.count) || 0) + (Number(s2.count) || 0);
+            const ratingCount = (Number(s1.ratingCount) || 0) + (Number(s2.ratingCount) || 0);
+            const starSum = (Number(s1.starSum) || 0) + (Number(s2.starSum) || 0);
+            return { count, ratingCount, avg: ratingCount > 0 ? (starSum / ratingCount) : 0 };
+        }
+        function renderCardRatingBadgeHtml(p) {
+            const s = getProductReviewSummary(p);
+            if (!s.count) return '';
+            if (s.ratingCount > 0) {
+                return `<div class="prod-card-rating"><span class="star">★</span> <b>${s.avg.toFixed(1)}</b> (${s.count} bình luận)</div>`;
+            }
+            return `<div class="prod-card-rating"><i class="fa-regular fa-comment-dots"></i> ${s.count} bình luận</div>`;
+        }
+        // Chỉ tính là người mua khi đơn đã nhận hàng
+        function findLocalOrderForProduct(p) {
+            if (!p || !Array.isArray(customerOrders)) return null;
+            const targetPid = normalizeIdKey(p.id);
+            const targetName = extractCleanProductNameLocal(p.name).name;
+            const targetBrand = String(p.brand || '').trim().toLowerCase();
+            for (const o of customerOrders) {
+                if (!o || !o.orderId || !o.orderToken) continue;
+                const st = String(o.status || '').toLowerCase();
+                if (!['review', 'done'].includes(mapSheetStatusToTab(o.status, o.confirm, false))) continue;
+                const hasItems = Array.isArray(o.items) && o.items.length > 0;
+                const hasProdIds = Array.isArray(o.productIds) && o.productIds.length > 0;
+                if (hasItems) {
+                    if (o.items.some(it => normalizeIdKey(it.id) === targetPid)) return o;
+                    continue;
+                }
+                if (hasProdIds) {
+                    if (o.productIds.some(pid => normalizeIdKey(pid) === targetPid)) return o;
+                    continue;
+                }
+                const parts = String(o.products || '').split(';');
+                const matched = parts.some(part => {
+                    const parsed = extractCleanProductNameLocal(part);
+                    return parsed.name && parsed.name === targetName && (!parsed.brand || !targetBrand || parsed.brand === targetBrand);
+                });
+                if (matched) return o;
+            }
+            return null;
+        }
+        function updateProdCommentBuyerBanner(p) {
+            const buyerBox = document.getElementById('prodCmtBuyerBox');
+            const matchedOrder = findLocalOrderForProduct(p);
+            prodCmtSelectedStars = 0;
+            renderProdCmtStars();
+            if (buyerBox) buyerBox.style.display = matchedOrder ? 'block' : 'none';
+        }
+        function selectProdCmtStar(n) {
+            prodCmtSelectedStars = (prodCmtSelectedStars === n) ? 0 : n;
+            renderProdCmtStars();
+        }
+        function renderProdCmtStars() {
+            document.querySelectorAll('#prodCmtStars span').forEach(sp => {
+                sp.classList.toggle('on', Number(sp.dataset.star) <= prodCmtSelectedStars);
+            });
+        }
+        function setProductReviewFilter(filter, btnEl) {
+            currentReviewFilter = filter;
+            document.querySelectorAll('.prod-filter-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            renderProductReviewsList();
+        }
+        let prodCmtDraftMedia = [];
+        const commentUpload = { captcha: '', ticket: '' };
+        let isUploadingProdCmt = false;
+        let showAllProductReviews = false;
+        const PROD_REVIEWS_INITIAL_LIMIT = 5;
+
+        function clearProdCommentDraftMedia() {
+            prodCmtDraftMedia.forEach(m => {
+                if (m && m.previewUrl && !Object.values(sessionReviewMediaPreviews).includes(m.previewUrl)) {
+                    try { URL.revokeObjectURL(m.previewUrl); } catch (e) {}
+                }
+            });
+            prodCmtDraftMedia = [];
+            const inputEl = document.getElementById('prodCmtMediaInput');
+            if (inputEl) inputEl.value = '';
+            const progressEl = document.getElementById('prodCmtUploadProgress');
+            if (progressEl) { progressEl.style.display = 'none'; progressEl.innerText = ''; }
+            refreshProdCommentDraftMediaUI();
+        }
+
+        function handleProdCommentMediaSelect(inputEl) {
+            const files = Array.from(inputEl?.files || []);
+            if (inputEl) inputEl.value = '';
+            if (!files.length) return;
+            if (isUploadingProdCmt) {
+                showCustomAlert('Đang tải ảnh/video lên, vui lòng đợi xong.');
+                return;
+            }
+            const maxFiles = REVIEW_MEDIA_CONFIG.maxFiles || 5;
+            const remaining = Math.max(0, maxFiles - prodCmtDraftMedia.length);
+            if (remaining <= 0) {
+                showCustomAlert(`Mỗi bình luận tối đa ${maxFiles} ảnh/video.`);
+                return;
+            }
+            let added = 0;
+            let skippedMsg = '';
+            files.forEach(file => {
+                if (added >= remaining) {
+                    skippedMsg = `Chỉ nhận tối đa ${maxFiles} ảnh/video cho mỗi bình luận.`;
+                    return;
+                }
+                const mType = detectReviewMediaType(file);
+                if (!mType) {
+                    skippedMsg = 'Chỉ hỗ trợ file ảnh (JPG, PNG, WEBP, GIF, HEIC) hoặc video (MP4, MOV, WEBM).';
+                    return;
+                }
+                const maxMB = (mType === 'video') ? (REVIEW_MEDIA_CONFIG.maxVideoMB || 15) : (REVIEW_MEDIA_CONFIG.maxImageMB || 10);
+                if (file.size > maxMB * 1024 * 1024) {
+                    skippedMsg = `File "${file.name}" vượt quá giới hạn ${maxMB} MB.`;
+                    return;
+                }
+                prodCmtDraftMedia.push({
+                    id: 'pm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                    file: file,
+                    type: mType,
+                    previewUrl: URL.createObjectURL(file)
+                });
+                added++;
+            });
+            refreshProdCommentDraftMediaUI();
+            if (skippedMsg) showCustomAlert(skippedMsg);
+        }
+
+        function removeProdCommentMedia(mediaId) {
+            if (isUploadingProdCmt) return;
+            const idx = prodCmtDraftMedia.findIndex(m => m.id === mediaId);
+            if (idx === -1) return;
+            const removed = prodCmtDraftMedia.splice(idx, 1)[0];
+            if (removed && removed.previewUrl && !Object.values(sessionReviewMediaPreviews).includes(removed.previewUrl)) {
+                try { URL.revokeObjectURL(removed.previewUrl); } catch (e) {}
+            }
+            refreshProdCommentDraftMediaUI();
+        }
+
+        function refreshProdCommentDraftMediaUI() {
+            const gridEl = document.getElementById('prodCmtDraftMedia');
+            const plusBtn = document.getElementById('btnProdCmtMedia');
+            if (plusBtn) plusBtn.classList.toggle('disabled', isUploadingProdCmt);
+            if (!gridEl) return;
+            if (prodCmtDraftMedia.length === 0) {
+                gridEl.innerHTML = '';
+                gridEl.style.display = 'none';
+                return;
+            }
+            gridEl.style.display = 'flex';
+            gridEl.innerHTML = prodCmtDraftMedia.map(m => {
+                const safeMidJs = escapeJsString(m.id);
+                const removeBtn = isUploadingProdCmt
+                    ? ''
+                    : `<button type="button" class="oh-draft-media-remove" title="Xoá file này" onclick="removeProdCommentMedia('${safeMidJs}')">&times;</button>`;
+                if (m.type === 'video') {
+                    return `
+                        <div class="oh-draft-media-item">
+                            <video src="${escapeHtml(m.previewUrl)}" muted playsinline preload="metadata"></video>
+                            <span class="oh-draft-media-badge">Video</span>
+                            ${removeBtn}
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="oh-draft-media-item">
+                        <img src="${escapeHtml(m.previewUrl)}" alt="Xem trước ảnh">
+                        ${removeBtn}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function uploadOneCommentMediaToDrive(blob, fileName, mimeType, mType, product) {
+            const buyerOrder = findLocalOrderForProduct(product);
+            const base64Data = await blobToRawBase64(blob);
+            const payload = {
+                action: 'uploadCommentMedia',
+                productId: String(product.id || ''),
+                orderId: buyerOrder ? String(buyerOrder.orderId) : '',
+                orderToken: buyerOrder ? String(buyerOrder.orderToken) : '',
+                captchaToken: commentUpload.captcha,
+                uploadTicket: commentUpload.ticket,
+                fileName: fileName,
+                mimeType: mimeType,
+                base64Data: base64Data
+            };
+            const res = await fetch(scriptURL, {
+                method: 'POST',
+                redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json().catch(() => null);
+            if (!res.ok || !data) {
+                throw new Error('Không đọc được phản hồi từ Google Apps Script. Hãy kiểm tra lại bản triển khai New version.');
+            }
+            if (data.status === 'uploaded' && data.url) {
+                if (data.uploadTicket) commentUpload.ticket = data.uploadTicket;
+                return { url: data.url, type: data.type || mType };
+            }
+            throw new Error(data.message || 'Tải ảnh/video thất bại.');
+        }
+
+        function toggleSingleReviewText(idx, btnEl) {
+            const textEl = document.getElementById('prodRvText_' + idx);
+            if (!textEl || !btnEl) return;
+            const isClamped = textEl.classList.toggle('clamped');
+            btnEl.innerText = isClamped ? 'Xem thêm' : 'Thu gọn';
+        }
+
+        function toggleShowAllProductReviews() {
+            showAllProductReviews = !showAllProductReviews;
+            renderProductReviewsList();
+        }
+
+        function renderProductReviewsList() {
+            const box = document.getElementById('prodReviewsContainer');
+            const summaryEl = document.getElementById('prodReviewsSummary');
+            const navTab = document.getElementById('navCommentsTab');
+            if (!box) return;
+            const total = activeProductReviews.length;
+            if (navTab) navTab.innerText = total > 0 ? `Bình luận (${total})` : 'Bình luận';
+            let rCount = 0, sSum = 0;
+            activeProductReviews.forEach(rv => {
+                const filled = (String(rv.stars || '').match(/★/g) || []).length;
+                if (filled > 0) { rCount++; sSum += filled; }
+            });
+            if (summaryEl) {
+                summaryEl.innerHTML = rCount > 0
+                    ? `<span style="color:#ffb400; font-size:16px;">★</span> ${(sSum / rCount).toFixed(1)}/5 <span style="color:#555; font-weight:500;">(${rCount} đánh giá · ${total} bình luận)</span>`
+                    : (total > 0 ? `${total} bình luận` : 'Chưa có đánh giá');
+            }
+            let list = activeProductReviews;
+            if (currentReviewFilter === 'verified') list = list.filter(rv => rv.isVerified);
+            else if (currentReviewFilter === 'media') list = list.filter(rv => Array.isArray(rv.mediaUrls) && rv.mediaUrls.length > 0);
+            if (list.length === 0) {
+                box.innerHTML = `<div style="color:#777; font-size:13px;">${total === 0 ? 'Chưa có bình luận nào. Hãy là người đầu tiên bình luận về sản phẩm này!' : 'Không có bình luận phù hợp bộ lọc này.'}</div>`;
+                return;
+            }
+            const visibleList = showAllProductReviews ? list : list.slice(0, PROD_REVIEWS_INITIAL_LIMIT);
+            const hiddenCount = Math.max(0, list.length - visibleList.length);
+            const itemsHtml = visibleList.map((rv, idx) => {
+                const mediaUrls = Array.isArray(rv.mediaUrls) ? rv.mediaUrls : [];
+                const mediaTypes = Array.isArray(rv.mediaTypes) ? rv.mediaTypes : [];
+                const mediaHtml = mediaUrls.length > 0
+                    ? `<div class="oh-review-media-grid">${mediaUrls.map((u, mIdx) => renderReviewMediaItemHtml({ url: u, type: inferMediaTypeFromUrl(u, mediaTypes[mIdx] || '') })).join('')}</div>`
+                    : '';
+                const rawComment = String(rv.comment || '');
+                const isLongComment = rawComment.length > 160 || rawComment.split('\n').length > 3;
+                const commentHtml = rawComment
+                    ? `<div id="prodRvText_${idx}" class="prod-review-text ${isLongComment ? 'clamped' : ''}">${escapeHtml(rawComment)}</div>`
+                      + (isLongComment ? `<button type="button" class="btn-review-toggle-more" onclick="toggleSingleReviewText(${idx}, this)">Xem thêm</button>` : '')
+                    : '';
+                return `
+                    <div class="prod-review-item ${rv.isVerified ? 'verified' : ''}">
+                        <div class="prod-review-head">
+                            <div>
+                                <span class="prod-review-author">${escapeHtml(rv.author || 'Khách hàng')}</span>
+                                ${rv.isVerified ? '<span class="badge-verified-buy"><i class="fa-solid fa-circle-check"></i> Đã mua hàng</span>' : ''}
+                            </div>
+                            <span style="font-size:11.5px; color:#666;">${escapeHtml(rv.createdAt || '')}</span>
+                        </div>
+                        ${rv.stars ? `<div class="prod-review-stars">${escapeHtml(rv.stars)}</div>` : ''}
+                        ${commentHtml}
+                        ${mediaHtml}
+                    </div>
+                `;
+            }).join('');
+            const listToggleHtml = list.length > PROD_REVIEWS_INITIAL_LIMIT
+                ? `<button type="button" class="btn-reviews-load-more" onclick="toggleShowAllProductReviews()">${showAllProductReviews ? 'Thu gọn bớt bình luận' : `Xem thêm ${hiddenCount} bình luận`}</button>`
+                : '';
+            box.innerHTML = itemsHtml + listToggleHtml;
+        }
+        function loadProductReviews(product, isSilent) {
+            const box = document.getElementById('prodReviewsContainer');
+            if (!box || !product) return;
+            if (!isSilent) {
+                activeProductReviews = [];
+                box.innerHTML = '<div style="color:#666; font-size:13px;">Đang tải bình luận...</div>';
+            }
+            if (!scriptURL || scriptURL.includes('DÁN_ĐƯỜNG_DẪN')) {
+                box.innerHTML = '<div style="color:#777; font-size:13px;">Chưa kết nối Google Sheets.</div>';
+                return;
+            }
+            const qs = new URLSearchParams({
+                action: 'getProductReviews',
+                productId: String(product.id || ''),
+                productName: String(product.name || ''),
+                brand: String(product.brand || ''),
+                t: String(Date.now())
+            });
+            fetch(scriptURL + (scriptURL.indexOf('?') === -1 ? '?' : '&') + qs.toString(), { cache: 'no-store' })
+                .then(res => res.json())
+                .then(data => {
+                    if (!viewingProduct || normalizeIdKey(viewingProduct.id) !== normalizeIdKey(product.id)) return;
+                    activeProductReviews = (data && Array.isArray(data.reviews)) ? data.reviews : [];
+                    if (data && data.reviewsUpdated !== undefined) currentReviewsUpdated = String(data.reviewsUpdated);
+                    renderProductReviewsList();
+                })
+                .catch(() => {
+                    if (!isSilent) box.innerHTML = '<div style="color:#d70018; font-size:13px;">Không tải được bình luận lúc này.</div>';
+                });
+        }
+        async function submitProductComment(e) {
+            e.preventDefault();
+            if (!viewingProduct || isUploadingProdCmt) return;
+            if ((document.getElementById('prodCmtWebsiteUrl')?.value || '').trim() !== '') return;
+
+            const targetProduct = viewingProduct;
+            const author = (document.getElementById('prodCmtAuthor')?.value || '').trim() || 'Khách hàng';
+            const comment = (document.getElementById('prodCmtText')?.value || '').trim();
+            const pendingMedia = prodCmtDraftMedia.slice();
+            if (!comment && pendingMedia.length === 0) {
+                showCustomAlert('Vui lòng nhập nội dung bình luận hoặc bấm nút + để thêm ảnh/video.');
+                return;
+            }
+
+            const captchaToken = getCaptchaToken('commentCaptcha');
+            if (captchaToken === null) { showCustomAlert('Vui lòng tick ô xác minh trước khi gửi bình luận.'); return; }
+            commentUpload.captcha = captchaToken;
+            commentUpload.ticket = '';
+            const btn = document.getElementById('btnSendProdCmt');
+            const progressEl = document.getElementById('prodCmtUploadProgress');
+            isUploadingProdCmt = true;
+            if (btn) { btn.disabled = true; btn.innerText = 'Đang gửi...'; }
+            refreshProdCommentDraftMediaUI();
+
+            const uploadedMedia = [];
+            try {
+                if (pendingMedia.length > 0) {
+                    if (!scriptURL || scriptURL.includes('DÁN_ĐƯỜNG_DẪN')) {
+                        throw new Error('Chưa kết nối Google Sheets.');
+                    }
+                    for (let i = 0; i < pendingMedia.length; i++) {
+                        const m = pendingMedia[i];
+                        if (progressEl) {
+                            progressEl.style.display = 'flex';
+                            progressEl.innerText = `Đang tải file ${i + 1}/${pendingMedia.length}...`;
+                        }
+                        let uploadBlob = m.file;
+                        let uploadName = m.file.name || (m.type === 'video' ? 'video.mp4' : 'image.jpg');
+                        let uploadMime = m.file.type || (m.type === 'video' ? 'video/mp4' : 'image/jpeg');
+                        if (m.type === 'image') {
+                            const compressed = await compressImageIfNeeded(m.file);
+                            uploadBlob = compressed.blob;
+                            uploadName = compressed.fileName;
+                            uploadMime = compressed.mimeType;
+                        }
+                        let uploaded;
+                        if (REVIEW_MEDIA_CONFIG.mode === 'cloudinary') {
+                            uploaded = await uploadOneMediaToCloudinary(uploadBlob, uploadName, m.type);
+                        } else {
+                            uploaded = await uploadOneCommentMediaToDrive(uploadBlob, uploadName, uploadMime, m.type, targetProduct);
+                        }
+                        sessionReviewMediaPreviews[uploaded.url] = m.previewUrl;
+                        uploadedMedia.push(uploaded);
+                    }
+                }
+
+                const matchedOrder = findLocalOrderForProduct(targetProduct);
+                const payload = {
+                    action: 'addProductComment',
+                    captchaToken: captchaToken,
+                    uploadTicket: commentUpload.ticket,
+                    websiteUrl: '',
+                    productId: String(targetProduct.id || ''),
+                    productName: String(targetProduct.name || ''),
+                    brand: String(targetProduct.brand || ''),
+                    author: author,
+                    comment: comment,
+                    mediaUrls: uploadedMedia.map(x => x.url),
+                    mediaTypes: uploadedMedia.map(x => x.type),
+                    stars: (matchedOrder && prodCmtSelectedStars > 0) ? String(prodCmtSelectedStars) : '',
+                    orderId: matchedOrder ? String(matchedOrder.orderId || '') : '',
+                    orderToken: matchedOrder ? String(matchedOrder.orderToken || '') : ''
+                };
+
+                const res = await fetch(scriptURL, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json().catch(() => null);
+                if (data && (data.status === 'rate_limited' || data.status === 'invalid_input' || data.status === 'unauthorized' || data.status === 'captcha_failed' || data.status === 'busy' || data.status === 'error')) {
+                    throw new Error(data.message || 'Không gửi được bình luận, vui lòng thử lại.');
+                }
+
+                document.getElementById('prodCmtText').value = '';
+                prodCmtSelectedStars = 0;
+                renderProdCmtStars();
+                isUploadingProdCmt = false;
+                clearProdCommentDraftMedia();
+                showAllProductReviews = false;
+                showCustomAlert(data && data.pending ? 'Đã gửi! Bình luận sẽ hiện sau khi shop duyệt.' : 'Đã gửi bình luận thành công!');
+                loadProductReviews(targetProduct, false);
+                loadProductsFromSheet(true);
+            } catch (err) {
+                showCustomAlert(err?.message || 'Không gửi được bình luận, vui lòng thử lại.');
+            } finally {
+                resetCaptcha('commentCaptcha');
+                isUploadingProdCmt = false;
+                if (progressEl) { progressEl.style.display = 'none'; progressEl.innerText = ''; }
+                if (btn) { btn.disabled = false; btn.innerText = 'Gửi bình luận'; }
+                refreshProdCommentDraftMediaUI();
+            }
+        }
+        // KHỞI CHẠY: phải nằm cuối script, sau khi mọi biến đã được khai báo
+        initCaptcha();
         loadProductsFromSheet(false);
         ensureProvincesLoaded(false).catch(() => {});
         updateOrderStatusBadges();
         syncCustomerOrders();
         setInterval(() => {
-            if (!document.hidden && !isUserTypingComment()) {
-                loadProductsFromSheet(true);
+            if (!document.hidden) {
+                if (!isUserTypingComment()) loadProductsFromSheet(true);
                 syncCustomerOrders();
             }
         }, 4000);
         document.addEventListener('visibilitychange', () => {
-            if (!document.hidden && !isUserTypingComment()) {
-                loadProductsFromSheet(true);
+            if (!document.hidden) {
+                if (!isUserTypingComment()) loadProductsFromSheet(true);
                 syncCustomerOrders();
             }
         });
     </script>
+    <!-- ===================== GIAO DIỆN THEO MÙA ===================== -->
+    <style>
+        #festiveCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 800; }
+        body.theme-noel { background: linear-gradient(160deg, #0b3d2e 0%, #14532d 45%, #7f1d1d 100%); }
+        body.theme-noel header, body.theme-noel .top-banner { background: linear-gradient(90deg, #7f1d1d, #b91c1c, #7f1d1d); }
+        body.theme-tet { background: linear-gradient(160deg, #b91c1c 0%, #dc2626 50%, #f59e0b 100%); }
+        body.theme-tet header, body.theme-tet .top-banner { background: linear-gradient(90deg, #991b1b, #dc2626, #991b1b); }
+        body.theme-sale { background: linear-gradient(160deg, #4c1d95 0%, #be185d 55%, #f97316 100%); }
+        body.theme-sale header, body.theme-sale .top-banner { background: linear-gradient(90deg, #6d28d9, #be185d, #6d28d9); }
+        body[class*="theme-"] .sticky-filter-bar { background: transparent; }
+        body.theme-tet { background: linear-gradient(180deg, #0a1a8f 0%, #1446d8 45%, #1e9bf0 100%); }
+        body.theme-tet header { background: linear-gradient(90deg, #0b5ed7, #1e90ff, #0b5ed7); }
+        body.theme-tet .top-banner { background: linear-gradient(90deg, #b91c1c, #f97316, #b91c1c); color: #fff7ae; }
+        .main-wrapper, header, .top-banner { position: relative; z-index: 2; }
+        header { z-index: 100; }
+        #fireworksCanvas, #skyline { position: fixed; left: 0; width: 100%; pointer-events: none; }
+        #fireworksCanvas { top: 0; height: 100%; z-index: 0; }
+        #skyline { bottom: 0; height: 34vh; z-index: 1; opacity: .85; }
+        .hero { position: relative; overflow: hidden; border-radius: 14px; margin-bottom: 12px; height: 230px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; color: #fff; border: 3px solid #fde047; box-shadow: 0 8px 24px rgba(0,0,0,.3); background: linear-gradient(120deg, #e11d48, #f97316, #facc15, #ec4899, #e11d48); background-size: 300% 300%; animation: heroColors 10s ease infinite; }
+        .theme-noel .hero { background-image: linear-gradient(120deg, #166534, #dc2626, #0ea5e9, #166534); }
+        .theme-sale .hero { background-image: linear-gradient(120deg, #6d28d9, #db2777, #f97316, #6d28d9); }
+        .hero-text { position: relative; z-index: 2; max-width: 55%; perspective: 500px; }
+        .hero-title { font-size: 40px; font-weight: 900; line-height: 1.15; color: #fff200; text-transform: uppercase; text-shadow: 1px 1px 0 #b91c1c, 2px 2px 0 #b91c1c, 3px 3px 0 #991b1b, 4px 4px 0 #7f1d1d, 6px 8px 12px rgba(0,0,0,.45); animation: heroTilt 4s ease-in-out infinite; }
+        .hero-sub { margin-top: 10px; font-size: 16px; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,.5); }
+        .hero-btn { display: inline-block; margin-top: 12px; padding: 9px 22px; border-radius: 30px; background: linear-gradient(#fff7ae, #facc15); color: #b91c1c; font-weight: 900; text-decoration: none; box-shadow: 0 4px 0 #a16207; animation: heroPulse 1.2s ease-in-out infinite; }
+        .ring-stage { width: 300px; height: 180px; perspective: 800px; flex-shrink: 0; margin-right: 30px; }
+        .ring { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; animation: ringSpin 18s linear infinite; }
+        .ring img { position: absolute; left: 50%; top: 50%; width: 110px; height: 110px; margin: -55px 0 0 -55px; object-fit: contain; background: #fff; padding: 6px; border-radius: 12px; box-shadow: 0 6px 14px rgba(0,0,0,.35); }
+        .lantern { position: absolute; top: -4px; font-size: 34px; transform-origin: top center; animation: swing 2.4s ease-in-out infinite; }
+        .side-banner { display: none; position: fixed; top: 150px; width: 150px; padding: 18px 10px; border-radius: 16px; border: 3px solid #fde047; text-align: center; color: #fff; text-decoration: none; z-index: 3; background: linear-gradient(180deg, #e11d48, #f97316); box-shadow: 0 8px 24px rgba(0,0,0,.35); animation: floatY 3s ease-in-out infinite; }
+        .side-banner b { display: block; font-size: 22px; line-height: 1.25; color: #fff200; text-shadow: 2px 2px 0 #991b1b; margin: 10px 0; }
+        .side-banner .icon { font-size: 54px; }
+        .side-banner .go { display: inline-block; margin-top: 8px; padding: 6px 12px; border-radius: 20px; background: #fff200; color: #b91c1c; font-weight: 900; font-size: 13px; }
+        @media (min-width: 1580px) { body[class*="theme-"] .side-banner { display: block; } }
+        @media (max-width: 768px) { .hero { height: 150px; padding: 0 12px; } .hero-title { font-size: 20px; } .hero-sub { font-size: 11px; } .hero-btn { font-size: 12px; padding: 6px 14px; } .ring-stage { width: 130px; height: 110px; margin-right: 6px; } .ring img { width: 62px; height: 62px; margin: -31px 0 0 -31px; } .lantern { font-size: 20px; } }
+        @keyframes heroColors { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        @keyframes heroTilt { 0%,100% { transform: rotateY(-10deg) rotateX(4deg); } 50% { transform: rotateY(10deg) rotateX(-3deg); } }
+        @keyframes heroPulse { 50% { transform: scale(1.08); } }
+        @keyframes ringSpin { from { transform: rotateX(-8deg) rotateY(0); } to { transform: rotateX(-8deg) rotateY(360deg); } }
+        @keyframes swing { 0%,100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
+        @keyframes floatY { 50% { transform: translateY(-10px); } }
+        @media (prefers-reduced-motion: reduce) { .hero, .hero-title, .hero-btn, .ring, .lantern, .side-banner { animation: none; } }
+    </style>
+    <script>
+    (function () {
+        // ĐỔI Ở ĐÂY: 'auto' (tự theo ngày) | 'noel' | 'tet' | 'sale' | 'off' (tắt)
+        const FESTIVE_MODE = 'auto';
+        // CHỮ TRÊN BANNER (sửa tuỳ ý, chỉ ghi ưu đãi mà shop thực sự có)
+        const BANNER = {
+            tet:  { title: 'Sắm Tết Rộn Ràng', sub: 'Bếp từ • Hút mùi • Lọc nước • Chậu vòi chính hãng', icons: ['🏮', '🧧'] },
+            noel: { title: 'Giáng Sinh Ấm Áp', sub: 'Bếp mới đón mùa lễ hội cùng gia đình', icons: ['🎄', '🎁'] },
+            sale: { title: 'Tuần Lễ Khuyến Mãi', sub: 'Xem giá ưu đãi từng sản phẩm bên dưới', icons: ['🎉', '🔥'] }
+        };
+        // Đợt khuyến mãi riêng: thêm ['năm-tháng-ngày bắt đầu', 'năm-tháng-ngày kết thúc']
+        const SALE_PERIODS = [
+            // ['2027-04-28', '2027-05-02'],
+        ];
+        // Mùng 1 Tết âm lịch (giao diện Tết bật trước 15 ngày, tắt sau 10 ngày)
+        const TET_DAYS = ['2027-02-06', '2028-01-26', '2029-02-13', '2030-02-02'];
+        const GREETING = { noel: '🎄 Giáng Sinh an lành', tet: '🧧 Chúc Mừng Năm Mới', sale: '🎉 Đang khuyến mãi' };
+
+        function pickTheme(now) {
+            const day = d => new Date(d + 'T00:00:00').getTime();
+            const t = now.getTime(), DAY = 86400000;
+            if (SALE_PERIODS.some(p => t >= day(p[0]) && t < day(p[1]) + DAY)) return 'sale';
+            if (TET_DAYS.some(d => t >= day(d) - 42 * DAY && t < day(d) + 11 * DAY)) return 'tet';
+            if (now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() === 1)) return 'noel';
+            return 'off';
+        }
+        const theme = FESTIVE_MODE === 'auto' ? pickTheme(new Date()) : FESTIVE_MODE;
+        if (!GREETING[theme]) return;
+        document.body.classList.add('theme-' + theme);
+        const banner = document.querySelector('.top-banner');
+        if (banner) banner.textContent = GREETING[theme] + ' • ' + banner.textContent.trim();
+        const info = BANNER[theme];
+        const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; n.innerHTML = html || ''; return n; };
+
+        // --- Banner lớn với vòng ảnh sản phẩm xoay 3D ---
+        const area = document.querySelector('.scrollable-product-area');
+        const hero = el('div', 'hero',
+            '<span class="lantern" style="left:8px">' + info.icons[0] + '</span><span class="lantern" style="right:8px">' + info.icons[0] + '</span>' +
+            '<div class="hero-text"><div class="hero-title">' + info.title + '</div><div class="hero-sub">' + info.sub + '</div>' +
+            '<a class="hero-btn" href="tel:0376857099">📞 GỌI TƯ VẤN</a></div><div class="ring-stage"><div class="ring"></div></div>');
+        area.insertBefore(hero, area.firstChild);
+        const ring = hero.querySelector('.ring');
+        const tried = new Set(), good = [];
+        function collectImages() {
+            document.querySelectorAll('#productGrid img.product-img').forEach(img => {
+                const src = img.getAttribute('src');
+                if (!src || tried.has(src) || tried.size >= 40 || src.includes('placeholder')) return;
+                tried.add(src);
+                const probe = new Image();
+                probe.onload = () => {
+                    if (good.length >= 7) return;
+                    good.push(src);
+                    const radius = window.innerWidth < 768 ? 62 : 140;
+                    // Luôn đủ ít nhất 6 thẻ cho vòng xoay đầy đặn
+                    ring.textContent = '';
+                    for (let i = 0; i < Math.max(6, good.length); i++) {
+                        const card = new Image(); card.src = good[i % good.length]; card.alt = '';
+                        ring.appendChild(card);
+                    }
+                    Array.from(ring.children).forEach((c, i) => { c.style.transform = 'rotateY(' + (360 / ring.children.length * i) + 'deg) translateZ(' + radius + 'px)'; });
+                };
+                probe.src = src;
+            });
+        }
+        new MutationObserver(collectImages).observe(document.getElementById('productGrid'), { childList: true });
+        collectImages();
+
+        // --- Hai banner hai bên (chỉ hiện trên màn hình rộng) ---
+        [['left', info.icons[1], 'Hàng<br>Chính<br>Hãng', 'GỌI NGAY'], ['right', info.icons[0], 'Tư Vấn<br>Miễn<br>Phí', '0376.857.099']].forEach(b => {
+            const a = el('a', 'side-banner', '<div class="icon">' + b[1] + '</div><b>' + b[2] + '</b><span class="go">' + b[3] + '</span>');
+            a.href = 'tel:0376857099';
+            a.style[b[0]] = 'calc((100vw - 1240px) / 4 - 75px)';
+            document.body.appendChild(a);
+        });
+
+        // --- Dãy nhà thành phố phía dưới ---
+        let towers = '', x = 0, n = 0;
+        while (x < 1600) {
+            const w = 50 + (n * 37) % 60, h = 90 + (n * 83) % 190;
+            towers += '<rect x="' + x + '" y="' + (300 - h) + '" width="' + w + '" height="' + h + '" fill="' + (n % 2 ? '#0b2a7a' : '#123a9c') + '"/>';
+            for (let wy = 315 - h; wy < 290; wy += 22) for (let wx = x + 8; wx < x + w - 10; wx += 16) if ((wx + wy + n) % 3) towers += '<rect x="' + wx + '" y="' + wy + '" width="7" height="10" fill="#fde68a"/>';
+            x += w + 4; n++;
+        }
+        const sky = el('div', '', '<svg viewBox="0 0 1600 300" preserveAspectRatio="none" width="100%" height="100%">' + towers + '</svg>');
+        sky.id = 'skyline';
+        document.body.appendChild(sky);
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        // --- Pháo hoa 3D: tia ở gần thì to và sáng hơn ---
+        const fw = el('canvas'); fw.id = 'fireworksCanvas'; fw.setAttribute('aria-hidden', 'true');
+        document.body.insertBefore(fw, document.body.firstChild);
+        const fx = fw.getContext('2d');
+        let sparks = [], wait = 0;
+        const fit = () => { fw.width = window.innerWidth; fw.height = window.innerHeight; };
+        window.addEventListener('resize', fit); fit();
+        function burst() {
+            const side = Math.random() < 0.5 ? 0.02 : 0.80;   // ưu tiên hai bên, chỗ không bị che
+            const cx = fw.width * (side + Math.random() * 0.18), cy = fw.height * (0.15 + Math.random() * 0.4);
+            const hue = Math.random() * 360;
+            for (let i = 0; i < 70; i++) {
+                const u = Math.random() * 2 - 1, a = Math.random() * Math.PI * 2, q = Math.sqrt(1 - u * u), v = 2.5 + Math.random() * 1.5;
+                sparks.push({ x: cx, y: cy, vx: Math.cos(a) * q * v, vy: Math.sin(a) * q * v, z: u, life: 1, hue: hue + Math.random() * 40 });
+            }
+        }
+        function fire() {
+            if (--wait <= 0) { burst(); wait = 35 + Math.random() * 40; }
+            fx.clearRect(0, 0, fw.width, fw.height);
+            sparks = sparks.filter(s => s.life > 0);
+            sparks.forEach(s => {
+                const depth = 1 + s.z * 0.5, px = s.x, py = s.y;
+                s.x += s.vx * depth; s.y += s.vy * depth; s.vy += 0.03; s.vx *= 0.98; s.vy *= 0.98; s.life -= 0.014;
+                fx.strokeStyle = 'hsla(' + s.hue + ',100%,70%,' + Math.max(0, s.life) + ')';
+                fx.lineWidth = 2 * depth;
+                fx.beginPath(); fx.moveTo(px - s.vx * 3, py - s.vy * 3); fx.lineTo(s.x, s.y); fx.stroke();
+            });
+            requestAnimationFrame(fire);
+        }
+        requestAnimationFrame(fire);
+
+        const canvas = document.createElement('canvas');
+        canvas.id = 'festiveCanvas';
+        canvas.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+        let W = 0, H = 0;
+        function resize() {
+            const ratio = Math.min(window.devicePixelRatio || 1, 2);
+            W = window.innerWidth; H = window.innerHeight;
+            canvas.width = W * ratio; canvas.height = H * ratio;
+            ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const COLORS = { noel: ['#ffffff', '#e0f2fe', '#bae6fd'], tet: ['#f9a8d4', '#fbcfe8', '#fde047', '#facc15'], sale: ['#fde047', '#f472b6', '#60a5fa', '#4ade80'] }[theme];
+        const make = first => ({
+            x: Math.random() * W,
+            y: first ? Math.random() * H : -20,
+            z: 0.3 + Math.random() * 0.7,          // độ sâu: càng lớn càng gần
+            a: Math.random() * Math.PI * 2,        // pha lắc ngang
+            r: Math.random() * Math.PI * 2,        // góc xoay
+            c: COLORS[Math.floor(Math.random() * COLORS.length)]
+        });
+        const items = Array.from({ length: W < 768 ? 14 : 30 }, () => make(true));
+
+        function draw(p) {
+            const s = 3 + p.z * 8;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.globalAlpha = 0.35 + p.z * 0.55;
+            ctx.rotate(p.r);
+            ctx.fillStyle = p.c;
+            ctx.shadowColor = 'rgba(0,0,0,0.25)';
+            ctx.shadowBlur = p.z * 4;
+            if (theme === 'noel') {               // bông tuyết 6 cánh
+                ctx.strokeStyle = p.c; ctx.lineWidth = 1 + p.z; ctx.beginPath();
+                for (let i = 0; i < 3; i++) {
+                    const g = i * Math.PI / 3;
+                    ctx.moveTo(-Math.cos(g) * s, -Math.sin(g) * s); ctx.lineTo(Math.cos(g) * s, Math.sin(g) * s);
+                }
+                ctx.stroke();
+            } else {
+                ctx.scale(Math.cos(p.a * 2), 1);  // lật qua lật lại tạo cảm giác 3D
+                if (theme === 'tet') {            // hoa 5 cánh (đào, mai)
+                    for (let i = 0; i < 5; i++) {
+                        ctx.rotate(Math.PI * 2 / 5); ctx.beginPath();
+                        ctx.ellipse(0, -s * 0.6, s * 0.42, s * 0.62, 0, 0, Math.PI * 2); ctx.fill();
+                    }
+                    ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(0, 0, s * 0.22, 0, Math.PI * 2); ctx.fill();
+                } else {
+                    ctx.fillRect(-s / 2, -s, s, s * 2); // pháo giấy
+                }
+            }
+            ctx.restore();
+        }
+
+        let last = performance.now();
+        function frame(now) {
+            const k = Math.min(3, (now - last) / 16.7); last = now;
+            ctx.clearRect(0, 0, W, H);
+            items.forEach((p, i) => {
+                p.y += (0.4 + p.z * 1.4) * k;
+                p.a += 0.02 * k;
+                p.x += Math.sin(p.a) * p.z * 0.8 * k;
+                p.r += 0.01 * p.z * k;
+                if (p.y > H + 20) items[i] = make(false); else draw(p);
+            });
+            requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+    })();
+    </script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </body>
 </html>
