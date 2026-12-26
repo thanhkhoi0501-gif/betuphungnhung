@@ -691,6 +691,27 @@
         .btn-reviews-load-more:hover {
             background: #e0edff;
         }
+            /* === CHUYỂN ĐỘNG 3D CHO NÚT ZALO VÀ HOTLINE === */
+        .floating-zalo-btn { animation: zalo3d 4s ease-in-out infinite; }
+        .floating-zalo-btn::before, .floating-zalo-btn::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #0068ff; pointer-events: none; animation: waveRing 2s ease-out infinite; }
+        .floating-zalo-btn::after { animation-delay: 1s; }
+        .floating-hotline { animation: hotline3d 3s ease-in-out infinite; box-shadow: 0 5px 0 #8f0010, 0 10px 18px rgba(215, 0, 24, 0.45); }
+        .floating-hotline i { animation: phoneShake 1.5s ease-in-out infinite; }
+        @keyframes zalo3d {
+            0%, 55% { transform: perspective(300px) translateY(0) rotateY(0); }
+            30% { transform: perspective(300px) translateY(-7px) rotateY(0) scale(1.1); }
+            85%, 100% { transform: perspective(300px) translateY(0) rotateY(360deg); }
+        }
+        @keyframes hotline3d {
+            0%, 100% { transform: perspective(400px) translateY(0) rotateY(-18deg) rotateX(8deg); }
+            50% { transform: perspective(400px) translateY(-6px) rotateY(18deg) rotateX(-8deg) scale(1.05); }
+        }
+        @keyframes waveRing { from { transform: scale(1); opacity: .8; } to { transform: scale(1.7); opacity: 0; } }
+        @keyframes phoneShake { 0%, 50%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-22deg); } 20%, 40% { transform: rotate(22deg); } }
+        @media (prefers-reduced-motion: reduce) {
+            .floating-zalo-btn, .floating-zalo-btn::before, .floating-zalo-btn::after, .floating-hotline, .floating-hotline i { animation: none; }
+            .floating-zalo-btn::before, .floating-zalo-btn::after { display: none; }
+        }
     </style>
 </head>
 <body>
@@ -1145,7 +1166,7 @@
         </div>
     </div>
     <script>
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbwUrTWWDuPxnk6LukxbKsXgiuv0GA1kmmV_CCx1EKacfWSN9pcnttJHIHxYMHQrXMk-9Q/exec';
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbztEA73rxJpxjI7p4OUxIOA3JILTPv3oacx6YeCz_K8RdmWGROC-5LdI0SNEPdP6olL9A/exec';
         // === CHỐNG SPAM: dán Site Key của Cloudflare Turnstile vào giữa 2 dấu nháy (để trống = tắt) ===
         const TURNSTILE_SITE_KEY = '';
         const captchaWidgets = {};
@@ -4101,242 +4122,88 @@
             }
         });
     </script>
-    <!-- ===================== GIAO DIỆN THEO MÙA ===================== -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+    <!-- ===================== PHÓNG TO / THU NHỎ ẢNH ===================== -->
     <style>
-        #festiveCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 800; }
-        body.theme-noel { background: linear-gradient(160deg, #0b3d2e 0%, #14532d 45%, #7f1d1d 100%); }
-        body.theme-noel header, body.theme-noel .top-banner { background: linear-gradient(90deg, #7f1d1d, #b91c1c, #7f1d1d); }
-        body.theme-tet { background: linear-gradient(160deg, #b91c1c 0%, #dc2626 50%, #f59e0b 100%); }
-        body.theme-tet header, body.theme-tet .top-banner { background: linear-gradient(90deg, #991b1b, #dc2626, #991b1b); }
-        body.theme-sale { background: linear-gradient(160deg, #4c1d95 0%, #be185d 55%, #f97316 100%); }
-        body.theme-sale header, body.theme-sale .top-banner { background: linear-gradient(90deg, #6d28d9, #be185d, #6d28d9); }
-        body[class*="theme-"] .sticky-filter-bar { background: transparent; }
-        body.theme-tet { background: linear-gradient(180deg, #0a1a8f 0%, #1446d8 45%, #1e9bf0 100%); }
-        body.theme-tet header { background: linear-gradient(90deg, #0b5ed7, #1e90ff, #0b5ed7); }
-        body.theme-tet .top-banner { background: linear-gradient(90deg, #b91c1c, #f97316, #b91c1c); color: #fff7ae; }
-        .main-wrapper, header, .top-banner { position: relative; z-index: 2; }
-        header { z-index: 100; }
-        #fireworksCanvas, #skyline { position: fixed; left: 0; width: 100%; pointer-events: none; }
-        #fireworksCanvas { top: 0; height: 100%; z-index: 0; }
-        #skyline { bottom: 0; height: 34vh; z-index: 1; opacity: .85; }
-        .hero { position: relative; overflow: hidden; border-radius: 14px; margin-bottom: 12px; height: 230px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; color: #fff; border: 3px solid #fde047; box-shadow: 0 8px 24px rgba(0,0,0,.3); background: linear-gradient(120deg, #e11d48, #f97316, #facc15, #ec4899, #e11d48); background-size: 300% 300%; animation: heroColors 10s ease infinite; }
-        .theme-noel .hero { background-image: linear-gradient(120deg, #166534, #dc2626, #0ea5e9, #166534); }
-        .theme-sale .hero { background-image: linear-gradient(120deg, #6d28d9, #db2777, #f97316, #6d28d9); }
-        .hero-text { position: relative; z-index: 2; max-width: 55%; perspective: 500px; }
-        .hero-title { font-size: 40px; font-weight: 900; line-height: 1.15; color: #fff200; text-transform: uppercase; text-shadow: 1px 1px 0 #b91c1c, 2px 2px 0 #b91c1c, 3px 3px 0 #991b1b, 4px 4px 0 #7f1d1d, 6px 8px 12px rgba(0,0,0,.45); animation: heroTilt 4s ease-in-out infinite; }
-        .hero-sub { margin-top: 10px; font-size: 16px; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,.5); }
-        .hero-btn { display: inline-block; margin-top: 12px; padding: 9px 22px; border-radius: 30px; background: linear-gradient(#fff7ae, #facc15); color: #b91c1c; font-weight: 900; text-decoration: none; box-shadow: 0 4px 0 #a16207; animation: heroPulse 1.2s ease-in-out infinite; }
-        .ring-stage { width: 300px; height: 180px; perspective: 800px; flex-shrink: 0; margin-right: 30px; }
-        .ring { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; animation: ringSpin 18s linear infinite; }
-        .ring img { position: absolute; left: 50%; top: 50%; width: 110px; height: 110px; margin: -55px 0 0 -55px; object-fit: contain; background: #fff; padding: 6px; border-radius: 12px; box-shadow: 0 6px 14px rgba(0,0,0,.35); }
-        .lantern { position: absolute; top: -4px; font-size: 34px; transform-origin: top center; animation: swing 2.4s ease-in-out infinite; }
-        .side-banner { display: none; position: fixed; top: 150px; width: 150px; padding: 18px 10px; border-radius: 16px; border: 3px solid #fde047; text-align: center; color: #fff; text-decoration: none; z-index: 3; background: linear-gradient(180deg, #e11d48, #f97316); box-shadow: 0 8px 24px rgba(0,0,0,.35); animation: floatY 3s ease-in-out infinite; }
-        .side-banner b { display: block; font-size: 22px; line-height: 1.25; color: #fff200; text-shadow: 2px 2px 0 #991b1b; margin: 10px 0; }
-        .side-banner .icon { font-size: 54px; }
-        .side-banner .go { display: inline-block; margin-top: 8px; padding: 6px 12px; border-radius: 20px; background: #fff200; color: #b91c1c; font-weight: 900; font-size: 13px; }
-        @media (min-width: 1580px) { body[class*="theme-"] .side-banner { display: block; } }
-        @media (max-width: 768px) { .hero { height: 150px; padding: 0 12px; } .hero-title { font-size: 20px; } .hero-sub { font-size: 11px; } .hero-btn { font-size: 12px; padding: 6px 14px; } .ring-stage { width: 130px; height: 110px; margin-right: 6px; } .ring img { width: 62px; height: 62px; margin: -31px 0 0 -31px; } .lantern { font-size: 20px; } }
-        @keyframes heroColors { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-        @keyframes heroTilt { 0%,100% { transform: rotateY(-10deg) rotateX(4deg); } 50% { transform: rotateY(10deg) rotateX(-3deg); } }
-        @keyframes heroPulse { 50% { transform: scale(1.08); } }
-        @keyframes ringSpin { from { transform: rotateX(-8deg) rotateY(0); } to { transform: rotateX(-8deg) rotateY(360deg); } }
-        @keyframes swing { 0%,100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
-        @keyframes floatY { 50% { transform: translateY(-10px); } }
-        @media (prefers-reduced-motion: reduce) { .hero, .hero-title, .hero-btn, .ring, .lantern, .side-banner { animation: none; } }
+        .lightbox-content { max-width: 1100px; max-height: 94vh; max-height: 94dvh; }
+        .lightbox-img-wrap { height: 70vh; overflow: hidden; }
+        .lightbox-img-wrap .slider-btn, .lightbox-counter { z-index: 3; }
+        #lightboxImg, .oh-media-lightbox-img { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: zoom-in; transform-origin: center center; will-change: transform; }
+        .zoom-hint { font-size: 12px; color: #64748b; margin-bottom: 8px; text-align: center; }
     </style>
     <script>
     (function () {
-        // ĐỔI Ở ĐÂY: 'auto' (tự theo ngày) | 'noel' | 'tet' | 'sale' | 'off' (tắt)
-        const FESTIVE_MODE = 'auto';
-        // CHỮ TRÊN BANNER (sửa tuỳ ý, chỉ ghi ưu đãi mà shop thực sự có)
-        const BANNER = {
-            tet:  { title: 'Sắm Tết Rộn Ràng', sub: 'Bếp từ • Hút mùi • Lọc nước • Chậu vòi chính hãng', icons: ['🏮', '🧧'] },
-            noel: { title: 'Giáng Sinh Ấm Áp', sub: 'Bếp mới đón mùa lễ hội cùng gia đình', icons: ['🎄', '🎁'] },
-            sale: { title: 'Tuần Lễ Khuyến Mãi', sub: 'Xem giá ưu đãi từng sản phẩm bên dưới', icons: ['🎉', '🔥'] }
-        };
-        // Đợt khuyến mãi riêng: thêm ['năm-tháng-ngày bắt đầu', 'năm-tháng-ngày kết thúc']
-        const SALE_PERIODS = [
-            // ['2027-04-28', '2027-05-02'],
-        ];
-        // Mùng 1 Tết âm lịch (giao diện Tết bật trước 15 ngày, tắt sau 10 ngày)
-        const TET_DAYS = ['2027-02-06', '2028-01-26', '2029-02-13', '2030-02-02'];
-        const GREETING = { noel: '🎄 Giáng Sinh an lành', tet: '🧧 Chúc Mừng Năm Mới', sale: '🎉 Đang khuyến mãi' };
+        const MAX = 5;                       // phóng to tối đa 5 lần
+        const SELECTOR = '#lightboxImg, .oh-media-lightbox-img';
+        const points = new Map();            // các ngón tay / chuột đang giữ trên ảnh
+        let img = null, scale = 1, x = 0, y = 0, lastDist = 0, lastTap = 0, moved = 0;
 
-        function pickTheme(now) {
-            const day = d => new Date(d + 'T00:00:00').getTime();
-            const t = now.getTime(), DAY = 86400000;
-            if (SALE_PERIODS.some(p => t >= day(p[0]) && t < day(p[1]) + DAY)) return 'sale';
-            if (TET_DAYS.some(d => t >= day(d) - 42 * DAY && t < day(d) + 11 * DAY)) return 'tet';
-            if (now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() === 1)) return 'noel';
-            return 'off';
+        function apply() {
+            const mx = img.offsetWidth * (scale - 1) / 2, my = img.offsetHeight * (scale - 1) / 2;
+            x = Math.max(-mx, Math.min(mx, x));
+            y = Math.max(-my, Math.min(my, y));
+            img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
+            img.style.cursor = scale > 1 ? 'grab' : 'zoom-in';
         }
-        const theme = FESTIVE_MODE === 'auto' ? pickTheme(new Date()) : FESTIVE_MODE;
-        if (!GREETING[theme]) return;
-        document.body.classList.add('theme-' + theme);
-        const banner = document.querySelector('.top-banner');
-        if (banner) banner.textContent = GREETING[theme] + ' • ' + banner.textContent.trim();
-        const info = BANNER[theme];
-        const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; n.innerHTML = html || ''; return n; };
-
-        // --- Banner lớn với vòng ảnh sản phẩm xoay 3D ---
-        const area = document.querySelector('.scrollable-product-area');
-        const hero = el('div', 'hero',
-            '<span class="lantern" style="left:8px">' + info.icons[0] + '</span><span class="lantern" style="right:8px">' + info.icons[0] + '</span>' +
-            '<div class="hero-text"><div class="hero-title">' + info.title + '</div><div class="hero-sub">' + info.sub + '</div>' +
-            '<a class="hero-btn" href="tel:0376857099">📞 GỌI TƯ VẤN</a></div><div class="ring-stage"><div class="ring"></div></div>');
-        area.insertBefore(hero, area.firstChild);
-        const ring = hero.querySelector('.ring');
-        const tried = new Set(), good = [];
-        function collectImages() {
-            document.querySelectorAll('#productGrid img.product-img').forEach(img => {
-                const src = img.getAttribute('src');
-                if (!src || tried.has(src) || tried.size >= 40 || src.includes('placeholder')) return;
-                tried.add(src);
-                const probe = new Image();
-                probe.onload = () => {
-                    if (good.length >= 7) return;
-                    good.push(src);
-                    const radius = window.innerWidth < 768 ? 62 : 140;
-                    // Luôn đủ ít nhất 6 thẻ cho vòng xoay đầy đặn
-                    ring.textContent = '';
-                    for (let i = 0; i < Math.max(6, good.length); i++) {
-                        const card = new Image(); card.src = good[i % good.length]; card.alt = '';
-                        ring.appendChild(card);
-                    }
-                    Array.from(ring.children).forEach((c, i) => { c.style.transform = 'rotateY(' + (360 / ring.children.length * i) + 'deg) translateZ(' + radius + 'px)'; });
-                };
-                probe.src = src;
-            });
+        function reset() { scale = 1; x = 0; y = 0; points.clear(); if (img) apply(); }
+        function use(el) { if (el !== img) { img = el; reset(); } }
+        // Phóng quanh đúng vị trí con trỏ / giữa hai ngón tay
+        function zoomAt(px, py, next) {
+            next = Math.max(1, Math.min(MAX, next));
+            const r = img.getBoundingClientRect();
+            const dx = px - (r.left + r.width / 2 - x), dy = py - (r.top + r.height / 2 - y);
+            x = dx - (dx - x) * next / scale;
+            y = dy - (dy - y) * next / scale;
+            scale = next;
+            apply();
         }
-        new MutationObserver(collectImages).observe(document.getElementById('productGrid'), { childList: true });
-        collectImages();
+        const hit = e => e.target.closest && e.target.closest(SELECTOR);
 
-        // --- Hai banner hai bên (chỉ hiện trên màn hình rộng) ---
-        [['left', info.icons[1], 'Hàng<br>Chính<br>Hãng', 'GỌI NGAY'], ['right', info.icons[0], 'Tư Vấn<br>Miễn<br>Phí', '0376.857.099']].forEach(b => {
-            const a = el('a', 'side-banner', '<div class="icon">' + b[1] + '</div><b>' + b[2] + '</b><span class="go">' + b[3] + '</span>');
-            a.href = 'tel:0376857099';
-            a.style[b[0]] = 'calc((100vw - 1240px) / 4 - 75px)';
-            document.body.appendChild(a);
+        document.addEventListener('wheel', e => {
+            const el = hit(e); if (!el) return;
+            e.preventDefault(); use(el);
+            zoomAt(e.clientX, e.clientY, scale * (e.deltaY < 0 ? 1.2 : 1 / 1.2));
+        }, { passive: false });
+        document.addEventListener('dragstart', e => { if (hit(e)) e.preventDefault(); });
+        document.addEventListener('pointerdown', e => {
+            const el = hit(e); if (!el) return;
+            use(el);
+            el.setPointerCapture(e.pointerId);
+            points.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            lastDist = 0;
+            if (points.size === 1) moved = 0;
         });
-
-        // --- Dãy nhà thành phố phía dưới ---
-        let towers = '', x = 0, n = 0;
-        while (x < 1600) {
-            const w = 50 + (n * 37) % 60, h = 90 + (n * 83) % 190;
-            towers += '<rect x="' + x + '" y="' + (300 - h) + '" width="' + w + '" height="' + h + '" fill="' + (n % 2 ? '#0b2a7a' : '#123a9c') + '"/>';
-            for (let wy = 315 - h; wy < 290; wy += 22) for (let wx = x + 8; wx < x + w - 10; wx += 16) if ((wx + wy + n) % 3) towers += '<rect x="' + wx + '" y="' + wy + '" width="7" height="10" fill="#fde68a"/>';
-            x += w + 4; n++;
-        }
-        const sky = el('div', '', '<svg viewBox="0 0 1600 300" preserveAspectRatio="none" width="100%" height="100%">' + towers + '</svg>');
-        sky.id = 'skyline';
-        document.body.appendChild(sky);
-
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-        // --- Pháo hoa 3D: tia ở gần thì to và sáng hơn ---
-        const fw = el('canvas'); fw.id = 'fireworksCanvas'; fw.setAttribute('aria-hidden', 'true');
-        document.body.insertBefore(fw, document.body.firstChild);
-        const fx = fw.getContext('2d');
-        let sparks = [], wait = 0;
-        const fit = () => { fw.width = window.innerWidth; fw.height = window.innerHeight; };
-        window.addEventListener('resize', fit); fit();
-        function burst() {
-            const side = Math.random() < 0.5 ? 0.02 : 0.80;   // ưu tiên hai bên, chỗ không bị che
-            const cx = fw.width * (side + Math.random() * 0.18), cy = fw.height * (0.15 + Math.random() * 0.4);
-            const hue = Math.random() * 360;
-            for (let i = 0; i < 70; i++) {
-                const u = Math.random() * 2 - 1, a = Math.random() * Math.PI * 2, q = Math.sqrt(1 - u * u), v = 2.5 + Math.random() * 1.5;
-                sparks.push({ x: cx, y: cy, vx: Math.cos(a) * q * v, vy: Math.sin(a) * q * v, z: u, life: 1, hue: hue + Math.random() * 40 });
-            }
-        }
-        function fire() {
-            if (--wait <= 0) { burst(); wait = 35 + Math.random() * 40; }
-            fx.clearRect(0, 0, fw.width, fw.height);
-            sparks = sparks.filter(s => s.life > 0);
-            sparks.forEach(s => {
-                const depth = 1 + s.z * 0.5, px = s.x, py = s.y;
-                s.x += s.vx * depth; s.y += s.vy * depth; s.vy += 0.03; s.vx *= 0.98; s.vy *= 0.98; s.life -= 0.014;
-                fx.strokeStyle = 'hsla(' + s.hue + ',100%,70%,' + Math.max(0, s.life) + ')';
-                fx.lineWidth = 2 * depth;
-                fx.beginPath(); fx.moveTo(px - s.vx * 3, py - s.vy * 3); fx.lineTo(s.x, s.y); fx.stroke();
-            });
-            requestAnimationFrame(fire);
-        }
-        requestAnimationFrame(fire);
-
-        const canvas = document.createElement('canvas');
-        canvas.id = 'festiveCanvas';
-        canvas.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(canvas);
-        const ctx = canvas.getContext('2d');
-        let W = 0, H = 0;
-        function resize() {
-            const ratio = Math.min(window.devicePixelRatio || 1, 2);
-            W = window.innerWidth; H = window.innerHeight;
-            canvas.width = W * ratio; canvas.height = H * ratio;
-            ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-        }
-        window.addEventListener('resize', resize);
-        resize();
-
-        const COLORS = { noel: ['#ffffff', '#e0f2fe', '#bae6fd'], tet: ['#f9a8d4', '#fbcfe8', '#fde047', '#facc15'], sale: ['#fde047', '#f472b6', '#60a5fa', '#4ade80'] }[theme];
-        const make = first => ({
-            x: Math.random() * W,
-            y: first ? Math.random() * H : -20,
-            z: 0.3 + Math.random() * 0.7,          // độ sâu: càng lớn càng gần
-            a: Math.random() * Math.PI * 2,        // pha lắc ngang
-            r: Math.random() * Math.PI * 2,        // góc xoay
-            c: COLORS[Math.floor(Math.random() * COLORS.length)]
+        document.addEventListener('pointermove', e => {
+            const p = points.get(e.pointerId); if (!p) return;
+            const dx = e.clientX - p.x, dy = e.clientY - p.y;
+            p.x = e.clientX; p.y = e.clientY;
+            moved += Math.abs(dx) + Math.abs(dy);
+            if (points.size === 2) {
+                const [a, b] = Array.from(points.values());
+                const dist = Math.hypot(a.x - b.x, a.y - b.y);
+                if (lastDist) zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, scale * dist / lastDist);
+                lastDist = dist; moved = 99;
+            } else if (scale > 1) { x += dx; y += dy; apply(); }
         });
-        const items = Array.from({ length: W < 768 ? 14 : 30 }, () => make(true));
-
-        function draw(p) {
-            const s = 3 + p.z * 8;
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.globalAlpha = 0.35 + p.z * 0.55;
-            ctx.rotate(p.r);
-            ctx.fillStyle = p.c;
-            ctx.shadowColor = 'rgba(0,0,0,0.25)';
-            ctx.shadowBlur = p.z * 4;
-            if (theme === 'noel') {               // bông tuyết 6 cánh
-                ctx.strokeStyle = p.c; ctx.lineWidth = 1 + p.z; ctx.beginPath();
-                for (let i = 0; i < 3; i++) {
-                    const g = i * Math.PI / 3;
-                    ctx.moveTo(-Math.cos(g) * s, -Math.sin(g) * s); ctx.lineTo(Math.cos(g) * s, Math.sin(g) * s);
-                }
-                ctx.stroke();
-            } else {
-                ctx.scale(Math.cos(p.a * 2), 1);  // lật qua lật lại tạo cảm giác 3D
-                if (theme === 'tet') {            // hoa 5 cánh (đào, mai)
-                    for (let i = 0; i < 5; i++) {
-                        ctx.rotate(Math.PI * 2 / 5); ctx.beginPath();
-                        ctx.ellipse(0, -s * 0.6, s * 0.42, s * 0.62, 0, 0, Math.PI * 2); ctx.fill();
-                    }
-                    ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(0, 0, s * 0.22, 0, Math.PI * 2); ctx.fill();
-                } else {
-                    ctx.fillRect(-s / 2, -s, s, s * 2); // pháo giấy
-                }
-            }
-            ctx.restore();
+        function up(e) {
+            if (!points.delete(e.pointerId)) return;
+            lastDist = 0;
+            if (e.type !== 'pointerup' || points.size || moved > 10) return;
+            const now = Date.now();
+            if (now - lastTap < 300) { zoomAt(e.clientX, e.clientY, scale > 1 ? 1 : 2.5); lastTap = 0; }   // chạm / bấm đúp
+            else lastTap = now;
         }
+        document.addEventListener('pointerup', up);
+        document.addEventListener('pointercancel', up);
 
-        let last = performance.now();
-        function frame(now) {
-            const k = Math.min(3, (now - last) / 16.7); last = now;
-            ctx.clearRect(0, 0, W, H);
-            items.forEach((p, i) => {
-                p.y += (0.4 + p.z * 1.4) * k;
-                p.a += 0.02 * k;
-                p.x += Math.sin(p.a) * p.z * 0.8 * k;
-                p.r += 0.01 * p.z * k;
-                if (p.y > H + 20) items[i] = make(false); else draw(p);
-            });
-            requestAnimationFrame(frame);
-        }
-        requestAnimationFrame(frame);
+        // Đổi ảnh hoặc mở lại thì trở về kích thước ban đầu
+        const main = document.getElementById('lightboxImg');
+        new MutationObserver(() => { use(main); reset(); }).observe(main, { attributes: true, attributeFilter: ['src'] });
+        const hint = document.createElement('div');
+        hint.className = 'zoom-hint';
+        hint.textContent = 'Lăn chuột hoặc chụm 2 ngón để phóng to, thu nhỏ • Bấm đúp để phóng nhanh';
+        main.closest('.lightbox-content').insertBefore(hint, document.getElementById('lightboxThumbnailStrip'));
     })();
     </script>
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </body>
 </html>
